@@ -37,6 +37,11 @@ const cache = new Map()
 function pickInitialSlug() {
   const fromQuery = String(route.query.note || '')
   if (fromQuery && noteBySlug.has(fromQuery)) return fromQuery
+  const dir = String(route.query.dir || '')
+  if (dir) {
+    const inDir = notes.find((n) => n.rel === dir || n.rel.startsWith(`${dir}/`))
+    if (inDir) return inDir.slug
+  }
   const last = readLast()
   if (last) return last
   const first =
@@ -51,6 +56,31 @@ const tabs = ref(initialSlug ? [initialSlug] : [])
 const activeSlug = ref(initialSlug)
 const keyword = ref(String(route.query.q || ''))
 const lightbox = ref(null)
+
+// 从首页文件夹卡片进来时带的目录：只在树里看这个目录下的笔记
+const dirFilter = computed(() => String(route.query.dir || ''))
+const visibleNotes = computed(() => {
+  const d = dirFilter.value
+  if (!d) return notes
+  return notes.filter((n) => n.rel === d || n.rel.startsWith(`${d}/`))
+})
+
+function firstInDir(dir) {
+  if (!dir) return ''
+  const hit = notes.find((n) => n.rel === dir || n.rel.startsWith(`${dir}/`))
+  return hit ? hit.slug : ''
+}
+
+function clearDir() {
+  router.replace({ query: { ...route.query, dir: undefined } })
+}
+
+// 切换目录时把该目录第一篇带进正文，切回全部则不动当前笔记
+watch(dirFilter, (dir, prev) => {
+  if (!dir || dir === prev) return
+  const slug = firstInDir(dir)
+  if (slug && !(noteBySlug.get(activeSlug.value)?.rel || '').startsWith(`${dir}/`)) openNote(slug, { addTab: false })
+})
 
 function noteTitle(slug) {
   return noteBySlug.get(slug)?.title || slug
@@ -556,9 +586,10 @@ watch(
       <NoteTree
         class="pane-body"
         :style="{ width: leftW + 'px' }"
-        :notes="notes"
+        :notes="visibleNotes"
         :active-slug="activeSlug"
         :keyword="keyword"
+        :focus-dir="dirFilter"
         @update:keyword="keyword = $event"
         @select="openNote($event)"
       >
@@ -613,7 +644,19 @@ watch(
         </button>
         <span v-if="!tabs.length" class="tabs-empty">未打开笔记</span>
         <span class="tabs-spacer"></span>
-        <span class="tabs-count">{{ notes.length }} 篇</span>
+        <button
+          v-if="dirFilter"
+          type="button"
+          class="dir-chip"
+          :title="`只看 ${dirFilter} 下的 ${visibleNotes.length} 篇，点此回到全部`"
+          @click="clearDir"
+        >
+          <Icon name="folder" :size="11" />
+          <span class="dir-chip-name">{{ dirFilter }}</span>
+          <span class="dir-chip-count mono">{{ visibleNotes.length }}</span>
+          <Icon name="close" :size="9" :weight="2" />
+        </button>
+        <span class="tabs-count">{{ visibleNotes.length }} 篇</span>
         <button
           type="button"
           class="pane-toggle"
@@ -1140,6 +1183,43 @@ watch(
   font-size: 11.5px;
   color: var(--text-muted);
   white-space: nowrap;
+}
+/* 目录过滤胶囊：从首页文件夹卡片进来时显示，点掉即看全部 */
+.dir-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  padding: 3px 8px 3px 7px;
+  border: 1px solid rgba(217, 87, 26, 0.24);
+  border-radius: 999px;
+  background: rgba(217, 87, 26, 0.09);
+  color: var(--accent);
+  font-size: 11.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease),
+    transform 0.16s var(--ease);
+}
+.dir-chip:hover {
+  background: rgba(217, 87, 26, 0.15);
+  border-color: rgba(217, 87, 26, 0.4);
+  transform: translateY(-1px);
+}
+.dir-chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dir-chip-count {
+  flex: none;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.dir-chip + .tabs-count {
+  margin-left: 8px;
 }
 .rail {
   background: linear-gradient(180deg, #fffdfa, #f8f1e8);

@@ -1,17 +1,29 @@
 <script setup>
 // 左侧文件树：按 notes/ 目录层级折叠展示，支持过滤与学习状态点
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import NoteTreeNode from './NoteTreeNode.vue'
 
 const props = defineProps({
   notes: { type: Array, default: () => [] },
   activeSlug: { type: String, default: '' },
   keyword: { type: String, default: '' },
+  // 从首页文件夹卡片进来时的目标目录：整条路径展开并滚到它
+  focusDir: { type: String, default: '' },
 })
 const emit = defineEmits(['select', 'update:keyword'])
 
 // 展开状态只存在内存里：进入笔记库时只展开当前笔记的父级目录，其余全部收起
 const expanded = ref(new Set())
+
+// 目标目录整条路径（考研/数学 → 考研、考研/数学）
+function chainOf(dir) {
+  if (!dir) return null
+  const parts = dir.split('/').filter(Boolean)
+  if (!parts.length) return null
+  const set = new Set()
+  parts.forEach((_, i) => set.add(parts.slice(0, i + 1).join('/')))
+  return set
+}
 
 function topLevelDirs(list) {
   const set = new Set()
@@ -23,7 +35,11 @@ function topLevelDirs(list) {
 }
 
 // 没有当前笔记时才退回"顶层分区展开"的默认视图；有则直接只展开它的祖先，首帧就定好
-expanded.value = props.activeSlug ? ancestorsOf(props.activeSlug) || new Set() : topLevelDirs(props.notes)
+expanded.value = props.focusDir
+  ? chainOf(props.focusDir) || new Set()
+  : props.activeSlug
+    ? ancestorsOf(props.activeSlug) || new Set()
+    : topLevelDirs(props.notes)
 
 // 首次定位：只保留当前笔记所在路径（祖先展开，其余全部收起）
 // 之后切笔记只补展开祖先，不再动用户手动展开的分区
@@ -95,6 +111,19 @@ function scrollToActive(smooth = true) {
   const body = bodyEl.value
   const el = body?.querySelector('.file.active')
   if (!body || !el) return
+  scrollToEl(el, smooth)
+}
+
+// 目标目录那一行滚到树栏中间，让"进了哪个文件夹"一眼看到
+function scrollToDir(path, smooth = true) {
+  const body = bodyEl.value
+  if (!body || !path) return
+  const el = [...body.querySelectorAll('.dir')].find((n) => n.title === path)
+  if (el) scrollToEl(el, smooth)
+}
+
+function scrollToEl(el, smooth) {
+  const body = bodyEl.value
   const r = el.getBoundingClientRect()
   const b = body.getBoundingClientRect()
   const top = body.scrollTop + r.top - b.top - (b.height - r.height) / 2
@@ -122,6 +151,24 @@ watch(
   },
   { immediate: true }
 )
+
+// 目标目录变化（首页点了另一个文件夹）：展开它的路径并滚过去
+watch(
+  () => props.focusDir,
+  async (dir) => {
+    const chain = chainOf(dir)
+    if (!chain) return
+    expanded.value = new Set([...expanded.value, ...chain])
+    await nextTick()
+    scrollToDir(dir)
+  }
+)
+
+onMounted(async () => {
+  if (!props.focusDir) return
+  await nextTick()
+  scrollToDir(props.focusDir, false)
+})
 </script>
 
 <template>

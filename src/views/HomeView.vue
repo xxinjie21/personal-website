@@ -69,8 +69,10 @@ const folders = computed(() => {
     }))
 })
 
-function goNotes() {
-  router.push('/notes')
+// 带目录进入笔记库：folder 会被 NotesView 读成 dir 过滤参数
+function goNotes(folder) {
+  if (folder) router.push({ path: '/notes', query: { dir: folder } })
+  else router.push('/notes')
 }
 
 // 卡片聚光：光标位置写进 CSS 变量，由 ::after 的径向渐变跟过去（Uiverse spotlight card）
@@ -155,7 +157,8 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
           class="vol"
           :style="{ '--vol': f.color, '--pct': f.pct }"
           @mousemove="volSpot"
-          @click="goNotes"
+          @click="goNotes(f.name)"
+          :title="`进入 ${f.name}（${f.count} 篇）`"
         >
           <span class="vol-top">
             <em class="vol-idx mono">{{ f.idx }}</em>
