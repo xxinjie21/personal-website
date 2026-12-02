@@ -2501,14 +2501,25 @@ hover: scale(1.05) translateY(-2px)，标题 color 转主色
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 
-/* 复制提示词：每张卡自动长成一段可直接粘给 agent 的实现指令 */
+/* 复制提示词：每张卡自动长成一段可直接粘给 agent 的实现指令。
+   刻意不写具体框架、文件名、目录结构 —— 这段要能贴进任何技术栈的项目，
+   由接手的 agent 自己读项目、用项目已有的方式做出同一个效果。 */
 const motionPrompt = (card) => {
   const name = card.querySelector('.name b')?.textContent.trim() || '自定义动效'
   const say = card.querySelector('.say')?.textContent.trim() || ''
-  return `在这套 Vue 3 + Vite 个人站里实现一个动效：「${name}」。
+  return `帮我实现一个动效：「${name}」。
+
 效果：${say}
-约束：只用 CSS 与原生 JS（站内已有 motion 库可用，但不新增依赖）；时长 300–450ms，缓动 cubic-bezier(.22,.8,.2,1)；桌面鼠标悬停与触屏点击都能触发，触屏不能只靠 hover；不抢滚动、不改变布局占位；390 宽无横向溢出。
-交付：改动文件 + 关键代码 + 一句验证方法（分别说明 hover 和点击怎么验）。`
+
+先读一遍我的项目，看清它用的框架、目录约定和既有样式体系，用项目里本来就有的方式做出同一个效果；不要为了这个动效引入新依赖、新框架或新目录，也不要做成独立 demo。
+
+要求：
+1. 时长 300–450ms，缓动 cubic-bezier(.22,.8,.2,1)。
+2. 桌面端鼠标悬停要能触发；触屏设备上点击也要能触发，不能只依赖 hover（触屏的 hover 会粘连不散）。
+3. 只作用在视觉层：不接管或拖慢页面滚动，不改变元素的布局占位（宽高、位置、撑开的空白都不能变），不新增滚动条。
+4. 窄屏 390px 宽下不横向溢出、不错位。
+5. 跟随系统「减少动态效果」偏好，开启时退化为无动画或极短过渡。
+6. 代码要短、可读，能直接合进现有组件。`
 }
 $$('.copy').forEach((btn) => {
   btn.textContent = '复制提示词'
