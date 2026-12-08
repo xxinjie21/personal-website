@@ -1,20 +1,14 @@
 // Markdown 渲染：marked + KaTeX，支持 Obsidian 语法（[[双链]]、![[图片]]、$公式$）
 import { Marked } from 'marked'
 import katex from 'katex'
+import { slugifyHeading } from './slug.js'
+
+export { slugifyHeading } from './slug.js'
 
 const ASSET_BASE = `${import.meta.env.BASE_URL || './'}notes-assets/`.replace(/([^:]\/)\/+/g, '$1')
 
 function esc(s = '') {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-}
-
-export function slugifyHeading(text) {
-  return text
-    .toLowerCase()
-    .replace(/[`*_~$]/g, '')
-    .replace(/[^\w\u4e00-\u9fa5-]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80) || 'section'
 }
 
 function renderMath(tex, display) {

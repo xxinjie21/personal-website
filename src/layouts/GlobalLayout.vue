@@ -2,6 +2,7 @@
 // 纯阅读站点：不取进度、不连 Worker
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { prefetchRoute } from '../router'
 
 // 顶栏：页面一滚就加投影，跟内容分层（阅读区内部滚动也要算，用捕获阶段接）
 const lifted = ref(false)
@@ -120,7 +121,14 @@ const onBrandClick = () => {
     </router-link>
 
     <nav class="nav">
-      <router-link v-for="(l, i) in links" :key="l.to" :to="l.to" class="nav-link">
+      <router-link
+        v-for="(l, i) in links"
+        :key="l.to"
+        :to="l.to"
+        class="nav-link"
+        @mouseenter="prefetchRoute(l.to)"
+        @focus="prefetchRoute(l.to)"
+      >
         <i>0{{ i + 1 }}</i>
         <span>{{ l.label }}</span>
       </router-link>

@@ -1,12 +1,13 @@
 <script setup>
 // 阶段 3：三栏阅读视图 —— 左文件树 / 中多标签正文 / 右大纲 + 反向链接。
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import manifest from '../data/site-manifest.json'
 import NoteTree from '../components/NoteTree.vue'
-import NoteReader from '../components/NoteReader.vue'
+// 正文渲染器（KaTeX + marked）单独成块：目录树先出来，正文模块随后到
+const NoteReader = defineAsyncComponent(() => import('../components/NoteReader.vue'))
 import Icon from '../components/Icon.vue'
-import { slugifyHeading } from '../lib/markdown.js'
+import { slugifyHeading } from '../lib/slug.js'
 
 const route = useRoute()
 const router = useRouter()

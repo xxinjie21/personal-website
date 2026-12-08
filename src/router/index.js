@@ -1,11 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 // 页面按需加载：首页的 three.js 不再跟着首屏一起下载，进哪个页面才拉哪个页面的代码
+const loaders = {
+  home: () => import('../views/HomeView.vue'),
+  notes: () => import('../views/NotesView.vue'),
+  'custom-pages': () => import('../views/CustomPagesView.vue'),
+  'not-found': () => import('../views/NotFoundView.vue'),
+}
+
 const routes = [
-  { path: '/', name: 'home', component: () => import('../views/HomeView.vue'), meta: { title: '主页' } },
-  { path: '/notes', name: 'notes', component: () => import('../views/NotesView.vue'), meta: { title: 'Obsidian 笔记' } },
-  { path: '/custom-pages/:page?', name: 'custom-pages', component: () => import('../views/CustomPagesView.vue'), meta: { title: '自定义页面' } },
-  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFoundView.vue'), meta: { title: '页面不存在' } },
+  { path: '/', name: 'home', component: loaders.home, meta: { title: '主页' } },
+  { path: '/notes', name: 'notes', component: loaders.notes, meta: { title: 'Obsidian 笔记' } },
+  { path: '/custom-pages/:page?', name: 'custom-pages', component: loaders['custom-pages'], meta: { title: '自定义页面' } },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: loaders['not-found'], meta: { title: '页面不存在' } },
 ]
 
 const router = createRouter({
@@ -23,29 +30,51 @@ router.afterEach(() => {
   document.title = 'XXJ'
 })
 
+// 预取：鼠标移到导航上 / 浏览器空闲时先把目标页的代码拉下来，
+// 真正点进去时模块已在内存里，切换不再等网络
+const prefetched = new Set()
+// 页面里还有按需加载的大模块（KaTeX + marked），跟着页面一起预热
+const warmers = {
+  notes: () => import('../components/NoteReader.vue'),
+}
+export function prefetchRoute(to) {
+  const target = typeof to === 'string' ? router.resolve(to) : to
+  const name = target.name || (target.matched[0] && target.matched[0].name)
+  const load = name && loaders[name]
+  if (!load || prefetched.has(name)) return Promise.resolve()
+  prefetched.add(name)
+  return load()
+    .then(() => (warmers[name] ? warmers[name]() : null))
+    .catch(() => {
+      prefetched.delete(name)
+    })
+}
+
 // 页面转场：用 View Transitions 让旧页淡出、新页上浮，替掉原来 out-in 的空白间隔
 // 浏览器不支持时不做转场，直接切换
 const canViewTransition = typeof document.startViewTransition === 'function'
 
 if (canViewTransition) {
   let running = false
+  const setLoading = (on) => document.documentElement.classList.toggle('nav-loading', on)
   for (const method of ['push', 'replace']) {
     const original = router[method].bind(router)
-    router[method] = (to, ...rest) => {
+    router[method] = async (to, ...rest) => {
+      const target = router.resolve(to)
       // 只有换页面才转场，同一个页面里换笔记直接切
-      const path = router.resolve(to).path
-      if (running || path === router.currentRoute.value.path) return original(to, ...rest)
+      if (running || target.path === router.currentRoute.value.path) return original(to, ...rest)
       running = true
-      let nav
-      const vt = document.startViewTransition(() => {
-        nav = original(to, ...rest)
-        return nav
-      })
-      return vt.finished
-        .finally(() => {
-          running = false
-        })
-        .then(() => nav)
+      setLoading(true)
+      try {
+        // 先等目标页代码到位，再开始转场：旧页面在等待期间仍可交互，不会僵在那里
+        await prefetchRoute(target)
+        setLoading(false)
+        const vt = document.startViewTransition(() => original(to, ...rest))
+        await vt.finished.catch(() => {})
+      } finally {
+        running = false
+        setLoading(false)
+      }
     }
   }
 
@@ -66,5 +95,12 @@ if (canViewTransition) {
     }
   }, true)
 }
+
+// 首屏稳定后空闲时预热其它页面，用户到处点点也不会临时下载大块代码
+const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
+idle(() => {
+  prefetchRoute('/notes')
+  prefetchRoute('/custom-pages')
+})
 
 export default router
