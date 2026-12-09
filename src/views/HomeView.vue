@@ -48,7 +48,6 @@ function eraseStep() {
 
 const notes = computed(() => manifest.value.notes || [])
 const total = computed(() => notes.value.length)
-const tagCount = computed(() => (manifest.value.tags || []).length)
 
 const FOLDER_COLORS = ['#ff7a2f', '#ffb067', '#ffd7b8', '#cf8a63']
 
@@ -119,11 +118,6 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
         笔记不是仓库，<br />
         是<em class="typeword">{{ typed }}<i class="capline"></i></em>
       </h1>
-
-      <p class="lede reveal reveal-d2">
-        {{ total }} 篇笔记、{{ tagCount }} 个标签，考研、开发、实习各成一卷。
-        双链串起关系，大纲给出骨架。
-      </p>
 
       <div class="cta reveal reveal-d3">
         <button
@@ -285,7 +279,7 @@ max-width: 560px;
   }
 }
 .copy h1 {
-  margin: 18px 0 18px;
+  margin: 18px 0 30px;
   font-size: clamp(34px, 4.6vw, 68px);
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -321,13 +315,6 @@ max-width: 560px;
   100% {
     opacity: 0.12;
   }
-}
-.lede {
-  margin: 0 0 26px;
-  max-width: 440px;
-  font-size: 13.5px;
-  line-height: 1.85;
-  color: var(--text-dim);
 }
 .cta {
   display: flex;
@@ -509,10 +496,6 @@ max-width: 560px;
     font-size: clamp(52px, 4vw, 74px);
     word-break: keep-all;
   }
-  .lede {
-    max-width: 480px;
-    font-size: 16px;
-  }
   .eyebrow {
     font-size: 12px;
   }
@@ -538,10 +521,6 @@ max-width: 560px;
   }
   .copy h1 {
     font-size: clamp(70px, 3.6vw, 92px);
-  }
-  .lede {
-    max-width: 520px;
-    font-size: 17.5px;
   }
   .vol-count {
     font-size: 28px;
@@ -575,12 +554,6 @@ max-width: 560px;
     margin: 14px 0 14px;
     font-size: clamp(30px, 8.8vw, 40px);
     line-height: 1.16;
-  }
-  .lede {
-    max-width: none;
-    margin-bottom: 22px;
-    font-size: 13.5px;
-    line-height: 1.75;
   }
   .cta {
     gap: 10px;
