@@ -121,8 +121,8 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
       </h1>
 
       <p class="lede reveal reveal-d2">
-        {{ total }} 篇笔记、{{ tagCount }} 个标签，按考研、开发、实习分成三卷。
-        写作、连缀、回看，都在这里。
+        {{ total }} 篇笔记、{{ tagCount }} 个标签，考研、开发、实习各成一卷。
+        双链串起关系，大纲给出骨架。
       </p>
 
       <div class="cta reveal reveal-d3">
