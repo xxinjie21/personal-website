@@ -2,6 +2,7 @@
 // 单篇笔记正文：Markdown + KaTeX 渲染、图片灯箱、双链点击、关键词高亮
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { renderMarkdown, enhanceRendered } from '../lib/markdown.js'
+import { renderMermaidBlocks } from '../lib/mermaid.js'
 
 const props = defineProps({
   note: { type: Object, default: null },
@@ -49,6 +50,8 @@ function bindBody() {
   })
   applyHighlight()
   fitMathBlocks(el)
+  // 有 ```mermaid 块才去下载图表库，渲染失败自动退回源码，不阻塞正文
+  renderMermaidBlocks(el).catch(() => {})
 }
 
 // 长公式：先按容器宽度等比缩一点，尽量一屏看全；缩到 0.8 倍仍放不下的才留给横向滚动
