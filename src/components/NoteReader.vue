@@ -51,7 +51,7 @@ function bindBody() {
   applyHighlight()
   fitMathBlocks(el)
   // 有 ```mermaid 块才去下载图表库，渲染失败自动退回源码，不阻塞正文
-  renderMermaidBlocks(el).catch(() => {})
+  renderMermaidBlocks(el).catch((e) => console.warn('[mermaid]', e))
 }
 
 // 长公式：先按容器宽度等比缩一点，尽量一屏看全；缩到 0.8 倍仍放不下的才留给横向滚动
@@ -128,6 +128,17 @@ watch(
     // 正文挂好之后再通知外层：此时标题都在 DOM 里，大纲可以定位当前项
     emit('rendered', props.note?.slug)
   }
+)
+
+// 直接带 note 参数打开时不会触发上面的 slug 监听，这里按正文变化兜一次：
+// 只做 Mermaid（其余增强在 bindBody 里，重复做会重复加按钮）
+watch(
+  html,
+  async () => {
+    await nextTick()
+    renderMermaidBlocks(bodyRef.value).catch((e) => console.warn('[mermaid]', e))
+  },
+  { immediate: true, flush: 'post' }
 )
 
 watch(
