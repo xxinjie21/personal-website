@@ -92,15 +92,17 @@
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow-x: auto;
+  /* 竖长的流程图按宽度撑开会占两屏：框限高，图保持原比例，超出在框内滚 */
+  max-height: 58vh;
+  overflow: auto;
   text-align: center;
   line-height: 0;
 }
+/* 不能直接在 SVG 上压高度：mermaid 的宽是 100%，压高会把它挤成竖条。
+   按容器宽度铺满会把字放到巨大，所以卡一个 720px 上限，超出在框里滚 */
 .markdown .md-mermaid svg {
-  max-width: 100%;
-  max-height: 62vh;
-  width: auto;
-  height: auto;
+  max-width: min(100%, 600px) !important;
+  height: auto !important;
 }
 .markdown .md-mermaid svg text,
 .markdown .md-mermaid svg tspan {
@@ -188,7 +190,7 @@
 .markdown .md-img {
   max-width: 100%;
   /* 竖长图别再铺满一整屏：留出上下正文，细节靠点开放大看 */
-  max-height: min(66vh, 600px);
+  max-height: min(52vh, 520px);
   object-fit: contain;
   border-radius: 8px;
   background: #fff;
