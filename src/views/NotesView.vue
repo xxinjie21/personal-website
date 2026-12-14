@@ -209,8 +209,10 @@ function restoreScroll(slug) {
   if (!mem) return
 
   let done = false
+  let guarding = false
   let stableTimer = 0
   let hardTimer = 0
+  let guardTimer = 0
 
   // 用户自己一动（滚轮 / 触摸 / 键盘）就收工，别把人拽回去
   function finish() {
@@ -218,6 +220,8 @@ function restoreScroll(slug) {
     done = true
     clearTimeout(stableTimer)
     clearTimeout(hardTimer)
+    clearInterval(guardTimer)
+    guardTimer = 0
     if (restoreObserver) {
       restoreObserver.disconnect()
       restoreObserver = null
@@ -240,11 +244,35 @@ function restoreScroll(slug) {
   document.addEventListener('keydown', onUser, true)
   document.addEventListener('pointerdown', onUser, true)
 
+  // 贴准之后先别撒手：长文里的图表、图片还会陆续撑高，隔几百毫秒瞄一眼，
+  // 段落被推走了就轻轻拉回来。用户一动或过了守护期就彻底放手
+  function startGuard() {
+    if (guarding || done) return
+    guarding = true
+    clearTimeout(stableTimer)
+    const startedAt = performance.now()
+    guardTimer = setInterval(() => {
+      if (done || token !== restoreToken) return
+      const cur = readerBox()
+      const md = cur && cur.querySelector('.markdown')
+      if (!cur || !md || !md.children.length) return finish()
+      if (performance.now() - startedAt > 9000) return finish()
+      if (mem.idx < 0 || mem.idx >= md.children.length) return finish()
+      const b = md.children[mem.idx]
+      const top = cur.getBoundingClientRect().top
+      const diff = b.getBoundingClientRect().top - top - mem.dy
+      // 只收一屏半以内的漂移（图片、图表撑高造成的那种）；差得离谱说明序号已经对不上，
+      // 硬掰只会把人甩到别处，宁可放手
+      if (Math.abs(diff) > cur.clientHeight * 1.5) return finish()
+      if (Math.abs(diff) > 24) cur.scrollTop += diff
+    }, 400)
+  }
+
   let settled = false
   let hits = 0
 
   function align() {
-    if (done || token !== restoreToken) return
+    if (done || guarding || token !== restoreToken) return
     const el = readerBox()
     if (!el) return
     if (el.style.overflowAnchor !== 'none') el.style.overflowAnchor = 'none'
@@ -274,8 +302,8 @@ function restoreScroll(slug) {
       return
     }
     // 先把目标块滚进视口，让它的真实尺寸定下来（屏外的块是按 contain-intrinsic-size
-// 估算的，坐标会差出几万像素），再按"块顶 - 视口顶 = 当初的偏移"做精确修正。
-// 修正本身会再渲染一批块，所以反复几轮直到不再动
+    // 估算的，坐标会差出几万像素），再按"块顶 - 视口顶 = 当初的偏移"做精确修正。
+    // 修正本身会再渲染一批块，所以反复几轮直到不再动
     for (let i = 0; i < 4; i++) {
       try {
         block.scrollIntoView({ block: 'start', behavior: 'instant' })
@@ -286,7 +314,12 @@ function restoreScroll(slug) {
       const diff = block.getBoundingClientRect().top - top - mem.dy
       if (Math.abs(diff) <= 1) {
         hits++
-        if (hits >= 2) settled = true
+        if (hits >= 2 && complete) {
+          // 已经贴在同一段落的同一位置，转成守护期：图片、图表继续撑高正文时
+          // 只看不动手，真被推走了再拉回来
+          settled = true
+          startGuard()
+        }
         break
       }
       hits = 0
@@ -307,8 +340,8 @@ function restoreScroll(slug) {
       clearTimeout(settle)
       settle = setTimeout(align, 100)
       clearTimeout(stableTimer)
-      // 高度连续一段时间不再变，说明这波内容已经排完
-      stableTimer = setTimeout(finish, 1400)
+      // 高度连续一段时间不再变，说明这波内容已经排完，转入守护期
+      stableTimer = setTimeout(startGuard, 1400)
     })
     restoreObserver.observe(md)
     align()
@@ -321,7 +354,7 @@ function restoreScroll(slug) {
       align()
     }, ms)
   )
-  hardTimer = setTimeout(finish, 6000)
+  hardTimer = setTimeout(finish, 12000)
 }
 
 function openNote(slug, { addTab = true } = {}) {
