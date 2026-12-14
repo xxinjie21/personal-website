@@ -24,6 +24,8 @@ const drawScrub = (scroller) => {
   const el = scrubEl.value
   const thumb = scrubThumb.value
   if (!el || !thumb) return
+  // 笔记页的正文和大纲已经有了真正的滑杆，右侧这条悬浮进度条会跟大纲滑杆并排成两条，直接不出
+  if (route.path.startsWith('/notes')) return
   let sh = document.documentElement.scrollHeight
   let vh = window.innerHeight
   let st = window.scrollY || 0

@@ -508,41 +508,63 @@ html.nav-loading::after {
 
 /* 笔记页的正文和大纲例外：平时隐形，鼠标进到哪个窗口，哪个才浮出滑动条。
    scrollbar-gutter: stable 先把槽位留好，免得滑动条一出现把文字挤得重排 */
-@media (min-width: 901px) {
-  .reader,
-  .outline {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    scrollbar-gutter: stable;
+/* Firefox：没有 ::-webkit-scrollbar，只能靠标准属性 */
+@supports not selector(::-webkit-scrollbar) {
+  @media (min-width: 901px) {
+    .reader,
+    .outline {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+      scrollbar-gutter: stable;
+    }
+    .reader:hover,
+    .outline:hover {
+      scrollbar-color: rgba(126, 84, 46, 0.42) transparent;
+    }
   }
-  .reader:hover,
-  .outline:hover {
-    scrollbar-color: rgba(126, 84, 46, 0.42) transparent;
-  }
-  .reader::-webkit-scrollbar,
-  .outline::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  .reader::-webkit-scrollbar-track,
-  .outline::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  /* Windows 默认会画上下两个小箭头，删掉，只留一条干净的滑杆 */
-  .reader::-webkit-scrollbar-button,
-  .outline::-webkit-scrollbar-button {
-    display: none;
-    height: 0;
-    width: 0;
-  }
-  .reader::-webkit-scrollbar-thumb,
-  .outline::-webkit-scrollbar-thumb {
-    background: transparent;
-    border-radius: 4px;
-  }
-  .reader:hover::-webkit-scrollbar-thumb,
-  .outline:hover::-webkit-scrollbar-thumb {
-    background: rgba(126, 84, 46, 0.42);
+}
+
+/* Chromium / WebKit 走自绘滚动条。注意必须把 scrollbar-width 收回 auto：
+   只要它还是 thin，浏览器就用原生滚动条，::-webkit-scrollbar 全套失效，
+   Windows 会在滑杆两端画出上下箭头，看起来像多出一条 */
+@supports selector(::-webkit-scrollbar) {
+  @media (min-width: 901px) {
+    .reader,
+    .outline {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+      scrollbar-gutter: stable;
+    }
+    .reader::-webkit-scrollbar,
+    .outline::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .reader::-webkit-scrollbar-track,
+    .outline::-webkit-scrollbar-track,
+    .reader::-webkit-scrollbar-corner,
+    .outline::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    /* 原生上下箭头，删干净 */
+    .reader::-webkit-scrollbar-button,
+    .outline::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .reader::-webkit-scrollbar-thumb,
+    .outline::-webkit-scrollbar-thumb {
+      background: transparent;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    .reader:hover::-webkit-scrollbar-thumb,
+    .outline:hover::-webkit-scrollbar-thumb {
+      background: rgba(126, 84, 46, 0.42);
+      background-clip: padding-box;
+    }
   }
 }
 
