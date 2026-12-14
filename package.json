@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "npm run parse && vite build",
     "preview": "vite preview",
-    "parse": "node build-script/parse.mjs"
+    "parse": "node build-script/optimize-images.mjs && node build-script/parse.mjs",
+    "optimize": "node build-script/optimize-images.mjs"
   },
   "dependencies": {
     "@tweenjs/tween.js": "^25.0.0",

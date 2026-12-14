@@ -37,6 +37,9 @@ jobs:
       - name: 安装依赖
         run: npm ci
 
+      - name: 准备图片压缩（Pillow）
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo "Pillow 不可用，本次不生成 WebP，图片回退原图"
+
       - name: 构建（parse + vite build）
         env:
           VITE_BASE: /${{ github.event.repository.name }}/

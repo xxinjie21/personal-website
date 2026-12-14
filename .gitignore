@@ -19,6 +19,9 @@ notes/.git/
 public/pagedocs/
 public/embed/
 
+# 图片 WebP 变体（构建时由 build-script/optimize-images.py 生成，不入库）
+public/notes-assets-opt/
+
 # 本地调试产物
 .shots/
 preview.log

@@ -2,10 +2,42 @@
 import { Marked } from 'marked'
 import katex from 'katex'
 import { slugifyHeading } from './slug.js'
+import assetsMeta from '../data/assets.json'
 
 export { slugifyHeading } from './slug.js'
 
 const ASSET_BASE = `${import.meta.env.BASE_URL || './'}notes-assets/`.replace(/([^:]\/)\/+/g, '$1')
+const OPT_BASE = `${import.meta.env.BASE_URL || './'}notes-assets-opt/`.replace(/([^:]\/)\/+/g, '$1')
+// 正文列最大 760px，窄屏占满视口；用于让浏览器在两档 WebP 里挑合适的
+const IMG_SIZES = '(max-width: 860px) calc(100vw - 48px), 760px'
+
+// 优先用 WebP 变体（体积约为原 PNG 的 1/5），缺失时回退原图
+function pickWebp(name) {
+  const meta = assetsMeta && assetsMeta[name]
+  if (!meta || !Array.isArray(meta.set) || !meta.set.length) return null
+  const list = meta.set
+  const best = list[list.length - 1]
+  return {
+    src: `${OPT_BASE}${encodeURIComponent(best[0])}`,
+    srcset: list.map(([f, w]) => `${OPT_BASE}${encodeURIComponent(f)} ${w}w`).join(', '),
+    w: meta.w,
+    h: meta.h,
+  }
+}
+
+// 记下原始宽高，浏览器提前按比例占位，避免图片到位时页面跳动
+function dimAttrs(name) {
+  const meta = assetsMeta && assetsMeta[name]
+  return meta && meta.w && meta.h ? ` width="${meta.w}" height="${meta.h}"` : ''
+}
+
+function imgTag(name, fallbackSrc, alt) {
+  const pick = pickWebp(name)
+  if (pick) {
+    return `<img class="md-img" src="${esc(pick.src)}" srcset="${esc(pick.srcset)}" sizes="${IMG_SIZES}" width="${pick.w}" height="${pick.h}" alt="${esc(alt)}" loading="lazy" decoding="async" data-alt="${esc(alt)}">`
+  }
+  return `<img class="md-img" src="${esc(fallbackSrc)}"${dimAttrs(name)} alt="${esc(alt)}" loading="lazy" decoding="async" data-alt="${esc(alt)}">`
+}
 
 function esc(s = '') {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -40,7 +72,7 @@ const extensions = {
       }
     },
     renderer(token) {
-      return `<figure class="md-figure"><img class="md-img" src="${token.href}" alt="${esc(token.alt)}" loading="lazy" data-alt="${esc(token.alt)}"></figure>`
+      return `<figure class="md-figure">${imgTag(token.name, token.href, token.alt)}</figure>`
     },
   },
   wikiLink: {
@@ -125,10 +157,9 @@ headingRenderer.image = function (token) {
   // marked v9+ 传 token 对象；相对路径统一指向 notes-assets/
   const href = token.href || ''
   const alt = token.text || ''
-  const src = /^(https?:|data:|\/)/i.test(href)
-    ? href
-    : `${ASSET_BASE}${encodeURIComponent(href.split(/[\\/]/).pop())}`
-  return `<figure class="md-figure"><img class="md-img" src="${esc(src)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`
+  const name = href.split(/[\\/]/).pop()
+  const src = /^(https?:|data:|\/)/i.test(href) ? href : `${ASSET_BASE}${encodeURIComponent(name)}`
+  return `<figure class="md-figure">${imgTag(name, src, alt)}<figcaption>${esc(alt)}</figcaption></figure>`
 }
 marked.use({ renderer: headingRenderer })
 
@@ -179,7 +210,7 @@ export function enhanceRendered(container) {
               io.unobserve(en.target)
             })
           },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+          { rootMargin: '160px 0px 160px 0px', threshold: 0 }
         )
       : null
   container.querySelectorAll('.md-img').forEach((img) => {
