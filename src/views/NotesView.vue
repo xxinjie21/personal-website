@@ -265,7 +265,7 @@ function restoreScroll(slug) {
       // 硬掰只会把人甩到别处，宁可放手
       if (Math.abs(diff) > cur.clientHeight * 1.5) return finish()
       if (Math.abs(diff) > 24) cur.scrollTop += diff
-    }, 400)
+    }, 280)
   }
 
   let settled = false
@@ -314,7 +314,7 @@ function restoreScroll(slug) {
       const diff = block.getBoundingClientRect().top - top - mem.dy
       if (Math.abs(diff) <= 1) {
         hits++
-        if (hits >= 2 && complete) {
+        if (hits >= 2) {
           // 已经贴在同一段落的同一位置，转成守护期：图片、图表继续撑高正文时
           // 只看不动手，真被推走了再拉回来
           settled = true
