@@ -54,6 +54,10 @@ html {
   background-attachment: fixed;
   min-height: 100%;
 }
+/* 笔记页是内部容器滚动，窗口本身不动：根背景别再挂 fixed（每帧重合成整屏底图，2K 屏尤其贵） */
+html.note-fixed-bg-off {
+  background-attachment: scroll;
+}
 
 html,
 body,

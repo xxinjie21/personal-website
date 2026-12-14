@@ -265,6 +265,14 @@
   text-rendering: geometricPrecision;
   -webkit-text-stroke: 0.3px currentColor;
 }
+/* 高分屏（27 寸 2K/4K 常是 125%~150% 缩放）本身够清晰，描边纯属白烧绘制：
+   每帧要给上千个公式字符补笔画，宽屏一屏能看到的公式更多，滚动就掉帧 */
+@media (min-resolution: 1.25dppx) {
+  .markdown .katex {
+    -webkit-text-stroke: 0;
+    text-rendering: optimizeSpeed;
+  }
+}
 /* 关键词高亮 */
 .markdown .kw-hit {
   background: rgba(255, 158, 61, 0.3);

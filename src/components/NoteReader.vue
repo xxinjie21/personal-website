@@ -335,8 +335,8 @@ const prog = ref(0)
 const readerEl = ref(null)
 let scrollTick = false
 function onScroll(e) {
-  if (scrollTick) return
   const el = e.currentTarget
+  if (scrollTick) return
   scrollTick = true
   requestAnimationFrame(() => {
     scrollTick = false
@@ -499,7 +499,8 @@ function onMathKey(e) {
   contain-intrinsic-size: auto 320px;
 }
 .markdown > *:nth-child(-n + 12) {
-  animation: block-in 0.4s var(--ease) both;
+  /* 不用 both 填充：动画播完就交还默认样式，别让这几个块长期占着合成层 */
+  animation: block-in 0.4s var(--ease);
 }
 @keyframes block-in {
   from {

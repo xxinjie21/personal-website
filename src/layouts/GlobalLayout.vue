@@ -12,6 +12,13 @@ const flatTopbar = computed(() => route.path.startsWith('/notes'))
 const scrubEl = ref(null)
 const scrubThumb = ref(null)
 let scrubTimer = 0
+// .reader 在笔记页是固定高度的滚动容器，位置不随窗口滚动变化：
+// 每帧都去拿 getBoundingClientRect 会强制同步布局，缓存一份，resize 时再重测
+let readerRect = null
+function measureReaderRect() {
+  const r = document.querySelector('.reader')
+  readerRect = r ? { top: r.getBoundingClientRect().top, h: r.getBoundingClientRect().height } : null
+}
 // 滚动条零宽后，用右侧一条 3px 悬浮条交代进度：滚动时浮出，鼠标贴近右缘也能看到
 const drawScrub = (scroller) => {
   const el = scrubEl.value
@@ -23,12 +30,22 @@ const drawScrub = (scroller) => {
   let top = 0
   let box = vh
   if (scroller && scroller.scrollHeight - scroller.clientHeight > 8) {
-    const r = scroller.getBoundingClientRect()
+    let h = window.innerHeight
+    if (scroller.classList.contains('reader')) {
+      if (!readerRect) measureReaderRect()
+      if (readerRect) {
+        top = readerRect.top
+        h = readerRect.h
+      }
+    } else {
+      const r = scroller.getBoundingClientRect()
+      top = r.top
+      h = r.height
+    }
     sh = scroller.scrollHeight
     vh = scroller.clientHeight
     st = scroller.scrollTop
-    top = r.top
-    box = Math.min(r.height, window.innerHeight)
+    box = Math.min(h, window.innerHeight)
   }
   if (sh - vh < 8) {
     el.classList.remove('on')
@@ -74,10 +91,12 @@ onMounted(() => {
   onScroll()
   document.addEventListener('scroll', onScroll, { passive: true, capture: true })
   window.addEventListener('mousemove', onMove, { passive: true })
+  window.addEventListener('resize', measureReaderRect, { passive: true })
 })
 onBeforeUnmount(() => {
   document.removeEventListener('scroll', onScroll, true)
   window.removeEventListener('mousemove', onMove)
+  window.removeEventListener('resize', measureReaderRect)
   clearTimeout(scrubTimer)
 })
 

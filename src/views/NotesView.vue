@@ -295,6 +295,9 @@ onMounted(() => {
   window.addEventListener('scroll', closeMenu, true)
   window.addEventListener('resize', closeMenu)
   document.addEventListener('scroll', onOutlineScroll, true)
+  // 笔记页窗口本身不滚，滚动都发生在 .reader 里：
+  // 根背景再挂 background-attachment: fixed 就等于每帧重合成一张全屏底图，2K 屏上很贵
+  document.documentElement.classList.add('note-fixed-bg-off')
 })
 
 onBeforeUnmount(() => {
@@ -303,6 +306,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', closeMenu, true)
   window.removeEventListener('resize', closeMenu)
   document.removeEventListener('scroll', onOutlineScroll, true)
+  document.documentElement.classList.remove('note-fixed-bg-off')
   clearTimeout(toastTimer)
 })
 
