@@ -159,41 +159,172 @@ function readerBox() {
   return document.querySelector('.reader')
 }
 
+// 记进度不能只记像素：正文里的图片、公式、图表、分片挂载都会陆续把后面的内容往下推，
+// 同一个 scrollTop 在不同时刻对应的段落并不一样。改记"第几块 + 块顶相对视口的偏移"，
+// 切回来才能落回同一段落
 function saveScroll(slug) {
+  if (!slug) return
   const el = readerBox()
-  if (!slug || !el) return
+  if (!el) return
   const y = el.scrollTop || 0
-  if (y > 4) scrollMemory.set(slug, y)
-  else scrollMemory.delete(slug)
+  const md = el.querySelector('.markdown')
+  if (y <= 4 || !md || !md.children.length) {
+    scrollMemory.delete(slug)
+    return
+  }
+  const top = el.getBoundingClientRect().top
+  const blocks = md.children
+  let idx = -1
+  let dy = 0
+  for (let i = 0; i < blocks.length; i++) {
+    const r = blocks[i].getBoundingClientRect()
+    if (r.bottom > top + 4) {
+      idx = i
+      dy = Math.round(r.top - top)
+      break
+    }
+  }
+  scrollMemory.set(slug, {
+    y,
+    idx,
+    dy,
+    count: blocks.length,
+    // 留一段文字当指纹：序号只在本轮 DOM 里有效，靠文字兜底才能确保落在同一段
+    key: idx > -1 ? (blocks[idx].textContent || '').trim().slice(0, 36) : '',
+  })
 }
 
 let restoreToken = 0
+let restoreObserver = null
+let watchedMd = null
 
 function restoreScroll(slug) {
+  const mem = scrollMemory.get(slug)
   const token = ++restoreToken
-  const target = scrollMemory.get(slug) || 0
-  // 用户自己一动（滚轮 / 触摸 / 键盘）就放弃校正，别把人拽回去
-  function cancel() {
-    restoreToken++
-    document.removeEventListener('wheel', cancel, true)
-    document.removeEventListener('touchmove', cancel, true)
-    document.removeEventListener('keydown', cancel, true)
+  if (restoreObserver) {
+    restoreObserver.disconnect()
+    restoreObserver = null
+    watchedMd = null
   }
-  document.addEventListener('wheel', cancel, { capture: true, passive: true })
-  document.addEventListener('touchmove', cancel, { capture: true, passive: true })
-  document.addEventListener('keydown', cancel, true)
-  // 正文异步到、图片还要占位，分几拍贴，越往后页面越高
-  ;[0, 80, 200, 420, 700].forEach((ms) => {
-    setTimeout(() => {
-      if (token !== restoreToken) return
-      const el = readerBox()
-      if (!el) return
+  if (!mem) return
+
+  let done = false
+  let stableTimer = 0
+  let hardTimer = 0
+
+  // 用户自己一动（滚轮 / 触摸 / 键盘）就收工，别把人拽回去
+  function finish() {
+    if (done) return
+    done = true
+    clearTimeout(stableTimer)
+    clearTimeout(hardTimer)
+    if (restoreObserver) {
+      restoreObserver.disconnect()
+      restoreObserver = null
+      watchedMd = null
+    }
+    document.removeEventListener('wheel', onUser, true)
+    document.removeEventListener('touchmove', onUser, true)
+    document.removeEventListener('keydown', onUser, true)
+    document.removeEventListener('pointerdown', onUser, true)
+    // 校正期间关掉浏览器的 scroll anchoring（两套锚点会互相打架），收工后交还给它，
+    // 这样平时看图文懒得管的图片插入跳动，浏览器还会帮忙兜
+    const cur = readerBox()
+    if (cur) cur.style.removeProperty('overflow-anchor')
+  }
+  function onUser() {
+    finish()
+  }
+  document.addEventListener('wheel', onUser, { capture: true, passive: true })
+  document.addEventListener('touchmove', onUser, { capture: true, passive: true })
+  document.addEventListener('keydown', onUser, true)
+  document.addEventListener('pointerdown', onUser, true)
+
+  let settled = false
+  let hits = 0
+  // 屏外块是按 contain-intrinsic-size 估算的，长文里几千块累计下来能差十几万像素，
+  // 一口气跳过去会落到别的段落。所以分几次逼近：每次挪一段，路径上的块真正渲染出来，
+  // 坐标随之变准，几轮之后就收敛到同一段落
+  const MAX_STEP = 40000
+  const ROUNDS = 12
+
+  function align() {
+    if (done || token !== restoreToken) return
+    const el = readerBox()
+    if (!el) return
+    if (el.style.overflowAnchor !== 'none') el.style.overflowAnchor = 'none'
+    const md = el.querySelector('.markdown')
+    if (!md || !md.children.length) return
+    const blocks = md.children
+    // 分片挂载期间只挂了前几百块，这时按块定位会越算越偏，先按像素粗定位，
+    // 等整篇补齐了再做精确对齐
+    const complete = !mem.count || blocks.length >= mem.count
+    let block = complete && mem.idx >= 0 && mem.idx < blocks.length ? blocks[mem.idx] : null
+    // 序号对不上文字时（分片挂载、块拆分都会让序号漂）按文字找回来
+    if (block && mem.key && !(block.textContent || '').trim().startsWith(mem.key.slice(0, 24))) {
+      block = null
+    }
+    if (!block && complete && mem.key) {
+      for (let i = 0; i < blocks.length; i++) {
+        if ((blocks[i].textContent || '').trim().startsWith(mem.key.slice(0, 24))) {
+          block = blocks[i]
+          break
+        }
+      }
+    }
+    if (!block) {
       const max = Math.max(0, el.scrollHeight - el.clientHeight)
-      const y = Math.min(target, max)
-      if (Math.abs(el.scrollTop - y) > 2) el.scrollTo({ top: y, behavior: 'instant' })
-      if (ms === 700) cancel()
+      const y = Math.min(mem.y, max)
+      if (Math.abs(el.scrollTop - y) > 2) el.scrollTop = y
+      return
+    }
+    for (let i = 0; i < ROUNDS; i++) {
+      const top = el.getBoundingClientRect().top
+      // 绝对定位而不是累加，避免每一拍都在偏差上再叠偏差
+      const abs = el.scrollTop + (block.getBoundingClientRect().top - top) - mem.dy
+      const max = Math.max(0, el.scrollHeight - el.clientHeight)
+      const target = Math.max(0, Math.min(abs, max))
+      const delta = target - el.scrollTop
+      if (Math.abs(delta) <= 1) {
+        hits++
+        if (hits >= 2) settled = true
+        break
+      }
+      settled = false
+      hits = 0
+      // 单次最多挪 MAX_STEP，逼近而不是一步到位
+      el.scrollTop = target > el.scrollTop ? Math.min(target, el.scrollTop + MAX_STEP) : Math.max(target, el.scrollTop - MAX_STEP)
+    }
+  }
+
+  // 长文是 Worker 渲染 + 分片挂载来的，正文会一波一波变高：每波都补一次
+  function observe() {
+    const md = readerBox()?.querySelector('.markdown')
+    if (!md || md === watchedMd) return
+    if (restoreObserver) restoreObserver.disconnect()
+    watchedMd = md
+    let settle = 0
+    restoreObserver = new ResizeObserver(() => {
+      if (done || token !== restoreToken) return
+      // 等这一批 DOM 更新排完再量，别在中间态对齐
+      clearTimeout(settle)
+      settle = setTimeout(align, 100)
+      clearTimeout(stableTimer)
+      // 高度连续一段时间不再变，说明这波内容已经排完
+      stableTimer = setTimeout(finish, 1400)
+    })
+    restoreObserver.observe(md)
+    align()
+  }
+
+  // loadNote 是异步的，先按几拍贴，正文挂上来之后交给 ResizeObserver 跟着补
+  ;[0, 50, 110, 200, 320, 500, 700, 950, 1250, 1600, 2000].forEach((ms) =>
+    setTimeout(() => {
+      observe()
+      align()
     }, ms)
-  })
+  )
+  hardTimer = setTimeout(finish, 6000)
 }
 
 function openNote(slug, { addTab = true } = {}) {
