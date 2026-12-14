@@ -516,9 +516,92 @@ const outline = computed(() => {
   return out
 })
 
+// 大纲跳转：长文里屏外标题的高度是估算的，smooth 一边滚一边渲染，滚到半路目标就挪了，
+// 所以不走动画，直接落点，再反复几轮把标题顶回视口顶（每次落地都会让一批块真正渲染），
+// 最后守几秒，等图表图片撑高正文时继续钉住
+let jumpToken = 0
+let jumpTimer = 0
+let jumpObserver = null
+
+function stopJump() {
+  jumpToken++
+  clearInterval(jumpTimer)
+  jumpTimer = 0
+  if (jumpObserver) {
+    jumpObserver.disconnect()
+    jumpObserver = null
+  }
+  const box = readerBox()
+  if (box) box.style.removeProperty('overflow-anchor')
+  document.removeEventListener('wheel', onJumpUser, true)
+  document.removeEventListener('touchmove', onJumpUser, true)
+  document.removeEventListener('keydown', onJumpUser, true)
+  document.removeEventListener('pointerdown', onJumpUser, true)
+}
+function onJumpUser() {
+  stopJump()
+}
+
 function scrollTo(id) {
-  const el = document.getElementById(id)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const box = readerBox()
+  if (!box || !document.getElementById(id)) return
+  // 正在恢复阅读进度的话，先让它停下，别两边抢滚动
+  restoreToken++
+  if (restoreObserver) {
+    restoreObserver.disconnect()
+    restoreObserver = null
+    watchedMd = null
+  }
+  stopJump()
+  const token = jumpToken
+  box.style.overflowAnchor = 'none'
+
+  // 每次都按 id 重新取：正文重排时标题节点会被换掉
+  function pin(offset) {
+    const t = document.getElementById(id)
+    const cur = readerBox()
+    if (!t || !cur) return 0
+    const diff = t.getBoundingClientRect().top - cur.getBoundingClientRect().top - offset
+    if (Math.abs(diff) > 1 && Math.abs(diff) < 6000) cur.scrollTop += diff
+    return diff
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const t = document.getElementById(id)
+    if (!t) break
+    try {
+      t.scrollIntoView({ block: 'start', behavior: 'instant' })
+    } catch {
+      t.scrollIntoView(true)
+    }
+    if (Math.abs(pin(8)) <= 1) break
+  }
+
+  // 正文之后还会陆续撑高（图片、图表），高度一变就把标题顶回原位。
+  // 用 ResizeObserver 而不是只看定时器：后台标签页里定时器会被节流
+  const md = box.querySelector('.markdown')
+  if (md) {
+    jumpObserver = new ResizeObserver(() => {
+      if (token !== jumpToken) return
+      pin(8)
+    })
+    jumpObserver.observe(md)
+  }
+
+  const startedAt = performance.now()
+  jumpTimer = setInterval(() => {
+    if (token !== jumpToken) {
+      clearInterval(jumpTimer)
+      return
+    }
+    if (performance.now() - startedAt > 6000) return stopJump()
+    pin(8)
+  }, 280)
+
+  document.addEventListener('wheel', onJumpUser, { capture: true, passive: true })
+  document.addEventListener('touchmove', onJumpUser, { capture: true, passive: true })
+  document.addEventListener('keydown', onJumpUser, true)
+  document.addEventListener('pointerdown', onJumpUser, true)
 }
 
 // Obsidian 式折叠大纲：有子标题的层级可展开/收起，收起后整枝隐藏
