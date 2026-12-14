@@ -506,6 +506,46 @@ html.nav-loading::after {
   background: transparent;
 }
 
+/* 笔记页的正文和大纲例外：平时隐形，鼠标进到哪个窗口，哪个才浮出滑动条。
+   scrollbar-gutter: stable 先把槽位留好，免得滑动条一出现把文字挤得重排 */
+@media (min-width: 901px) {
+  .reader,
+  .outline {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    scrollbar-gutter: stable;
+  }
+  .reader:hover,
+  .outline:hover {
+    scrollbar-color: rgba(126, 84, 46, 0.42) transparent;
+  }
+  .reader::-webkit-scrollbar,
+  .outline::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .reader::-webkit-scrollbar-track,
+  .outline::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  /* Windows 默认会画上下两个小箭头，删掉，只留一条干净的滑杆 */
+  .reader::-webkit-scrollbar-button,
+  .outline::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+  .reader::-webkit-scrollbar-thumb,
+  .outline::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 4px;
+  }
+  .reader:hover::-webkit-scrollbar-thumb,
+  .outline:hover::-webkit-scrollbar-thumb {
+    background: rgba(126, 84, 46, 0.42);
+  }
+}
+
 /* ===== 移动端基础：平板与手机 ===== */
 @media (max-width: 900px) {
   :root {
