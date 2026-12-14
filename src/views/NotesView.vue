@@ -242,11 +242,6 @@ function restoreScroll(slug) {
 
   let settled = false
   let hits = 0
-  // 屏外块是按 contain-intrinsic-size 估算的，长文里几千块累计下来能差十几万像素，
-  // 一口气跳过去会落到别的段落。所以分几次逼近：每次挪一段，路径上的块真正渲染出来，
-  // 坐标随之变准，几轮之后就收敛到同一段落
-  const MAX_STEP = 40000
-  const ROUNDS = 12
 
   function align() {
     if (done || token !== restoreToken) return
@@ -278,22 +273,24 @@ function restoreScroll(slug) {
       if (Math.abs(el.scrollTop - y) > 2) el.scrollTop = y
       return
     }
-    for (let i = 0; i < ROUNDS; i++) {
+    // 先把目标块滚进视口，让它的真实尺寸定下来（屏外的块是按 contain-intrinsic-size
+// 估算的，坐标会差出几万像素），再按"块顶 - 视口顶 = 当初的偏移"做精确修正。
+// 修正本身会再渲染一批块，所以反复几轮直到不再动
+    for (let i = 0; i < 4; i++) {
+      try {
+        block.scrollIntoView({ block: 'start', behavior: 'instant' })
+      } catch {
+        block.scrollIntoView(true)
+      }
       const top = el.getBoundingClientRect().top
-      // 绝对定位而不是累加，避免每一拍都在偏差上再叠偏差
-      const abs = el.scrollTop + (block.getBoundingClientRect().top - top) - mem.dy
-      const max = Math.max(0, el.scrollHeight - el.clientHeight)
-      const target = Math.max(0, Math.min(abs, max))
-      const delta = target - el.scrollTop
-      if (Math.abs(delta) <= 1) {
+      const diff = block.getBoundingClientRect().top - top - mem.dy
+      if (Math.abs(diff) <= 1) {
         hits++
         if (hits >= 2) settled = true
         break
       }
-      settled = false
       hits = 0
-      // 单次最多挪 MAX_STEP，逼近而不是一步到位
-      el.scrollTop = target > el.scrollTop ? Math.min(target, el.scrollTop + MAX_STEP) : Math.max(target, el.scrollTop - MAX_STEP)
+      el.scrollTop += diff
     }
   }
 
