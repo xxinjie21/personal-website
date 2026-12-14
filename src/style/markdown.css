@@ -87,22 +87,24 @@
 }
 /* Mermaid 图表：跟正文同一张纸，不额外加框感 */
 .markdown .md-mermaid {
-  margin: 4px 0 18px;
-  padding: 16px 12px;
+  margin: 4px auto 18px;
+  padding: 14px 16px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 12px;
+  /* 卡片贴着图走，图小的时候别留一大块空白 */
+  width: fit-content;
+  max-width: 100%;
   /* 竖长的流程图按宽度撑开会占两屏：框限高，图保持原比例，超出在框内滚 */
   max-height: 58vh;
   overflow: auto;
   text-align: center;
   line-height: 0;
 }
-/* 不能直接在 SVG 上压高度：mermaid 的宽是 100%，压高会把它挤成竖条。
-   按容器宽度铺满会把字放到巨大，所以卡一个 720px 上限，超出在框里滚 */
+/* 尺寸由 mermaid.js 按 viewBox 算好写进内联样式，这里只做兜底 */
 .markdown .md-mermaid svg {
-  max-width: min(100%, 600px) !important;
-  height: auto !important;
+  max-width: 100%;
+  height: auto;
 }
 .markdown .md-mermaid svg text,
 .markdown .md-mermaid svg tspan {

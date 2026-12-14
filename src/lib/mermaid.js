@@ -79,6 +79,38 @@ function escapeHtml(s = '') {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
+// mermaid 输出的 svg 是 width=100%，铺满正文会把整张图放大三四倍（字比正文大一倍）。
+// 按它自己的 viewBox 尺寸出图：只缩不放，最高到六成屏高。
+function fitMermaid(svg, holder) {
+  const vb = svg.viewBox && svg.viewBox.baseVal
+  if (!vb || !vb.width || !vb.height) {
+    svg.style.height = 'auto'
+    return
+  }
+  const boxW = Math.max(160, holder.clientWidth - 24)
+  const maxH = Math.max(280, window.innerHeight * 0.6)
+  const scale = Math.min(1, boxW / vb.width, maxH / vb.height)
+  svg.style.width = `${Math.round(vb.width * scale)}px`
+  svg.style.height = `${Math.round(vb.height * scale)}px`
+  svg.style.maxWidth = '100%'
+}
+
+let resizeBound = false
+function bindMermaidResize() {
+  if (resizeBound) return
+  resizeBound = true
+  window.addEventListener(
+    'resize',
+    () => {
+      document.querySelectorAll('.md-mermaid svg').forEach((svg) => {
+        const holder = svg.closest('.md-mermaid')
+        if (holder) fitMermaid(svg, holder)
+      })
+    },
+    { passive: true }
+  )
+}
+
 /**
  * 把正文里的 ```mermaid 代码块换成真图。
  * 语法错误时不炸页面：退回源码展示，并标一句提示。
@@ -117,13 +149,14 @@ export async function renderMermaidBlocks(root) {
     try {
       const { svg } = await mermaid.render(id, src)
       holder.innerHTML = svg
+      pre.replaceWith(holder)
       const svgEl = holder.querySelector('svg')
       if (svgEl) {
         svgEl.removeAttribute('height')
-        svgEl.style.maxWidth = '100%'
-        svgEl.style.height = 'auto'
+        // 必须先进 DOM 才量得到容器宽度
+        fitMermaid(svgEl, holder)
+        bindMermaidResize()
       }
-      pre.replaceWith(holder)
     } catch (err) {
       // 渲染阶段失败：清掉 mermaid 临时塞进 body 的节点，退回源码
       document.getElementById(id)?.remove()
