@@ -117,57 +117,87 @@ function bindMermaidResize() {
 /**
  * 把正文里的 ```mermaid 代码块换成真图。
  * 语法错误时不炸页面：退回源码展示，并标一句提示。
+ * 图表库本身 700KB 起，所以先占位，滚到附近（800px 内）才下载 + 渲染：
+ * 长文里十几张图不会在首屏把带宽和主线程一次性吃掉。
  */
 export async function renderMermaidBlocks(root) {
   if (!root) return
   const codes = Array.from(root.querySelectorAll('pre > code')).filter(isMermaidCode)
   if (!codes.length) return
 
-  const mermaid = await loadMermaid()
-
+  const jobs = []
   for (const code of codes) {
     const pre = code.parentElement
     if (!pre || pre.dataset.mermaidDone) continue
     pre.dataset.mermaidDone = '1'
 
-    const src = code.textContent || ''
     const holder = document.createElement('div')
-    holder.className = 'md-mermaid'
-    const id = `mmd-${Date.now().toString(36)}-${seq++}`
+    holder.className = 'md-mermaid md-mermaid-pending'
+    holder.innerHTML = '<div class="md-mermaid-hold">图表待显示</div>'
+    pre.replaceWith(holder)
+    jobs.push({ holder, src: code.textContent || '' })
+  }
+  if (!jobs.length) return
 
-    let ok = true
-    try {
-      await mermaid.parse(src)
-    } catch {
-      ok = false
-    }
+  // 串行渲染：mermaid.render 并发跑会互相抢临时节点
+  let chain = Promise.resolve()
+  const queue = (job) => {
+    chain = chain.then(() => renderOne(job)).catch((e) => console.warn('[mermaid]', e))
+  }
 
-    if (!ok) {
-      holder.classList.add('md-mermaid-error')
-      holder.innerHTML = `<p class="md-mermaid-tip">图表语法有问题，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
-      pre.replaceWith(holder)
-      continue
-    }
+  if (typeof IntersectionObserver === 'undefined') {
+    jobs.forEach(queue)
+    return chain
+  }
 
-    try {
-      const { svg } = await mermaid.render(id, src)
-      holder.innerHTML = svg
-      pre.replaceWith(holder)
-      const svgEl = holder.querySelector('svg')
-      if (svgEl) {
-        svgEl.removeAttribute('height')
-        // 必须先进 DOM 才量得到容器宽度
-        fitMermaid(svgEl, holder)
-        bindMermaidResize()
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue
+        io.unobserve(en.target)
+        const job = jobs.find((j) => j.holder === en.target)
+        if (job) queue(job)
       }
-    } catch (err) {
-      // 渲染阶段失败：清掉 mermaid 临时塞进 body 的节点，退回源码
-      document.getElementById(id)?.remove()
-      document.getElementById(`d${id}`)?.remove()
-      holder.classList.add('md-mermaid-error')
-      holder.innerHTML = `<p class="md-mermaid-tip">图表渲染失败，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
-      pre.replaceWith(holder)
-      console.warn('[mermaid]', err)
+    },
+    { rootMargin: '800px 0px 800px 0px' }
+  )
+  jobs.forEach((j) => io.observe(j.holder))
+  return chain
+}
+
+async function renderOne({ holder, src }) {
+  if (!holder.isConnected) return
+  const mermaid = await loadMermaid()
+  const id = `mmd-${Date.now().toString(36)}-${seq++}`
+
+  try {
+    await mermaid.parse(src)
+  } catch {
+    holder.classList.remove('md-mermaid-pending')
+    holder.classList.add('md-mermaid-error')
+    holder.innerHTML = `<p class="md-mermaid-tip">图表语法有问题，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
+    return
+  }
+
+  try {
+    const { svg } = await mermaid.render(id, src)
+    if (!holder.isConnected) return
+    holder.classList.remove('md-mermaid-pending')
+    holder.innerHTML = svg
+    const svgEl = holder.querySelector('svg')
+    if (svgEl) {
+      svgEl.removeAttribute('height')
+      // 必须先进 DOM 才量得到容器宽度
+      fitMermaid(svgEl, holder)
+      bindMermaidResize()
     }
+  } catch (err) {
+    // 渲染阶段失败：清掉 mermaid 临时塞进 body 的节点，退回源码
+    document.getElementById(id)?.remove()
+    document.getElementById(`d${id}`)?.remove()
+    holder.classList.remove('md-mermaid-pending')
+    holder.classList.add('md-mermaid-error')
+    holder.innerHTML = `<p class="md-mermaid-tip">图表渲染失败，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
+    console.warn('[mermaid]', err)
   }
 }

@@ -100,6 +100,20 @@
   text-align: center;
   line-height: 0;
 }
+/* 还没滚到跟前的图表：留一块小占位，别让页面高度抖 */
+.markdown .md-mermaid-pending {
+  min-width: 220px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.markdown .md-mermaid-hold {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
 /* 尺寸由 mermaid.js 按 viewBox 算好写进内联样式，这里只做兜底 */
 .markdown .md-mermaid svg {
   max-width: 100%;

@@ -41,12 +41,23 @@ const drawScrub = (scroller) => {
   clearTimeout(scrubTimer)
   scrubTimer = setTimeout(() => el.classList.remove('on'), 900)
 }
+// 全局滚动监听：长文滚动时这个回调每帧都在跑，内部还要读 scrollHeight（会触发重排），
+// 所以合并到一帧一次，并把 .reader 的查找提到回调外缓存
+let scrollRaf = 0
+let scrollTarget = null
 const onScroll = (e) => {
-  const reader = document.querySelector('.reader')
-  const y = Math.max(window.scrollY || 0, reader ? reader.scrollTop : 0)
-  lifted.value = y > 8
   const t = e && e.target
-  drawScrub(t && t.scrollTop !== undefined ? t : null)
+  if (t && t !== document && t !== document.documentElement && t !== window) scrollTarget = t
+  if (scrollRaf) return
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0
+    const reader = document.querySelector('.reader')
+    const y = Math.max(window.scrollY || 0, reader ? reader.scrollTop : 0)
+    lifted.value = y > 8
+    const t2 = scrollTarget
+    scrollTarget = null
+    drawScrub(t2 && t2.scrollTop !== undefined ? t2 : reader && reader.scrollTop > 0 ? reader : null)
+  })
 }
 let scrubRaf = 0
 const onMove = (e) => {

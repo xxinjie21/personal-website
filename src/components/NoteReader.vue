@@ -31,7 +31,58 @@ const updatedText = computed(() => {
 })
 
 const bodyRef = ref(null)
-const html = computed(() => (props.note ? renderMarkdown(props.note.content || '') : ''))
+const html = ref('')
+
+// 长文渲染挪到 Worker：几十万字的笔记在主线程里解析要好几秒，页面会整个僵住。
+// 短文仍走同步（Worker 启动 + 往返反而更慢）。
+const LONG_DOC_CHARS = 24000
+let mdWorker = null
+let renderSeq = 0
+
+function getWorker() {
+  if (mdWorker !== null) return mdWorker
+  try {
+    mdWorker = new Worker(new URL('../lib/markdown.worker.js', import.meta.url), { type: 'module' })
+  } catch {
+    mdWorker = false
+  }
+  return mdWorker
+}
+
+async function renderNote() {
+  const note = props.note
+  if (!note) {
+    html.value = ''
+    return
+  }
+  const content = note.content || ''
+  const seq = ++renderSeq
+
+  if (content.length < LONG_DOC_CHARS) {
+    html.value = renderMarkdown(content)
+    return
+  }
+
+  const worker = getWorker()
+  if (!worker) {
+    html.value = renderMarkdown(content)
+    return
+  }
+
+  const out = await new Promise((resolve) => {
+    const onMsg = (e) => {
+      if (!e.data || e.data.id !== seq) return
+      worker.removeEventListener('message', onMsg)
+      resolve(typeof e.data.html === 'string' ? e.data.html : '')
+    }
+    worker.addEventListener('message', onMsg)
+    worker.postMessage({ id: seq, content })
+  })
+
+  // 期间已经切到别的笔记：这份结果直接丢掉
+  if (seq !== renderSeq) return
+  html.value = out
+}
 
 let observer = null
 
@@ -85,38 +136,76 @@ function bindBody() {
 }
 
 // 长公式：先按容器宽度等比缩一点，尽量一屏看全；缩到 0.8 倍仍放不下的才留给横向滚动
+// 单块测量：一次 layout 读 + 一次写，避免几千个公式块交替读写把主线程堵死
+function fitMathBlock(mb) {
+  mb.style.fontSize = ''
+  const base = parseFloat(getComputedStyle(mb).fontSize)
+  if (!base) return
+  const cw = mb.clientWidth
+  const sw = mb.scrollWidth
+  if (sw <= cw + 1) return
+  const k = cw / sw
+  if (k < 0.7) return
+  let size = base * k * 0.99
+  mb.style.fontSize = `${size.toFixed(2)}px`
+  const sw2 = mb.scrollWidth
+  if (sw2 > cw + 1) {
+    size = parseFloat(mb.style.fontSize) * (cw / sw2)
+    mb.style.fontSize = `${size.toFixed(2)}px`
+  }
+}
+
+// 公式只在快滚到眼前时才量一次：31 万字的笔记有 1600+ 个公式块，
+// 一次性全量测量会触发上千次强制重排（首屏实测 11 秒、滚动 6 帧）
+let mathIO = null
+function ensureMathIO() {
+  if (mathIO || typeof IntersectionObserver === 'undefined') return
+  mathIO = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue
+        fitMathBlock(en.target)
+        mathIO.unobserve(en.target)
+      }
+    },
+    { rootMargin: '400px 0px 400px 0px' }
+  )
+}
+
 function fitMathBlocks(root = bodyRef.value) {
   if (!root) return
-  root.querySelectorAll('.md-math-block').forEach((mb) => {
-    mb.style.fontSize = ''
-    const base = parseFloat(getComputedStyle(mb).fontSize)
-    if (!base) return
-    const cw = mb.clientWidth
-    const sw = mb.scrollWidth
-    if (sw <= cw + 1) return
-    const k = cw / sw
-    if (k < 0.7) return
-    let size = base * k * 0.99
-    mb.style.fontSize = `${size.toFixed(2)}px`
-    const sw2 = mb.scrollWidth
-    if (sw2 > cw + 1) {
-      size = parseFloat(mb.style.fontSize) * (cw / sw2)
-      mb.style.fontSize = `${size.toFixed(2)}px`
-    }
-  })
+  const blocks = root.querySelectorAll('.md-math-block')
+  if (!blocks.length) return
+  ensureMathIO()
+  if (!mathIO) {
+    blocks.forEach(fitMathBlock)
+    return
+  }
+  blocks.forEach((mb) => mathIO.observe(mb))
 }
+
 let fitTimer = 0
 function onResize() {
   clearTimeout(fitTimer)
-  fitTimer = setTimeout(() => fitMathBlocks(), 160)
+  fitTimer = setTimeout(() => {
+    const root = bodyRef.value
+    if (!root) return
+    // 只重算已经量过、确实缩过的那些，其余交给滚动时的观察器
+    root.querySelectorAll('.md-math-block').forEach((mb) => {
+      if (mb.style.fontSize) fitMathBlock(mb)
+    })
+  }, 200)
 }
 
 // 关键词高亮：只在文本节点上包裹，不破坏代码块结构
 function applyHighlight() {
   const el = bodyRef.value
-  const kw = props.highlight.trim()
   if (!el) return
-  el.querySelectorAll('.kw-hit').forEach((node) => {
+  const kw = props.highlight.trim()
+  const old = el.querySelectorAll('.kw-hit')
+  // 没有关键词也没有残留高亮：直接跳过，别对几十万节点跑 normalize
+  if (!kw && !old.length) return
+  old.forEach((node) => {
     node.replaceWith(document.createTextNode(node.textContent))
   })
   el.normalize()
@@ -160,11 +249,64 @@ watch(
 
 // 正文一变就把增强补齐：图片灯箱、双链、md 相对链接、公式缩放、Mermaid
 // （直接带 note 参数打开时 slug 监听不触发，所以这里必须兜到底）
+// 长文分片挂载：31 万字的笔记一次塞进 DOM，光布局就要 3 秒（实测），页面白屏等到以为卡死。
+// 先挂前 140 块让人马上能读，其余按帧补，视觉上就是「下面还在往下铺」。
+let mountRaf = 0
+
+function mountBody() {
+  const el = bodyRef.value
+  if (!el) return
+  if (mountRaf) {
+    cancelAnimationFrame(mountRaf)
+    mountRaf = 0
+  }
+  const src = html.value || ''
+  el.textContent = ''
+  if (!src) return
+
+  const tpl = document.createElement('div')
+  tpl.innerHTML = src
+  const kids = Array.from(tpl.childNodes)
+  if (!kids.length) return
+
+  const FIRST = 300
+  const first = document.createDocumentFragment()
+  kids.slice(0, FIRST).forEach((n) => first.appendChild(n))
+  el.appendChild(first)
+  bindBody()
+
+  let i = FIRST
+  if (i >= kids.length) return
+  // 剩下的下一帧一次铺完：分太多批，每一批都要重排整个正文，总时间反而更长
+  const CHUNK = 100000
+  const step = () => {
+    mountRaf = 0
+    if (!el.isConnected) return
+    const frag = document.createDocumentFragment()
+    const end = Math.min(i + CHUNK, kids.length)
+    while (i < end) frag.appendChild(kids[i++])
+    el.appendChild(frag)
+    if (i < kids.length) {
+      mountRaf = requestAnimationFrame(step)
+    } else {
+      // 全部铺完再补一次：后段的双链、图片、Mermaid 才能接上
+      bindBody()
+    }
+  }
+  mountRaf = requestAnimationFrame(step)
+}
+
+watch(
+  () => props.note,
+  () => renderNote(),
+  { immediate: true }
+)
+
 watch(
   html,
   async () => {
     await nextTick()
-    bindBody()
+    mountBody()
   },
   { immediate: true, flush: 'post' }
 )
@@ -174,17 +316,33 @@ watch(
   () => nextTick().then(applyHighlight)
 )
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  if (mountRaf) cancelAnimationFrame(mountRaf)
+  if (mdWorker) {
+    try {
+      mdWorker.terminate()
+    } catch {}
+    mdWorker = null
+  }
+})
 
 defineExpose({ bindBody })
 
 // 阅读进度：容器滚动比例，喂给顶部那条 2px 暖橙细线
+// rAF 节流：长文滚动时别每一帧都去读 scrollHeight / 改响应式
 const prog = ref(0)
 const readerEl = ref(null)
+let scrollTick = false
 function onScroll(e) {
+  if (scrollTick) return
   const el = e.currentTarget
-  const total = el.scrollHeight - el.clientHeight
-  prog.value = total > 8 ? Math.min(1, Math.max(0, el.scrollTop / total)) : 0
+  scrollTick = true
+  requestAnimationFrame(() => {
+    scrollTick = false
+    const total = el.scrollHeight - el.clientHeight
+    prog.value = total > 8 ? Math.min(1, Math.max(0, el.scrollTop / total)) : 0
+  })
 }
 function toTop() {
   readerEl.value?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -262,7 +420,7 @@ function onMathKey(e) {
           <span v-for="alias in note.aliases" :key="alias" class="alias">别名：{{ alias }}</span>
         </div>
       </header>
-      <div ref="bodyRef" class="markdown" v-html="html" @click="onMathClick"></div>
+      <div ref="bodyRef" class="markdown" @click="onMathClick"></div>
 
       <nav v-if="prev || next" class="pager">
         <button v-if="prev" type="button" class="pager-btn prev" @click="emit('open', prev.slug)">
@@ -296,8 +454,9 @@ function onMathKey(e) {
   overflow-y: auto;
   /* 进度条比正文宽 44px，锁死横向滚动，避免底部出现一条假的横向滑条 */
   overflow-x: hidden;
-  scroll-behavior: smooth;
+  /* 不要写 scroll-behavior: smooth：它会让长文的每一帧滚动都走插值，鼠标滚轮也变黏 */
   padding: 0 44px 90px;
+  overscroll-behavior: contain;
 }
 /* 阅读进度线：贴住阅读区顶边，随滚动从左往右长 */
 .read-bar {
@@ -312,8 +471,6 @@ function onMathKey(e) {
   border-radius: 2px;
   background: linear-gradient(90deg, rgba(217, 87, 26, 0), var(--accent) 45%, var(--accent-cream));
   transform-origin: 0 50%;
-  /* 换成缓出曲线：滚快了也像“顺手拉长”，不是硬跟手 */
-  transition: transform 0.24s var(--ease);
   box-shadow: 0 0 10px rgba(217, 87, 26, 0.5);
   pointer-events: none;
 }
@@ -335,20 +492,15 @@ function onMathKey(e) {
     transform: none;
   }
 }
-/* 正文块依次浮现：前 10 块按 18ms 递减错峰，后面的块直接跟上，长文也不拖 */
+/* 正文块依次浮现：只给头 12 块做入场，长文几千块全挂动画会把主线程压死 */
 .markdown > * {
+  /* 屏外块跳过样式计算/布局/绘制，靠占位高度撑住滚动条（长文滚动流畅的关键） */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+.markdown > *:nth-child(-n + 12) {
   animation: block-in 0.4s var(--ease) both;
 }
-.markdown > *:nth-child(1) { animation-delay: 0.04s; }
-.markdown > *:nth-child(2) { animation-delay: 0.058s; }
-.markdown > *:nth-child(3) { animation-delay: 0.076s; }
-.markdown > *:nth-child(4) { animation-delay: 0.094s; }
-.markdown > *:nth-child(5) { animation-delay: 0.112s; }
-.markdown > *:nth-child(6) { animation-delay: 0.13s; }
-.markdown > *:nth-child(7) { animation-delay: 0.148s; }
-.markdown > *:nth-child(8) { animation-delay: 0.166s; }
-.markdown > *:nth-child(9) { animation-delay: 0.184s; }
-.markdown > *:nth-child(10) { animation-delay: 0.2s; }
 @keyframes block-in {
   from {
     opacity: 0;
