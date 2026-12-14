@@ -87,8 +87,9 @@ function fitMermaid(svg, holder) {
     svg.style.height = 'auto'
     return
   }
-  const boxW = Math.max(160, holder.clientWidth - 24)
-  const maxH = Math.max(280, window.innerHeight * 0.6)
+  const boxW = Math.max(160, holder.clientWidth - 32)
+  // 高度上限按一屏留点余量：图要能整张看完，不能在框里滚
+  const maxH = Math.max(320, window.innerHeight * 0.78)
   const scale = Math.min(1, boxW / vb.width, maxH / vb.height)
   svg.style.width = `${Math.round(vb.width * scale)}px`
   svg.style.height = `${Math.round(vb.height * scale)}px`

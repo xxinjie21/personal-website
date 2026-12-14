@@ -95,9 +95,8 @@
   /* 卡片贴着图走，图小的时候别留一大块空白 */
   width: fit-content;
   max-width: 100%;
-  /* 竖长的流程图按宽度撑开会占两屏：框限高，图保持原比例，超出在框内滚 */
-  max-height: 58vh;
-  overflow: auto;
+  /* 不设限高也不在框内滚：图要一次看全，太高就跟着页面滚 */
+  overflow: visible;
   text-align: center;
   line-height: 0;
 }
