@@ -261,15 +261,14 @@ function restoreScroll(slug) {
       const b = md.children[mem.idx]
       const top = cur.getBoundingClientRect().top
       const diff = b.getBoundingClientRect().top - top - mem.dy
-      // 只收一屏半以内的漂移（图片、图表撑高造成的那种）；差得离谱说明序号已经对不上，
+      // 只收几千像素以内的漂移（图片、图表撑高造成的那种）；差得离谱说明序号已经对不上，
       // 硬掰只会把人甩到别处，宁可放手
-      if (Math.abs(diff) > cur.clientHeight * 1.5) return finish()
+      if (Math.abs(diff) > 6000) return finish()
       if (Math.abs(diff) > 24) cur.scrollTop += diff
     }, 280)
   }
 
   let settled = false
-  let hits = 0
 
   function align() {
     if (done || guarding || token !== restoreToken) return
@@ -313,16 +312,11 @@ function restoreScroll(slug) {
       const top = el.getBoundingClientRect().top
       const diff = block.getBoundingClientRect().top - top - mem.dy
       if (Math.abs(diff) <= 1) {
-        hits++
-        if (hits >= 2) {
-          // 已经贴在同一段落的同一位置，转成守护期：图片、图表继续撑高正文时
-          // 只看不动手，真被推走了再拉回来
-          settled = true
-          startGuard()
-        }
+        // 第一次贴准就进守护期，不用等第二次：长文里正文一变高，机会就没了
+        settled = true
+        startGuard()
         break
       }
-      hits = 0
       el.scrollTop += diff
     }
   }
