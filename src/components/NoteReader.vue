@@ -10,6 +10,7 @@ const props = defineProps({
   highlight: { type: String, default: '' },
   prev: { type: Object, default: null },
   next: { type: Object, default: null },
+  resolveNote: { type: Function, default: null },
 })
 const emit = defineEmits(['open', 'lightbox', 'rendered'])
 
@@ -34,10 +35,39 @@ const html = computed(() => (props.note ? renderMarkdown(props.note.content || '
 
 let observer = null
 
+// 笔记里指向别的 md 的相对链接：换成站内路由，否则点开就是 404
+function bindMdLink(a) {
+  if (a.dataset.mdLink) return
+  a.dataset.mdLink = '1'
+  if (!props.resolveNote) return
+  const href = a.getAttribute('href') || ''
+  if (/^(https?:|mailto:|javascript:|#|\/)/i.test(href)) return
+  const slug = props.resolveNote(href, props.note?.rel || '')
+  if (!slug) {
+    // 指向仓库外的笔记（比如被排除的 labs/）：留着链接只会点出 404
+    if (/\.md$/i.test(href.split('#')[0])) {
+      a.removeAttribute('href')
+      a.classList.add('md-link-missing')
+      a.title = '这篇笔记不在站点内'
+    }
+    return
+  }
+  a.setAttribute('href', `${import.meta.env.BASE_URL || '/'}notes?note=${encodeURIComponent(slug)}`)
+  a.classList.add('note-link')
+  a.addEventListener('click', (e) => {
+    // 中键 / Ctrl 点击留给浏览器开新标签
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return
+    e.preventDefault()
+    emit('open', slug)
+  })
+}
+
 function bindBody() {
   const el = bodyRef.value
   if (!el) return
   enhanceRendered(el)
+
+  el.querySelectorAll('a[href]').forEach(bindMdLink)
 
   el.querySelectorAll('.wiki-link').forEach((a) => {
     a.addEventListener('click', (e) => {
@@ -124,19 +154,17 @@ watch(
   () => props.note?.slug,
   async () => {
     await nextTick()
-    bindBody()
-    // 正文挂好之后再通知外层：此时标题都在 DOM 里，大纲可以定位当前项
     emit('rendered', props.note?.slug)
   }
 )
 
-// 直接带 note 参数打开时不会触发上面的 slug 监听，这里按正文变化兜一次：
-// 只做 Mermaid（其余增强在 bindBody 里，重复做会重复加按钮）
+// 正文一变就把增强补齐：图片灯箱、双链、md 相对链接、公式缩放、Mermaid
+// （直接带 note 参数打开时 slug 监听不触发，所以这里必须兜到底）
 watch(
   html,
   async () => {
     await nextTick()
-    renderMermaidBlocks(bodyRef.value).catch((e) => console.warn('[mermaid]', e))
+    bindBody()
   },
   { immediate: true, flush: 'post' }
 )
@@ -290,8 +318,9 @@ function onMathKey(e) {
   pointer-events: none;
 }
 /* 换笔记：正文淡入 + 轻微上浮，切篇不“闪” */
+/* 宽屏别把正文挤成窄条，两侧留大片空白：跟着视口走，1080px 封顶 */
 .article {
-  max-width: 768px;
+  max-width: min(100%, clamp(760px, 58vw, 1080px));
   margin: 0 auto;
   padding-top: 34px;
   animation: article-in 0.34s var(--ease) both;
@@ -338,7 +367,7 @@ function onMathKey(e) {
 }
 /* 加载骨架：几道灰条从左往右扫一道光，比“加载中…”更像在等东西 */
 .skeleton {
-  max-width: 768px;
+  max-width: min(100%, clamp(760px, 58vw, 1080px));
   margin: 0 auto;
   padding-top: 40px;
   display: flex;

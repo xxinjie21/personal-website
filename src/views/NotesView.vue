@@ -28,6 +28,29 @@ function resolveTarget(target) {
   return bySlug.get(t) || bySlug.get(t.replace(/\//g, '-')) || byBase.get(base) || byTitle.get(t.toLowerCase()) || byAlias.get(t.toLowerCase()) || null
 }
 
+// 正文里的相对链接（[标题](02-python/xx.md)）在网站上会 404，改成站内路由
+const relMap = new Map(notes.map((n) => [n.rel.replace(/\.md$/i, '').replace(/\\/g, '/'), n.slug]))
+
+function resolveRelPath(href, baseRel) {
+  const raw = String(href || '').split('#')[0].split('?')[0]
+  let clean
+  try {
+    clean = decodeURI(raw)
+  } catch {
+    clean = raw
+  }
+  clean = clean.replace(/\\/g, '/')
+  if (!/\.md$/i.test(clean)) return null
+  const base = String(baseRel || '').replace(/\\/g, '/').replace(/\/[^/]*$/, '')
+  const stack = clean.startsWith('/') ? [] : base.split('/').filter(Boolean)
+  for (const seg of clean.replace(/^\//, '').split('/')) {
+    if (seg === '..') stack.pop()
+    else if (seg && seg !== '.') stack.push(seg)
+  }
+  const rel = stack.join('/').replace(/\.md$/i, '')
+  return relMap.get(rel) || null
+}
+
 // 正文懒加载
 const noteModules = import.meta.glob('../data/notes/*.json')
 const loaded = ref(null)
@@ -708,6 +731,7 @@ watch(
         :highlight="keyword"
         :prev="prevNote"
         :next="nextNote"
+        :resolve-note="resolveRelPath"
         @open="followLink"
         @lightbox="toggleLightbox"
         @rendered="trackHeading"

@@ -98,6 +98,8 @@
 }
 .markdown .md-mermaid svg {
   max-width: 100%;
+  max-height: 62vh;
+  width: auto;
   height: auto;
 }
 .markdown .md-mermaid svg text,
@@ -169,6 +171,12 @@
   color: var(--accent);
   border-bottom: 1px dashed rgba(255, 140, 70, 0.5);
   cursor: pointer;
+}
+/* 指向仓库外的笔记：不可跳，别让人点出 404 */
+.markdown .md-link-missing {
+  color: var(--text-muted);
+  border-bottom: 1px dotted var(--border);
+  cursor: help;
 }
 .markdown .wiki-link:hover {
   background: rgba(217, 87, 26, 0.12);
