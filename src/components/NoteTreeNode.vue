@@ -23,7 +23,7 @@ const isOpen = computed(() => !!props.openPaths[props.node.path])
       :class="'d' + Math.min(depth, 3)"
       type="button"
       :title="node.path"
-      :style="{ paddingLeft: depth * 6 + 'px' }"
+      :style="{ paddingLeft: depth * 10 + 'px' }"
       @click="emit('toggle', node.path)"
     >
       <Icon name="chevron-right" class="caret" :class="{ open: isOpen }" :size="9" :weight="1.9" />
@@ -49,7 +49,7 @@ const isOpen = computed(() => !!props.openPaths[props.node.path])
         class="file"
         :class="{ active: note.slug === activeSlug }"
         :title="note.rel"
-        :style="{ paddingLeft: (node.name ? (depth + 1) * 6 + 12 : 7) + 'px' }"
+        :style="{ paddingLeft: (node.name ? (depth + 1) * 10 + 12 : 7) + 'px' }"
         @click="emit('select', note.slug)"
       >
         <Icon name="file" class="ico fileico" :size="11" />
@@ -73,7 +73,7 @@ export default { name: 'NoteTreeNode' }
 .group.nest::before {
   content: '';
   position: absolute;
-  left: calc(var(--depth) * 6px - 4px);
+  left: calc(var(--depth) * 10px - 4px);
   top: 3px;
   bottom: 3px;
   width: 1px;

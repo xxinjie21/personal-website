@@ -53,6 +53,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   if (stopGuard) stopGuard()
+  if (thumbIO) thumbIO.disconnect()
 })
 
 // 整页缩回卡片缩略窗的位置
@@ -162,18 +163,31 @@ function untilt(e) {
   e.currentTarget.style.setProperty('--ry', '0deg')
 }
 
-// 悬停实时预览：第一次指向卡片才加载该页的 iframe，之后复用
+// 缩略预览：卡片进视口就把该页 iframe 装进来直接显示，不用悬停触发
+const gridEl = ref(null)
 const thumbOn = ref({})
-const thumbReady = ref({})
 const thumbSrc = (s) => `${import.meta.env.BASE_URL}pagedocs/${s}.html`
-function warmThumb(p) {
-  // 触屏没有悬停，别为了一次轻触去拉整页 iframe
-  if (!window.matchMedia('(hover: hover)').matches) return
-  if (!thumbOn.value[p.slug]) thumbOn.value = { ...thumbOn.value, [p.slug]: true }
+let thumbIO = null
+function showThumb(slug) {
+  if (!thumbOn.value[slug]) thumbOn.value = { ...thumbOn.value, [slug]: true }
 }
-function thumbLoaded(p) {
-  if (!thumbReady.value[p.slug]) thumbReady.value = { ...thumbReady.value, [p.slug]: true }
-}
+// 一屏内的卡片先加载；还在下面的等滚近了再装，避免首屏一次拉好几个整页
+watch(pages, async () => {
+  await nextTick()
+  if (thumbIO) thumbIO.disconnect()
+  if (!gridEl.value) return
+  thumbIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return
+        showThumb(en.target.dataset.slug)
+        thumbIO.unobserve(en.target)
+      })
+    },
+    { rootMargin: '300px 0px' }
+  )
+  gridEl.value.querySelectorAll('.thumb[data-slug]').forEach((el) => thumbIO.observe(el))
+})
 </script>
 
 <template>
@@ -195,7 +209,7 @@ function thumbLoaded(p) {
       <h1>一页一件小事，<em>都放在这里。</em></h1>
       <p class="lede">
         背单词、刷题、临时对照……每件小事写成一个独立 HTML，丢进
-        <code>custom-pages/</code> 就会自动收进来，不用配路由；鼠标停上去先看一眼，点开就是原页。
+        <code>custom-pages/</code> 就会自动收进来，不用配路由；卡片上直接显示原页缩略，点开就是原页。
       </p>
       <router-link v-if="lastPage" class="resume" :to="`/custom-pages/${lastPage.slug}`">
         <span class="dot" aria-hidden="true"></span>
@@ -204,7 +218,7 @@ function thumbLoaded(p) {
       </router-link>
     </header>
 
-    <div v-if="pages.length" class="grid reveal reveal-d1">
+    <div v-if="pages.length" ref="gridEl" class="grid reveal reveal-d1">
       <router-link
         v-for="(p, i) in pages"
         :key="p.file"
@@ -213,25 +227,19 @@ function thumbLoaded(p) {
         @mousemove="spot"
         @pointerleave="untilt"
         @click="openPage(p, $event)"
-        @pointerenter="warmThumb(p)"
-        @focusin="warmThumb(p)"
       >
-        <span class="thumb">
+        <span class="thumb" :data-slug="p.slug">
           <span class="ph" aria-hidden="true">
             <span class="pnum mono">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="phint mono phint-m">HOVER TO PREVIEW</span>
-            <span class="phint mono phint-t">TAP TO OPEN</span>
           </span>
           <iframe
             v-if="thumbOn[p.slug]"
             :src="thumbSrc(p.slug)"
             class="tf"
-            :class="{ on: thumbReady[p.slug] }"
             :title="`${p.title} 实时预览`"
             tabindex="-1"
             aria-hidden="true"
             loading="lazy"
-            @load="thumbLoaded(p)"
           />
           <span v-if="p.slug === lastSlug" class="last mono">上次打开</span>
         </span>
@@ -495,21 +503,6 @@ code {
   letter-spacing: 0.1em;
   color: rgba(120, 84, 54, 0.26);
 }
-.phint {
-  position: absolute;
-  left: 12px;
-  bottom: 11px;
-  font-size: 8.5px;
-  letter-spacing: 0.2em;
-  color: rgba(120, 84, 54, 0.42);
-  transition: opacity 0.3s;
-}
-.phint-t {
-  display: none;
-}
-.card:hover .phint {
-  opacity: 0;
-}
 .tf {
   position: absolute;
   top: 0;
@@ -521,15 +514,10 @@ code {
   transform-origin: 0 0;
   pointer-events: none;
   background: #fff;
-  opacity: 0;
-  transition: opacity 0.36s ease;
+  transition: transform 0.5s var(--ease);
 }
-.tf.on {
-  opacity: 1;
-}
-.card:hover .tf.on {
+.card:hover .tf {
   transform: scale(0.325);
-  transition: opacity 0.36s ease, transform 0.5s var(--ease);
 }
 .meta {
   position: relative;
@@ -699,7 +687,7 @@ code {
   .ph {
     background: linear-gradient(150deg, #f8eee1, #fffaf3);
   }
-  .phint,
+  /* 手机上的缩略窗只有 78px 方块，塞整页预览看不清，保持编号块 */
   .tf {
     display: none;
   }

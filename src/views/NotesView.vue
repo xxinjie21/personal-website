@@ -128,15 +128,65 @@ function readLast() {
   }
 }
 
+// 每个标签页各记各的阅读位置：切走时存下，切回来贴回原位
+// 滚动发生在正文自己的容器 .reader 上，不是 window
+const scrollMemory = new Map()
+
+function readerBox() {
+  return document.querySelector('.reader')
+}
+
+function saveScroll(slug) {
+  const el = readerBox()
+  if (!slug || !el) return
+  const y = el.scrollTop || 0
+  if (y > 4) scrollMemory.set(slug, y)
+  else scrollMemory.delete(slug)
+}
+
+let restoreToken = 0
+
+function restoreScroll(slug) {
+  const token = ++restoreToken
+  const target = scrollMemory.get(slug) || 0
+  // 用户自己一动（滚轮 / 触摸 / 键盘）就放弃校正，别把人拽回去
+  function cancel() {
+    restoreToken++
+    document.removeEventListener('wheel', cancel, true)
+    document.removeEventListener('touchmove', cancel, true)
+    document.removeEventListener('keydown', cancel, true)
+  }
+  document.addEventListener('wheel', cancel, { capture: true, passive: true })
+  document.addEventListener('touchmove', cancel, { capture: true, passive: true })
+  document.addEventListener('keydown', cancel, true)
+  // 正文异步到、图片还要占位，分几拍贴，越往后页面越高
+  ;[0, 80, 200, 420, 700].forEach((ms) => {
+    setTimeout(() => {
+      if (token !== restoreToken) return
+      const el = readerBox()
+      if (!el) return
+      const max = Math.max(0, el.scrollHeight - el.clientHeight)
+      const y = Math.min(target, max)
+      if (Math.abs(el.scrollTop - y) > 2) el.scrollTo({ top: y, behavior: 'instant' })
+      if (ms === 700) cancel()
+    }, ms)
+  })
+}
+
 function openNote(slug, { addTab = true } = {}) {
   if (!slug || !noteBySlug.has(slug)) return
   if (addTab && !tabs.value.includes(slug)) {
     tabs.value = [...tabs.value, slug].slice(-8)
   }
+  const prev = activeSlug.value
+  const switching = prev !== slug
+  // 必须赶在 loadNote 换掉正文前，把上一篇的位置存准
+  if (switching) saveScroll(prev)
   activeSlug.value = slug
   rememberLast(slug)
   router.replace({ query: { ...route.query, note: slug } })
   loadNote(slug)
+  if (switching) restoreScroll(slug)
   // 手机上目录是浮层：选完就收起来，把正文让出来
   if (narrowScreen()) leftOpen.value = false
 }
@@ -144,6 +194,7 @@ function openNote(slug, { addTab = true } = {}) {
 function closeTab(slug) {
   const idx = tabs.value.indexOf(slug)
   tabs.value = tabs.value.filter((s) => s !== slug)
+  scrollMemory.delete(slug)
   if (activeSlug.value === slug) {
     const next = tabs.value[Math.max(0, idx - 1)]
     if (next) openNote(next, { addTab: false })
@@ -871,7 +922,6 @@ watch(
   overflow: hidden;
   min-height: 0;
   transition: width 0.34s var(--ease), opacity 0.26s var(--ease);
-  will-change: width;
 }
 
 .drawer-scrim {
@@ -1074,8 +1124,7 @@ watch(
   gap: 6px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 253, 250, 0.72);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 253, 250, 0.94);
   overflow-x: auto;
   flex: none;
 }

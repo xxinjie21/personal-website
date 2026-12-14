@@ -175,9 +175,7 @@ const onBrandClick = () => {
   align-items: center;
   gap: 32px;
   padding: 0 24px;
-  background: rgba(255, 253, 250, 0.86);
-  backdrop-filter: blur(22px) saturate(120%);
-  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  background: rgba(255, 253, 250, 0.94);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 6px 16px -20px rgba(85, 53, 28, 0.26);
   transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease),
@@ -192,7 +190,7 @@ const onBrandClick = () => {
 }
 /* 页面往下滚一点：顶栏底色更实、投影略微加深，和内容分层 */
 .topbar.lift {
-  background: rgba(255, 253, 250, 0.96);
+  background: rgba(255, 253, 250, 0.985);
   border-color: rgba(126, 84, 46, 0.22);
   box-shadow: 0 8px 20px -16px rgba(85, 53, 28, 0.34);
 }

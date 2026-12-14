@@ -148,10 +148,15 @@ headingRenderer.heading = function (token) {
   const id = n === 1 ? base : `${base}-${n}`
   return `<h${depth} id="${id}" class="md-heading">${inline}</h${depth}>`
 }
-headingRenderer.link = function (href, title, text) {
-  const isExternal = /^https?:/i.test(href || '')
+headingRenderer.link = function (token) {
+  // marked v9+ 传 token 对象：href / title 直接在 token 上，链接文字要自己解析 tokens
+  const href = token.href || ''
+  const title = token.title
+  const text =
+    token.tokens && this.parser ? this.parser.parseInline(token.tokens) : esc(token.text || '')
+  const isExternal = /^https?:/i.test(href)
   const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''
-  return `<a href="${href}"${title ? ` title="${title}"` : ''}${attrs}>${text}</a>`
+  return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${attrs}>${text}</a>`
 }
 headingRenderer.image = function (token) {
   // marked v9+ 传 token 对象；相对路径统一指向 notes-assets/

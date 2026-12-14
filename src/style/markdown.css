@@ -179,17 +179,18 @@
 }
 .markdown .md-img {
   max-width: 100%;
-  height: auto;
+  /* 竖长图别再铺满一整屏：留出上下正文，细节靠点开放大看 */
+  max-height: min(66vh, 600px);
+  object-fit: contain;
   border-radius: 8px;
   background: #fff;
   cursor: zoom-in;
   padding: 8px;
-  /* 图片进视口才淡入，长文往下滚时一张张浮现 */
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  /* 图片进视口才淡入：滚动高峰只有 opacity 在变，不给每张图额外挂 transform 图层 */
+  transition: opacity 0.45s var(--ease), transform 0.28s var(--ease);
 }
 .markdown .md-img.img-await {
   opacity: 0;
-  transform: scale(0.985);
 }
 .markdown .md-img.img-in {
   opacity: 1;
