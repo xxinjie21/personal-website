@@ -215,7 +215,8 @@ export function enhanceRendered(container) {
               io.unobserve(en.target)
             })
           },
-          { rootMargin: '160px 0px 160px 0px', threshold: 0 }
+          // 提前 900px 就开始淡入：图还没到眼前就已经解码好，滚过去不会先白一块
+          { rootMargin: '900px 0px 900px 0px', threshold: 0 }
         )
       : null
   container.querySelectorAll('.md-img').forEach((img) => {
