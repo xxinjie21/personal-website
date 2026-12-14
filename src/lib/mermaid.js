@@ -80,17 +80,19 @@ function escapeHtml(s = '') {
 }
 
 // mermaid 输出的 svg 是 width=100%，铺满正文会把整张图放大三四倍（字比正文大一倍）。
-// 按它自己的 viewBox 尺寸出图：只缩不放，最高到六成屏高。
+// 按它自己的 viewBox 尺寸出图：小图最多放 1.5 倍，大图只缩，最高到七成多屏高。
 function fitMermaid(svg, holder) {
   const vb = svg.viewBox && svg.viewBox.baseVal
   if (!vb || !vb.width || !vb.height) {
     svg.style.height = 'auto'
     return
   }
-  const boxW = Math.max(160, holder.clientWidth - 32)
+  // 基准取正文列宽，不能量卡片自己：卡片是 fit-content，会跟着图一起缩，量出来永远是上一轮的缩小值
+  const host = holder.parentElement || holder
+  const availW = Math.max(240, (host.clientWidth || 1080) - 32)
   // 高度上限按一屏留点余量：图要能整张看完，不能在框里滚
   const maxH = Math.max(320, window.innerHeight * 0.78)
-  const scale = Math.min(1, boxW / vb.width, maxH / vb.height)
+  const scale = Math.min(1.5, availW / vb.width, maxH / vb.height)
   svg.style.width = `${Math.round(vb.width * scale)}px`
   svg.style.height = `${Math.round(vb.height * scale)}px`
   svg.style.maxWidth = '100%'
