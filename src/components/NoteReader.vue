@@ -414,8 +414,6 @@ function onMathKey(e) {
           <span>{{ wordsText }} 个词</span>
           <span class="dot">·</span>
           <span>{{ charsText }} 个字符</span>
-          <span class="dot">·</span>
-          <span>约 {{ note.minutes || 1 }} 分钟</span>
           <template v-if="updatedText">
             <span class="dot">·</span>
             <span>更新 {{ updatedText }}</span>
