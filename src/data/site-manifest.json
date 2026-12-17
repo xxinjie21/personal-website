@@ -8,7 +8,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 432,
+      "chars": 1243,
+      "words": 386,
       "minutes": 1,
       "mtime": "2026-12-08T15:08:34.780Z"
     },
@@ -20,7 +21,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 439,
+      "chars": 1015,
+      "words": 373,
       "minutes": 1,
       "mtime": "2026-12-08T15:08:34.800Z"
     },
@@ -32,8 +34,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 9696,
-      "minutes": 24,
+      "chars": 10997,
+      "words": 4743,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.018Z"
     },
     {
@@ -44,7 +47,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3268,
+      "chars": 9079,
+      "words": 2682,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.019Z"
     },
@@ -56,8 +60,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2518,
-      "minutes": 6,
+      "chars": 12285,
+      "words": 2695,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.019Z"
     },
     {
@@ -68,8 +73,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1919,
-      "minutes": 5,
+      "chars": 3137,
+      "words": 1303,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.019Z"
     },
     {
@@ -80,8 +86,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1493,
-      "minutes": 4,
+      "chars": 5248,
+      "words": 1470,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.020Z"
     },
     {
@@ -92,8 +99,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1305,
-      "minutes": 3,
+      "chars": 4843,
+      "words": 1477,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.021Z"
     },
     {
@@ -104,7 +112,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1566,
+      "chars": 5067,
+      "words": 1398,
       "minutes": 4,
       "mtime": "2026-12-14T08:35:22.021Z"
     },
@@ -116,8 +125,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2935,
-      "minutes": 7,
+      "chars": 11945,
+      "words": 3380,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.022Z"
     },
     {
@@ -128,8 +138,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1536,
-      "minutes": 4,
+      "chars": 6283,
+      "words": 1671,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.022Z"
     },
     {
@@ -140,8 +151,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2245,
-      "minutes": 6,
+      "chars": 5923,
+      "words": 1580,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.024Z"
     },
     {
@@ -152,7 +164,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2096,
+      "chars": 5321,
+      "words": 1607,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.024Z"
     },
@@ -164,8 +177,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1895,
-      "minutes": 5,
+      "chars": 6477,
+      "words": 1741,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.025Z"
     },
     {
@@ -176,8 +190,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1195,
-      "minutes": 3,
+      "chars": 5396,
+      "words": 1412,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.025Z"
     },
     {
@@ -188,8 +203,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 13891,
-      "minutes": 35,
+      "chars": 75041,
+      "words": 18648,
+      "minutes": 60,
       "mtime": "2026-12-14T08:35:22.026Z"
     },
     {
@@ -200,8 +216,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 10072,
-      "minutes": 25,
+      "chars": 60609,
+      "words": 13444,
+      "minutes": 44,
       "mtime": "2026-12-14T08:35:22.027Z"
     },
     {
@@ -212,8 +229,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7524,
-      "minutes": 19,
+      "chars": 37685,
+      "words": 10558,
+      "minutes": 33,
       "mtime": "2026-12-14T08:35:22.028Z"
     },
     {
@@ -224,8 +242,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4067,
-      "minutes": 10,
+      "chars": 22664,
+      "words": 5334,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.028Z"
     },
     {
@@ -236,8 +255,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8837,
-      "minutes": 22,
+      "chars": 62274,
+      "words": 15627,
+      "minutes": 50,
       "mtime": "2026-12-14T08:35:22.028Z"
     },
     {
@@ -248,8 +268,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 15042,
-      "minutes": 38,
+      "chars": 92125,
+      "words": 22698,
+      "minutes": 76,
       "mtime": "2026-12-14T08:35:22.031Z"
     },
     {
@@ -260,8 +281,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4289,
-      "minutes": 11,
+      "chars": 20889,
+      "words": 4975,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.031Z"
     },
     {
@@ -272,8 +294,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2092,
-      "minutes": 5,
+      "chars": 2787,
+      "words": 1023,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.032Z"
     },
     {
@@ -284,8 +307,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2723,
-      "minutes": 7,
+      "chars": 8191,
+      "words": 2332,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.033Z"
     },
     {
@@ -296,7 +320,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2202,
+      "chars": 6484,
+      "words": 1929,
       "minutes": 6,
       "mtime": "2026-12-14T08:35:22.033Z"
     },
@@ -308,8 +333,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2528,
-      "minutes": 6,
+      "chars": 10273,
+      "words": 2766,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.034Z"
     },
     {
@@ -320,8 +346,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1731,
-      "minutes": 4,
+      "chars": 7843,
+      "words": 2140,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.034Z"
     },
     {
@@ -332,8 +359,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1753,
-      "minutes": 4,
+      "chars": 12574,
+      "words": 3439,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.034Z"
     },
     {
@@ -344,8 +372,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1876,
-      "minutes": 5,
+      "chars": 8231,
+      "words": 2439,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.035Z"
     },
     {
@@ -356,8 +385,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1908,
-      "minutes": 5,
+      "chars": 8434,
+      "words": 2540,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.036Z"
     },
     {
@@ -368,8 +398,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2144,
-      "minutes": 5,
+      "chars": 12333,
+      "words": 3293,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.036Z"
     },
     {
@@ -380,8 +411,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1263,
-      "minutes": 3,
+      "chars": 13422,
+      "words": 2614,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.036Z"
     },
     {
@@ -392,8 +424,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1268,
-      "minutes": 3,
+      "chars": 8227,
+      "words": 2545,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.037Z"
     },
     {
@@ -404,7 +437,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1837,
+      "chars": 6824,
+      "words": 1935,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.037Z"
     },
@@ -416,7 +450,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3862,
+      "chars": 12593,
+      "words": 2760,
       "minutes": 10,
       "mtime": "2026-12-14T08:35:22.038Z"
     },
@@ -428,8 +463,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1647,
-      "minutes": 4,
+      "chars": 7860,
+      "words": 2091,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.039Z"
     },
     {
@@ -440,8 +476,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3196,
-      "minutes": 8,
+      "chars": 6509,
+      "words": 2059,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.039Z"
     },
     {
@@ -452,8 +489,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3713,
-      "minutes": 9,
+      "chars": 12272,
+      "words": 2842,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.040Z"
     },
     {
@@ -464,8 +502,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1935,
-      "minutes": 5,
+      "chars": 6674,
+      "words": 1721,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.040Z"
     },
     {
@@ -476,8 +515,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3957,
-      "minutes": 10,
+      "chars": 14234,
+      "words": 3576,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.040Z"
     },
     {
@@ -488,7 +528,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2515,
+      "chars": 6427,
+      "words": 1914,
       "minutes": 6,
       "mtime": "2026-12-14T08:35:22.041Z"
     },
@@ -500,7 +541,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2265,
+      "chars": 6244,
+      "words": 1962,
       "minutes": 6,
       "mtime": "2026-12-14T08:35:22.041Z"
     },
@@ -512,8 +554,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2782,
-      "minutes": 7,
+      "chars": 9990,
+      "words": 2632,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.042Z"
     },
     {
@@ -524,8 +567,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1085,
-      "minutes": 3,
+      "chars": 5841,
+      "words": 1669,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.042Z"
     },
     {
@@ -536,8 +580,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1459,
-      "minutes": 4,
+      "chars": 7072,
+      "words": 1744,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.043Z"
     },
     {
@@ -548,8 +593,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1497,
-      "minutes": 4,
+      "chars": 2002,
+      "words": 855,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.043Z"
     },
     {
@@ -560,7 +606,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1721,
+      "chars": 4734,
+      "words": 1468,
       "minutes": 4,
       "mtime": "2026-12-14T08:35:22.044Z"
     },
@@ -572,7 +619,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2476,
+      "chars": 6899,
+      "words": 1843,
       "minutes": 6,
       "mtime": "2026-12-14T08:35:22.045Z"
     },
@@ -584,8 +632,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2531,
-      "minutes": 6,
+      "chars": 8730,
+      "words": 2411,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.045Z"
     },
     {
@@ -596,7 +645,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1982,
+      "chars": 4543,
+      "words": 1681,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.046Z"
     },
@@ -608,7 +658,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2085,
+      "chars": 4612,
+      "words": 1630,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.046Z"
     },
@@ -620,8 +671,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3066,
-      "minutes": 8,
+      "chars": 8061,
+      "words": 2459,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.047Z"
     },
     {
@@ -632,7 +684,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3557,
+      "chars": 8451,
+      "words": 2998,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.047Z"
     },
@@ -644,8 +697,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2602,
-      "minutes": 7,
+      "chars": 5700,
+      "words": 2167,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.047Z"
     },
     {
@@ -656,8 +710,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2355,
-      "minutes": 6,
+      "chars": 3968,
+      "words": 1606,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.048Z"
     },
     {
@@ -668,8 +723,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3417,
-      "minutes": 9,
+      "chars": 6999,
+      "words": 2657,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.048Z"
     },
     {
@@ -680,7 +736,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1434,
+      "chars": 4301,
+      "words": 1205,
       "minutes": 4,
       "mtime": "2026-12-14T08:35:22.048Z"
     },
@@ -692,8 +749,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2675,
-      "minutes": 7,
+      "chars": 4861,
+      "words": 1955,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.049Z"
     },
     {
@@ -704,8 +762,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2808,
-      "minutes": 7,
+      "chars": 5491,
+      "words": 1701,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.049Z"
     },
     {
@@ -716,8 +775,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1477,
-      "minutes": 4,
+      "chars": 1927,
+      "words": 809,
+      "minutes": 2,
       "mtime": "2026-12-14T08:35:22.050Z"
     },
     {
@@ -728,8 +788,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2225,
-      "minutes": 6,
+      "chars": 6574,
+      "words": 1612,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.050Z"
     },
     {
@@ -740,8 +801,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1221,
-      "minutes": 3,
+      "chars": 9804,
+      "words": 2373,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.051Z"
     },
     {
@@ -752,8 +814,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2403,
-      "minutes": 6,
+      "chars": 8831,
+      "words": 2253,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.051Z"
     },
     {
@@ -764,8 +827,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1569,
-      "minutes": 4,
+      "chars": 10994,
+      "words": 2430,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.051Z"
     },
     {
@@ -776,8 +840,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1485,
-      "minutes": 4,
+      "chars": 11007,
+      "words": 2243,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.052Z"
     },
     {
@@ -788,8 +853,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1484,
-      "minutes": 4,
+      "chars": 10551,
+      "words": 2219,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.052Z"
     },
     {
@@ -800,8 +866,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1456,
-      "minutes": 4,
+      "chars": 10860,
+      "words": 2363,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.052Z"
     },
     {
@@ -812,8 +879,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1345,
-      "minutes": 3,
+      "chars": 13590,
+      "words": 2394,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.053Z"
     },
     {
@@ -824,8 +892,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2119,
-      "minutes": 5,
+      "chars": 13375,
+      "words": 2596,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.053Z"
     },
     {
@@ -836,8 +905,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 989,
-      "minutes": 2,
+      "chars": 17485,
+      "words": 3015,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.054Z"
     },
     {
@@ -848,8 +918,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3839,
-      "minutes": 10,
+      "chars": 91582,
+      "words": 18742,
+      "minutes": 61,
       "mtime": "2026-12-14T08:35:22.057Z"
     },
     {
@@ -860,8 +931,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2989,
-      "minutes": 7,
+      "chars": 17740,
+      "words": 4968,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.057Z"
     },
     {
@@ -872,8 +944,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4079,
-      "minutes": 10,
+      "chars": 29786,
+      "words": 5610,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.058Z"
     },
     {
@@ -884,8 +957,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2608,
-      "minutes": 7,
+      "chars": 23689,
+      "words": 4856,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.058Z"
     },
     {
@@ -896,8 +970,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2560,
-      "minutes": 6,
+      "chars": 21425,
+      "words": 4008,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.058Z"
     },
     {
@@ -908,8 +983,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3775,
-      "minutes": 9,
+      "chars": 21607,
+      "words": 3881,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.059Z"
     },
     {
@@ -920,8 +996,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2729,
-      "minutes": 7,
+      "chars": 26562,
+      "words": 4830,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.059Z"
     },
     {
@@ -932,8 +1009,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8172,
-      "minutes": 20,
+      "chars": 93385,
+      "words": 16897,
+      "minutes": 56,
       "mtime": "2026-12-14T08:35:22.060Z"
     },
     {
@@ -944,8 +1022,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5018,
-      "minutes": 13,
+      "chars": 64388,
+      "words": 14597,
+      "minutes": 46,
       "mtime": "2026-12-14T08:35:22.061Z"
     },
     {
@@ -956,8 +1035,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2193,
-      "minutes": 5,
+      "chars": 39008,
+      "words": 7583,
+      "minutes": 25,
       "mtime": "2026-12-14T08:35:22.061Z"
     },
     {
@@ -968,8 +1048,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3244,
-      "minutes": 8,
+      "chars": 56948,
+      "words": 11485,
+      "minutes": 37,
       "mtime": "2026-12-14T08:35:22.061Z"
     },
     {
@@ -980,8 +1061,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2097,
-      "minutes": 5,
+      "chars": 25377,
+      "words": 4821,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.062Z"
     },
     {
@@ -992,8 +1074,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1526,
-      "minutes": 4,
+      "chars": 21139,
+      "words": 4359,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.062Z"
     },
     {
@@ -1004,8 +1087,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8045,
-      "minutes": 20,
+      "chars": 126129,
+      "words": 29477,
+      "minutes": 97,
       "mtime": "2026-12-14T08:35:22.063Z"
     },
     {
@@ -1016,8 +1100,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 13141,
-      "minutes": 33,
+      "chars": 66719,
+      "words": 17499,
+      "minutes": 55,
       "mtime": "2026-12-14T08:35:22.064Z"
     },
     {
@@ -1028,8 +1113,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6899,
-      "minutes": 17,
+      "chars": 26810,
+      "words": 6012,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.066Z"
     },
     {
@@ -1040,8 +1126,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6613,
-      "minutes": 17,
+      "chars": 31929,
+      "words": 8210,
+      "minutes": 27,
       "mtime": "2026-12-14T08:35:22.067Z"
     },
     {
@@ -1052,8 +1139,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6661,
-      "minutes": 17,
+      "chars": 27749,
+      "words": 4961,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.067Z"
     },
     {
@@ -1064,8 +1152,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 14683,
-      "minutes": 37,
+      "chars": 75671,
+      "words": 17407,
+      "minutes": 57,
       "mtime": "2026-12-14T08:35:22.068Z"
     },
     {
@@ -1076,8 +1165,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3465,
-      "minutes": 9,
+      "chars": 35311,
+      "words": 6201,
+      "minutes": 23,
       "mtime": "2026-12-14T08:35:22.069Z"
     },
     {
@@ -1088,8 +1178,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6065,
-      "minutes": 15,
+      "chars": 22803,
+      "words": 5234,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.069Z"
     },
     {
@@ -1100,8 +1191,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6402,
-      "minutes": 16,
+      "chars": 30914,
+      "words": 6419,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.070Z"
     },
     {
@@ -1112,8 +1204,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2641,
-      "minutes": 7,
+      "chars": 25311,
+      "words": 4815,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.070Z"
     },
     {
@@ -1124,8 +1217,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11309,
-      "minutes": 28,
+      "chars": 54534,
+      "words": 14359,
+      "minutes": 45,
       "mtime": "2026-12-14T08:35:22.071Z"
     },
     {
@@ -1136,8 +1230,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5995,
-      "minutes": 15,
+      "chars": 36033,
+      "words": 6962,
+      "minutes": 24,
       "mtime": "2026-12-14T08:35:22.071Z"
     },
     {
@@ -1148,8 +1243,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3831,
-      "minutes": 10,
+      "chars": 27447,
+      "words": 6128,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.071Z"
     },
     {
@@ -1160,8 +1256,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 16318,
-      "minutes": 41,
+      "chars": 59814,
+      "words": 20567,
+      "minutes": 59,
       "mtime": "2026-12-14T08:35:22.072Z"
     },
     {
@@ -1172,8 +1269,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8884,
-      "minutes": 22,
+      "chars": 47622,
+      "words": 15054,
+      "minutes": 44,
       "mtime": "2026-12-14T08:35:22.073Z"
     },
     {
@@ -1184,8 +1282,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11160,
-      "minutes": 28,
+      "chars": 49116,
+      "words": 12238,
+      "minutes": 38,
       "mtime": "2026-12-14T08:35:22.074Z"
     },
     {
@@ -1196,8 +1295,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 9642,
-      "minutes": 24,
+      "chars": 36549,
+      "words": 13350,
+      "minutes": 38,
       "mtime": "2026-12-14T08:35:22.075Z"
     },
     {
@@ -1208,8 +1308,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11138,
-      "minutes": 28,
+      "chars": 39519,
+      "words": 13464,
+      "minutes": 39,
       "mtime": "2026-12-14T08:35:22.075Z"
     },
     {
@@ -1220,8 +1321,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2314,
-      "minutes": 6,
+      "chars": 4813,
+      "words": 1671,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.076Z"
     },
     {
@@ -1232,8 +1334,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3062,
-      "minutes": 8,
+      "chars": 6481,
+      "words": 1845,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.076Z"
     },
     {
@@ -1244,8 +1347,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4287,
-      "minutes": 11,
+      "chars": 16145,
+      "words": 3629,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.076Z"
     },
     {
@@ -1256,8 +1360,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5079,
-      "minutes": 13,
+      "chars": 21507,
+      "words": 4475,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.077Z"
     },
     {
@@ -1268,8 +1373,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2871,
-      "minutes": 7,
+      "chars": 14986,
+      "words": 3226,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.077Z"
     },
     {
@@ -1280,8 +1386,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3197,
-      "minutes": 8,
+      "chars": 17641,
+      "words": 3740,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.078Z"
     },
     {
@@ -1292,8 +1399,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3699,
-      "minutes": 9,
+      "chars": 19724,
+      "words": 3697,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.078Z"
     },
     {
@@ -1304,8 +1412,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3292,
-      "minutes": 8,
+      "chars": 11346,
+      "words": 2927,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.079Z"
     },
     {
@@ -1316,8 +1425,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4429,
-      "minutes": 11,
+      "chars": 21724,
+      "words": 4408,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.079Z"
     },
     {
@@ -1328,8 +1438,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2161,
-      "minutes": 5,
+      "chars": 12483,
+      "words": 2371,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.079Z"
     },
     {
@@ -1340,8 +1451,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2812,
-      "minutes": 7,
+      "chars": 12574,
+      "words": 2499,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.081Z"
     },
     {
@@ -1352,8 +1464,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2287,
-      "minutes": 6,
+      "chars": 12909,
+      "words": 2370,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.081Z"
     },
     {
@@ -1364,8 +1477,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3786,
-      "minutes": 9,
+      "chars": 10606,
+      "words": 2351,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.081Z"
     },
     {
@@ -1376,8 +1490,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 12037,
-      "minutes": 30,
+      "chars": 42154,
+      "words": 11889,
+      "minutes": 33,
       "mtime": "2026-12-14T08:35:22.081Z"
     },
     {
@@ -1388,8 +1503,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11068,
-      "minutes": 28,
+      "chars": 83233,
+      "words": 17978,
+      "minutes": 59,
       "mtime": "2026-12-14T08:35:22.082Z"
     },
     {
@@ -1400,8 +1516,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 13100,
-      "minutes": 33,
+      "chars": 80642,
+      "words": 16073,
+      "minutes": 52,
       "mtime": "2026-12-14T08:35:22.083Z"
     },
     {
@@ -1416,8 +1533,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 2163,
-      "minutes": 5,
+      "chars": 5369,
+      "words": 1297,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.084Z"
     },
     {
@@ -1428,8 +1546,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8336,
-      "minutes": 21,
+      "chars": 16283,
+      "words": 6454,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.084Z"
     },
     {
@@ -1442,8 +1561,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 9302,
-      "minutes": 23,
+      "chars": 23823,
+      "words": 9682,
+      "minutes": 26,
       "mtime": "2026-12-14T08:35:22.086Z"
     },
     {
@@ -1454,8 +1574,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1547,
-      "minutes": 4,
+      "chars": 2422,
+      "words": 1128,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.086Z"
     },
     {
@@ -1466,8 +1587,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7414,
-      "minutes": 19,
+      "chars": 22229,
+      "words": 8279,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.086Z"
     },
     {
@@ -1478,8 +1600,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 13260,
-      "minutes": 33,
+      "chars": 46179,
+      "words": 13530,
+      "minutes": 42,
       "mtime": "2026-12-14T08:35:22.087Z"
     },
     {
@@ -1490,8 +1613,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 19751,
-      "minutes": 49,
+      "chars": 66801,
+      "words": 18453,
+      "minutes": 56,
       "mtime": "2026-12-14T08:35:22.088Z"
     },
     {
@@ -1502,8 +1626,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11327,
-      "minutes": 28,
+      "chars": 37582,
+      "words": 11534,
+      "minutes": 35,
       "mtime": "2026-12-14T08:35:22.088Z"
     },
     {
@@ -1514,7 +1639,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1487,
+      "chars": 4008,
+      "words": 1128,
       "minutes": 4,
       "mtime": "2026-12-14T08:35:22.089Z"
     },
@@ -1526,8 +1652,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8520,
-      "minutes": 21,
+      "chars": 11366,
+      "words": 4297,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.089Z"
     },
     {
@@ -1538,7 +1665,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 981,
+      "chars": 1042,
+      "words": 614,
       "minutes": 2,
       "mtime": "2026-12-14T08:35:22.090Z"
     },
@@ -1550,8 +1678,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1016,
-      "minutes": 3,
+      "chars": 37485,
+      "words": 5978,
+      "minutes": 23,
       "mtime": "2026-12-14T08:35:22.090Z"
     },
     {
@@ -1562,8 +1691,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4306,
-      "minutes": 11,
+      "chars": 25874,
+      "words": 6784,
+      "minutes": 23,
       "mtime": "2026-12-14T08:35:22.092Z"
     },
     {
@@ -1574,8 +1704,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7699,
-      "minutes": 19,
+      "chars": 34273,
+      "words": 7653,
+      "minutes": 27,
       "mtime": "2026-12-14T08:35:22.092Z"
     },
     {
@@ -1586,8 +1717,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8057,
-      "minutes": 20,
+      "chars": 24858,
+      "words": 6532,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.093Z"
     },
     {
@@ -1598,8 +1730,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4997,
-      "minutes": 12,
+      "chars": 7577,
+      "words": 3091,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.093Z"
     },
     {
@@ -1610,7 +1743,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2756,
+      "chars": 6854,
+      "words": 2414,
       "minutes": 7,
       "mtime": "2026-12-14T08:35:22.093Z"
     },
@@ -1622,8 +1756,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2895,
-      "minutes": 7,
+      "chars": 5389,
+      "words": 2165,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.094Z"
     },
     {
@@ -1634,8 +1769,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6270,
-      "minutes": 16,
+      "chars": 16846,
+      "words": 7179,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.094Z"
     },
     {
@@ -1646,8 +1782,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2710,
-      "minutes": 7,
+      "chars": 16187,
+      "words": 4342,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.095Z"
     },
     {
@@ -1658,8 +1795,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 747,
-      "minutes": 2,
+      "chars": 5909,
+      "words": 1186,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.095Z"
     },
     {
@@ -1670,7 +1808,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3267,
+      "chars": 10389,
+      "words": 2654,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.095Z"
     },
@@ -1682,8 +1821,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3175,
-      "minutes": 8,
+      "chars": 14513,
+      "words": 3592,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.095Z"
     },
     {
@@ -1694,8 +1834,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4461,
-      "minutes": 11,
+      "chars": 21129,
+      "words": 4458,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.096Z"
     },
     {
@@ -1706,8 +1847,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2268,
-      "minutes": 6,
+      "chars": 39577,
+      "words": 7924,
+      "minutes": 28,
       "mtime": "2026-12-14T08:35:22.096Z"
     },
     {
@@ -1718,8 +1860,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 359,
-      "minutes": 1,
+      "chars": 5990,
+      "words": 1140,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.097Z"
     },
     {
@@ -1730,8 +1873,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5534,
-      "minutes": 14,
+      "chars": 25182,
+      "words": 6166,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.097Z"
     },
     {
@@ -1742,8 +1886,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1571,
-      "minutes": 4,
+      "chars": 43678,
+      "words": 6841,
+      "minutes": 25,
       "mtime": "2026-12-14T08:35:22.098Z"
     },
     {
@@ -1754,8 +1899,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3028,
-      "minutes": 8,
+      "chars": 46065,
+      "words": 7244,
+      "minutes": 27,
       "mtime": "2026-12-14T08:35:22.098Z"
     },
     {
@@ -1766,8 +1912,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2091,
-      "minutes": 5,
+      "chars": 31981,
+      "words": 5740,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.099Z"
     },
     {
@@ -1778,8 +1925,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7421,
-      "minutes": 19,
+      "chars": 36067,
+      "words": 6909,
+      "minutes": 24,
       "mtime": "2026-12-14T08:35:22.099Z"
     },
     {
@@ -1790,8 +1938,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1695,
-      "minutes": 4,
+      "chars": 10052,
+      "words": 2201,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.100Z"
     },
     {
@@ -1802,8 +1951,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1492,
-      "minutes": 4,
+      "chars": 34979,
+      "words": 5477,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.100Z"
     },
     {
@@ -1814,8 +1964,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1589,
-      "minutes": 4,
+      "chars": 34124,
+      "words": 5310,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.101Z"
     },
     {
@@ -1826,8 +1977,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1681,
-      "minutes": 4,
+      "chars": 34013,
+      "words": 5505,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.101Z"
     },
     {
@@ -1838,8 +1990,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1031,
-      "minutes": 3,
+      "chars": 22765,
+      "words": 3267,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.103Z"
     },
     {
@@ -1850,8 +2003,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1029,
-      "minutes": 3,
+      "chars": 22512,
+      "words": 4266,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.103Z"
     },
     {
@@ -1862,8 +2016,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 466,
-      "minutes": 1,
+      "chars": 31438,
+      "words": 4993,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.103Z"
     },
     {
@@ -1874,8 +2029,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 779,
-      "minutes": 2,
+      "chars": 12626,
+      "words": 2128,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.104Z"
     },
     {
@@ -1886,8 +2042,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 722,
-      "minutes": 2,
+      "chars": 30988,
+      "words": 3372,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.104Z"
     },
     {
@@ -1898,8 +2055,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 330,
-      "minutes": 1,
+      "chars": 4211,
+      "words": 798,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.105Z"
     },
     {
@@ -1910,8 +2068,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 500,
-      "minutes": 1,
+      "chars": 3976,
+      "words": 904,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.106Z"
     },
     {
@@ -1922,8 +2081,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 456,
-      "minutes": 1,
+      "chars": 17571,
+      "words": 3282,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.106Z"
     },
     {
@@ -1934,8 +2094,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1191,
-      "minutes": 3,
+      "chars": 31025,
+      "words": 4334,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.107Z"
     },
     {
@@ -1946,8 +2107,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1040,
-      "minutes": 3,
+      "chars": 27062,
+      "words": 3952,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.107Z"
     },
     {
@@ -1958,8 +2120,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 684,
-      "minutes": 2,
+      "chars": 26824,
+      "words": 4792,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.107Z"
     },
     {
@@ -1970,8 +2133,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1498,
-      "minutes": 4,
+      "chars": 31618,
+      "words": 5121,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.108Z"
     },
     {
@@ -1982,8 +2146,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1557,
-      "minutes": 4,
+      "chars": 10212,
+      "words": 1638,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.109Z"
     },
     {
@@ -1994,8 +2159,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1077,
-      "minutes": 3,
+      "chars": 5191,
+      "words": 1383,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.109Z"
     },
     {
@@ -2006,8 +2172,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 963,
-      "minutes": 2,
+      "chars": 3152,
+      "words": 1162,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.109Z"
     },
     {
@@ -2018,8 +2185,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 915,
-      "minutes": 2,
+      "chars": 4392,
+      "words": 1108,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.110Z"
     },
     {
@@ -2030,8 +2198,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 591,
-      "minutes": 1,
+      "chars": 6404,
+      "words": 1370,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.110Z"
     },
     {
@@ -2042,8 +2211,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1441,
-      "minutes": 4,
+      "chars": 5384,
+      "words": 1638,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.110Z"
     },
     {
@@ -2054,8 +2224,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 988,
-      "minutes": 2,
+      "chars": 7757,
+      "words": 1526,
+      "minutes": 5,
       "mtime": "2026-12-14T08:35:22.111Z"
     },
     {
@@ -2066,8 +2237,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7295,
-      "minutes": 18,
+      "chars": 199312,
+      "words": 52434,
+      "minutes": 164,
       "mtime": "2026-12-14T08:35:22.113Z"
     },
     {
@@ -2078,7 +2250,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 700,
+      "chars": 1511,
+      "words": 627,
       "minutes": 2,
       "mtime": "2026-12-14T08:35:22.113Z"
     },
@@ -2090,8 +2263,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 13709,
-      "minutes": 34,
+      "chars": 44033,
+      "words": 12305,
+      "minutes": 38,
       "mtime": "2026-12-14T08:35:22.114Z"
     },
     {
@@ -2104,8 +2278,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 308731,
-      "minutes": 772,
+      "chars": 533866,
+      "words": 109987,
+      "minutes": 379,
       "mtime": "2026-12-14T08:35:22.117Z"
     },
     {
@@ -2116,8 +2291,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 8877,
-      "minutes": 22,
+      "chars": 34384,
+      "words": 9732,
+      "minutes": 29,
       "mtime": "2026-12-14T08:35:22.118Z"
     },
     {
@@ -2128,8 +2304,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 9681,
-      "minutes": 24,
+      "chars": 52629,
+      "words": 13123,
+      "minutes": 42,
       "mtime": "2026-12-14T08:35:22.119Z"
     },
     {
@@ -2140,8 +2317,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2721,
-      "minutes": 7,
+      "chars": 18196,
+      "words": 4114,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.119Z"
     },
     {
@@ -2152,8 +2330,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 21401,
-      "minutes": 54,
+      "chars": 143075,
+      "words": 33664,
+      "minutes": 107,
       "mtime": "2026-12-14T08:35:22.121Z"
     },
     {
@@ -2164,8 +2343,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1254,
-      "minutes": 3,
+      "chars": 14730,
+      "words": 3918,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.122Z"
     },
     {
@@ -2176,8 +2356,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3906,
-      "minutes": 10,
+      "chars": 50406,
+      "words": 9108,
+      "minutes": 31,
       "mtime": "2026-12-14T08:35:22.123Z"
     },
     {
@@ -2188,8 +2369,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 12370,
-      "minutes": 31,
+      "chars": 27309,
+      "words": 10390,
+      "minutes": 29,
       "mtime": "2026-12-14T08:35:22.123Z"
     },
     {
@@ -2200,8 +2382,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2380,
-      "minutes": 6,
+      "chars": 18381,
+      "words": 4139,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.123Z"
     },
     {
@@ -2212,8 +2395,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5159,
-      "minutes": 13,
+      "chars": 20524,
+      "words": 4578,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.124Z"
     },
     {
@@ -2224,8 +2408,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3300,
-      "minutes": 8,
+      "chars": 14199,
+      "words": 4488,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.125Z"
     },
     {
@@ -2236,8 +2421,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5066,
-      "minutes": 13,
+      "chars": 31928,
+      "words": 6393,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.126Z"
     },
     {
@@ -2248,8 +2434,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3681,
-      "minutes": 9,
+      "chars": 30174,
+      "words": 7047,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.126Z"
     },
     {
@@ -2260,8 +2447,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4841,
-      "minutes": 12,
+      "chars": 26402,
+      "words": 7077,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.127Z"
     },
     {
@@ -2272,8 +2460,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 23828,
-      "minutes": 60,
+      "chars": 145421,
+      "words": 33430,
+      "minutes": 104,
       "mtime": "2026-12-14T08:35:22.128Z"
     },
     {
@@ -2284,8 +2473,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3043,
-      "minutes": 8,
+      "chars": 32837,
+      "words": 6123,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.128Z"
     },
     {
@@ -2296,8 +2486,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3500,
-      "minutes": 9,
+      "chars": 21036,
+      "words": 4911,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.129Z"
     },
     {
@@ -2308,8 +2499,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 6216,
-      "minutes": 16,
+      "chars": 26381,
+      "words": 5967,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.130Z"
     },
     {
@@ -2320,8 +2512,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3908,
-      "minutes": 10,
+      "chars": 29561,
+      "words": 6474,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.130Z"
     },
     {
@@ -2332,8 +2525,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4311,
-      "minutes": 11,
+      "chars": 35285,
+      "words": 7720,
+      "minutes": 26,
       "mtime": "2026-12-14T08:35:22.131Z"
     },
     {
@@ -2344,8 +2538,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5289,
-      "minutes": 13,
+      "chars": 47774,
+      "words": 10647,
+      "minutes": 36,
       "mtime": "2026-12-14T08:35:22.131Z"
     },
     {
@@ -2356,8 +2551,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1748,
-      "minutes": 4,
+      "chars": 28294,
+      "words": 5259,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.132Z"
     },
     {
@@ -2368,8 +2564,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4817,
-      "minutes": 12,
+      "chars": 25807,
+      "words": 5114,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.132Z"
     },
     {
@@ -2380,8 +2577,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2274,
-      "minutes": 6,
+      "chars": 26653,
+      "words": 4540,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.134Z"
     },
     {
@@ -2392,8 +2590,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3003,
-      "minutes": 8,
+      "chars": 29433,
+      "words": 5154,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.134Z"
     },
     {
@@ -2404,8 +2603,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 466,
-      "minutes": 1,
+      "chars": 9867,
+      "words": 2294,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.134Z"
     },
     {
@@ -2416,8 +2616,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3071,
-      "minutes": 8,
+      "chars": 29523,
+      "words": 5139,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.135Z"
     },
     {
@@ -2428,8 +2629,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 12817,
-      "minutes": 32,
+      "chars": 70529,
+      "words": 15224,
+      "minutes": 51,
       "mtime": "2026-12-14T08:35:22.136Z"
     },
     {
@@ -2440,8 +2642,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4364,
-      "minutes": 11,
+      "chars": 35690,
+      "words": 8509,
+      "minutes": 27,
       "mtime": "2026-12-14T08:35:22.137Z"
     },
     {
@@ -2452,8 +2655,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7006,
-      "minutes": 18,
+      "chars": 39034,
+      "words": 8611,
+      "minutes": 28,
       "mtime": "2026-12-14T08:35:22.138Z"
     },
     {
@@ -2464,8 +2668,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 10380,
-      "minutes": 26,
+      "chars": 37628,
+      "words": 9512,
+      "minutes": 30,
       "mtime": "2026-12-14T08:35:22.139Z"
     },
     {
@@ -2476,8 +2681,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4552,
-      "minutes": 11,
+      "chars": 20772,
+      "words": 5298,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.139Z"
     },
     {
@@ -2488,8 +2694,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5766,
-      "minutes": 14,
+      "chars": 25626,
+      "words": 7684,
+      "minutes": 24,
       "mtime": "2026-12-14T08:35:22.139Z"
     },
     {
@@ -2500,8 +2707,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5049,
-      "minutes": 13,
+      "chars": 34269,
+      "words": 7167,
+      "minutes": 24,
       "mtime": "2026-12-14T08:35:22.141Z"
     },
     {
@@ -2512,8 +2720,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 9441,
-      "minutes": 24,
+      "chars": 75597,
+      "words": 18546,
+      "minutes": 57,
       "mtime": "2026-12-14T08:35:22.141Z"
     },
     {
@@ -2524,8 +2733,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 11802,
-      "minutes": 30,
+      "chars": 65452,
+      "words": 16883,
+      "minutes": 52,
       "mtime": "2026-12-14T08:35:22.142Z"
     },
     {
@@ -2536,8 +2746,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3326,
-      "minutes": 8,
+      "chars": 33188,
+      "words": 7657,
+      "minutes": 24,
       "mtime": "2026-12-14T08:35:22.143Z"
     },
     {
@@ -2548,8 +2759,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 7070,
-      "minutes": 18,
+      "chars": 54902,
+      "words": 11181,
+      "minutes": 37,
       "mtime": "2026-12-14T08:35:22.143Z"
     },
     {
@@ -2560,8 +2772,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 10130,
-      "minutes": 25,
+      "chars": 36896,
+      "words": 12079,
+      "minutes": 35,
       "mtime": "2026-12-14T08:35:22.144Z"
     },
     {
@@ -2572,8 +2785,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3623,
-      "minutes": 9,
+      "chars": 36575,
+      "words": 7241,
+      "minutes": 25,
       "mtime": "2026-12-14T08:35:22.144Z"
     },
     {
@@ -2584,8 +2798,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3036,
-      "minutes": 8,
+      "chars": 23723,
+      "words": 5123,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.145Z"
     },
     {
@@ -2596,8 +2811,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 22863,
-      "minutes": 57,
+      "chars": 112540,
+      "words": 28580,
+      "minutes": 88,
       "mtime": "2026-12-14T08:35:22.146Z"
     },
     {
@@ -2608,8 +2824,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5344,
-      "minutes": 13,
+      "chars": 40071,
+      "words": 8725,
+      "minutes": 28,
       "mtime": "2026-12-14T08:35:22.147Z"
     },
     {
@@ -2620,8 +2837,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 20091,
-      "minutes": 50,
+      "chars": 59976,
+      "words": 15077,
+      "minutes": 47,
       "mtime": "2026-12-14T08:35:22.148Z"
     },
     {
@@ -2632,8 +2850,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2889,
-      "minutes": 7,
+      "chars": 31143,
+      "words": 6471,
+      "minutes": 22,
       "mtime": "2026-12-14T08:35:22.148Z"
     },
     {
@@ -2644,8 +2863,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 15704,
-      "minutes": 39,
+      "chars": 34557,
+      "words": 8924,
+      "minutes": 28,
       "mtime": "2026-12-14T08:35:22.149Z"
     },
     {
@@ -2658,8 +2878,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 53269,
-      "minutes": 133,
+      "chars": 139284,
+      "words": 29646,
+      "minutes": 99,
       "mtime": "2026-12-14T08:35:22.150Z"
     },
     {
@@ -2670,8 +2891,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2078,
-      "minutes": 5,
+      "chars": 35692,
+      "words": 6317,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.151Z"
     },
     {
@@ -2682,8 +2904,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2181,
-      "minutes": 5,
+      "chars": 42683,
+      "words": 6480,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.151Z"
     },
     {
@@ -2701,8 +2924,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 29739,
-      "minutes": 74,
+      "chars": 87486,
+      "words": 23851,
+      "minutes": 71,
       "mtime": "2026-12-14T08:35:22.152Z"
     },
     {
@@ -2713,8 +2937,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 5551,
-      "minutes": 14,
+      "chars": 19569,
+      "words": 6990,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.153Z"
     },
     {
@@ -2725,8 +2950,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 29706,
-      "minutes": 74,
+      "chars": 47193,
+      "words": 24755,
+      "minutes": 66,
       "mtime": "2026-12-14T08:35:22.153Z"
     },
     {
@@ -2737,8 +2963,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 21048,
-      "minutes": 53,
+      "chars": 145270,
+      "words": 31807,
+      "minutes": 104,
       "mtime": "2026-12-14T08:35:22.154Z"
     },
     {
@@ -2749,8 +2976,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 10995,
-      "minutes": 27,
+      "chars": 25258,
+      "words": 8773,
+      "minutes": 25,
       "mtime": "2026-12-14T08:35:22.155Z"
     },
     {
@@ -2761,8 +2989,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1520,
-      "minutes": 4,
+      "chars": 1969,
+      "words": 832,
+      "minutes": 2,
       "mtime": "2026-12-14T08:35:22.156Z"
     },
     {
@@ -2773,8 +3002,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1479,
-      "minutes": 4,
+      "chars": 6319,
+      "words": 2059,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.156Z"
     },
     {
@@ -2785,8 +3015,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1749,
-      "minutes": 4,
+      "chars": 8837,
+      "words": 2680,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.156Z"
     },
     {
@@ -2797,8 +3028,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2087,
-      "minutes": 5,
+      "chars": 12729,
+      "words": 2825,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.157Z"
     },
     {
@@ -2809,8 +3041,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1967,
-      "minutes": 5,
+      "chars": 14682,
+      "words": 3023,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.157Z"
     },
     {
@@ -2821,8 +3054,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1253,
-      "minutes": 3,
+      "chars": 14549,
+      "words": 2836,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.157Z"
     },
     {
@@ -2835,8 +3069,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 5644,
-      "minutes": 14,
+      "chars": 16222,
+      "words": 3273,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.158Z"
     },
     {
@@ -2847,8 +3082,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1183,
-      "minutes": 3,
+      "chars": 16546,
+      "words": 2295,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.158Z"
     },
     {
@@ -2859,8 +3095,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1235,
-      "minutes": 3,
+      "chars": 13198,
+      "words": 3118,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.158Z"
     },
     {
@@ -2871,8 +3108,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1066,
-      "minutes": 3,
+      "chars": 5989,
+      "words": 1221,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.160Z"
     },
     {
@@ -2883,8 +3121,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2104,
-      "minutes": 5,
+      "chars": 2687,
+      "words": 1220,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.160Z"
     },
     {
@@ -2895,8 +3134,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1992,
-      "minutes": 5,
+      "chars": 7654,
+      "words": 2300,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.161Z"
     },
     {
@@ -2907,8 +3147,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2130,
-      "minutes": 5,
+      "chars": 9298,
+      "words": 2699,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.162Z"
     },
     {
@@ -2919,8 +3160,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1775,
-      "minutes": 4,
+      "chars": 9815,
+      "words": 3023,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.163Z"
     },
     {
@@ -2931,8 +3173,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2117,
-      "minutes": 5,
+      "chars": 9216,
+      "words": 2820,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.163Z"
     },
     {
@@ -2943,8 +3186,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1414,
-      "minutes": 4,
+      "chars": 9938,
+      "words": 2401,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.164Z"
     },
     {
@@ -2955,8 +3199,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1285,
-      "minutes": 3,
+      "chars": 11357,
+      "words": 2454,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.164Z"
     },
     {
@@ -2967,7 +3212,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1859,
+      "chars": 6118,
+      "words": 1514,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.164Z"
     },
@@ -2979,8 +3225,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1468,
-      "minutes": 4,
+      "chars": 10904,
+      "words": 3003,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.165Z"
     },
     {
@@ -2991,8 +3238,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1854,
-      "minutes": 5,
+      "chars": 15970,
+      "words": 3910,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.165Z"
     },
     {
@@ -3003,8 +3251,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1235,
-      "minutes": 3,
+      "chars": 10655,
+      "words": 2463,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.166Z"
     },
     {
@@ -3015,8 +3264,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2653,
-      "minutes": 7,
+      "chars": 7823,
+      "words": 1828,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.166Z"
     },
     {
@@ -3027,8 +3277,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2254,
-      "minutes": 6,
+      "chars": 2973,
+      "words": 1115,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.167Z"
     },
     {
@@ -3039,8 +3290,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2679,
-      "minutes": 7,
+      "chars": 8674,
+      "words": 2006,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.167Z"
     },
     {
@@ -3051,8 +3303,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2925,
-      "minutes": 7,
+      "chars": 11215,
+      "words": 2840,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.168Z"
     },
     {
@@ -3063,8 +3316,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3532,
-      "minutes": 9,
+      "chars": 14305,
+      "words": 3506,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.168Z"
     },
     {
@@ -3075,8 +3329,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2522,
-      "minutes": 6,
+      "chars": 13730,
+      "words": 3601,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.168Z"
     },
     {
@@ -3087,8 +3342,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2959,
-      "minutes": 7,
+      "chars": 15598,
+      "words": 3956,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.169Z"
     },
     {
@@ -3099,8 +3355,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2794,
-      "minutes": 7,
+      "chars": 12686,
+      "words": 2929,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.169Z"
     },
     {
@@ -3111,8 +3368,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2230,
-      "minutes": 6,
+      "chars": 11881,
+      "words": 2977,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.170Z"
     },
     {
@@ -3123,8 +3381,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1759,
-      "minutes": 4,
+      "chars": 14230,
+      "words": 2851,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.170Z"
     },
     {
@@ -3135,8 +3394,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2171,
-      "minutes": 5,
+      "chars": 10775,
+      "words": 2494,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.170Z"
     },
     {
@@ -3147,8 +3407,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1327,
-      "minutes": 3,
+      "chars": 11562,
+      "words": 2788,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.171Z"
     },
     {
@@ -3159,7 +3420,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2117,
+      "chars": 7105,
+      "words": 1811,
       "minutes": 5,
       "mtime": "2026-12-14T08:35:22.171Z"
     },
@@ -3171,8 +3433,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1243,
-      "minutes": 3,
+      "chars": 4929,
+      "words": 1091,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.171Z"
     },
     {
@@ -3183,8 +3446,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1849,
-      "minutes": 5,
+      "chars": 2435,
+      "words": 898,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.172Z"
     },
     {
@@ -3195,8 +3459,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1851,
-      "minutes": 5,
+      "chars": 4182,
+      "words": 1463,
+      "minutes": 4,
       "mtime": "2026-12-14T08:35:22.173Z"
     },
     {
@@ -3207,7 +3472,8 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 3070,
+      "chars": 10036,
+      "words": 2682,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.174Z"
     },
@@ -3219,8 +3485,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2854,
-      "minutes": 7,
+      "chars": 11565,
+      "words": 3467,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.174Z"
     },
     {
@@ -3231,8 +3498,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2188,
-      "minutes": 5,
+      "chars": 10834,
+      "words": 2985,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.175Z"
     },
     {
@@ -3243,8 +3511,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2630,
-      "minutes": 7,
+      "chars": 16972,
+      "words": 4176,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.175Z"
     },
     {
@@ -3255,8 +3524,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2187,
-      "minutes": 5,
+      "chars": 12805,
+      "words": 3120,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.175Z"
     },
     {
@@ -3267,8 +3537,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2042,
-      "minutes": 5,
+      "chars": 14222,
+      "words": 3673,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.176Z"
     },
     {
@@ -3279,8 +3550,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1553,
-      "minutes": 4,
+      "chars": 10822,
+      "words": 2026,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.176Z"
     },
     {
@@ -3291,8 +3563,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1084,
-      "minutes": 3,
+      "chars": 17426,
+      "words": 3670,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.177Z"
     },
     {
@@ -3303,8 +3576,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1672,
-      "minutes": 4,
+      "chars": 16219,
+      "words": 3940,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.177Z"
     },
     {
@@ -3315,8 +3589,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 884,
-      "minutes": 2,
+      "chars": 15759,
+      "words": 2857,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.177Z"
     },
     {
@@ -3327,8 +3602,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1514,
-      "minutes": 4,
+      "chars": 2010,
+      "words": 1038,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.178Z"
     },
     {
@@ -3339,8 +3615,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 2027,
-      "minutes": 5,
+      "chars": 9292,
+      "words": 2202,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.179Z"
     },
     {
@@ -3351,8 +3628,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1733,
-      "minutes": 4,
+      "chars": 9694,
+      "words": 2515,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.180Z"
     },
     {
@@ -3363,8 +3641,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1665,
-      "minutes": 4,
+      "chars": 9385,
+      "words": 3015,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.180Z"
     },
     {
@@ -3375,8 +3654,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1424,
-      "minutes": 4,
+      "chars": 12062,
+      "words": 2850,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.180Z"
     },
     {
@@ -3387,8 +3667,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1355,
-      "minutes": 3,
+      "chars": 7508,
+      "words": 2068,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.181Z"
     },
     {
@@ -3399,8 +3680,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1086,
-      "minutes": 3,
+      "chars": 9950,
+      "words": 2210,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.181Z"
     },
     {
@@ -3411,8 +3693,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1328,
-      "minutes": 3,
+      "chars": 6708,
+      "words": 2007,
+      "minutes": 6,
       "mtime": "2026-12-14T08:35:22.182Z"
     },
     {
@@ -3423,8 +3706,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 785,
-      "minutes": 2,
+      "chars": 9901,
+      "words": 2238,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.182Z"
     },
     {
@@ -3435,8 +3719,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 1944,
-      "minutes": 5,
+      "chars": 23022,
+      "words": 5246,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.183Z"
     },
     {
@@ -3447,8 +3732,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 9206,
-      "minutes": 23,
+      "chars": 10462,
+      "words": 4623,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.183Z"
     },
     {
@@ -3463,8 +3749,9 @@
         "实习/日常开发",
         "实习/项目资料"
       ],
-      "chars": 6400,
-      "minutes": 16,
+      "chars": 9727,
+      "words": 5842,
+      "minutes": 15,
       "mtime": "2026-11-29T14:45:54.400Z"
     },
     {
@@ -3479,7 +3766,8 @@
         "实习/日常开发",
         "实习/项目资料"
       ],
-      "chars": 6292,
+      "chars": 11494,
+      "words": 5847,
       "minutes": 16,
       "mtime": "2026-11-29T14:45:54.402Z"
     },
@@ -3496,7 +3784,8 @@
         "实习/项目资料",
         "实习/业务知识"
       ],
-      "chars": 6076,
+      "chars": 10053,
+      "words": 5641,
       "minutes": 15,
       "mtime": "2026-11-29T14:45:54.404Z"
     },
@@ -3513,8 +3802,9 @@
         "实习/项目资料",
         "实习/业务知识"
       ],
-      "chars": 9733,
-      "minutes": 24,
+      "chars": 21335,
+      "words": 9667,
+      "minutes": 27,
       "mtime": "2026-11-29T14:45:54.404Z"
     },
     {
@@ -3529,8 +3819,9 @@
         "实习/面试题/面试题",
         "实习/面试题/面试题 - 答案"
       ],
-      "chars": 11016,
-      "minutes": 28,
+      "chars": 13306,
+      "words": 6859,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.186Z"
     },
     {
@@ -3574,8 +3865,9 @@
         "开发/1-2-计算机基础与JVM/02-JVM内存与线上取证",
         "实习/面试题/面试题"
       ],
-      "chars": 47996,
-      "minutes": 120,
+      "chars": 65453,
+      "words": 33487,
+      "minutes": 93,
       "mtime": "2026-12-14T08:35:22.188Z"
     },
     {
@@ -3590,8 +3882,9 @@
         "实习/面试题/面试题 - 答案",
         "实习/面试题/未命名"
       ],
-      "chars": 11150,
-      "minutes": 28,
+      "chars": 13319,
+      "words": 7650,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.189Z"
     },
     {
@@ -3606,8 +3899,9 @@
         "实习/日常开发",
         "实习/业务知识"
       ],
-      "chars": 9505,
-      "minutes": 24,
+      "chars": 14629,
+      "words": 6632,
+      "minutes": 19,
       "mtime": "2026-11-29T14:45:54.409Z"
     },
     {
@@ -3637,8 +3931,9 @@
         "开发/3-2-Python与AI应用/07-AI应用从0到上线全流程",
         "开发/4-2-补充/00-能力自测24题与缺口清单"
       ],
-      "chars": 5145,
-      "minutes": 13,
+      "chars": 9323,
+      "words": 4145,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.190Z"
     },
     {
@@ -3656,8 +3951,9 @@
         "开发/2-2-后端核心基础/10-SpringAI接入与降级",
         "开发/3-2-Python与AI应用/00-Python与AI应用总览"
       ],
-      "chars": 4727,
-      "minutes": 12,
+      "chars": 9116,
+      "words": 3555,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.190Z"
     },
     {
@@ -3675,7 +3971,8 @@
         "开发/2-1-工程协作规范/06-需求评审与工时估算",
         "开发/4-1-工作技能/07-上线发布与回滚值守"
       ],
-      "chars": 6527,
+      "chars": 12722,
+      "words": 5596,
       "minutes": 16,
       "mtime": "2026-12-14T08:35:22.191Z"
     },
@@ -3692,7 +3989,8 @@
         "开发/3-1-AI应用开发原理/2-大模型接入与提示词",
         "开发/2-2-后端核心基础/11-向量数据库"
       ],
-      "chars": 1714,
+      "chars": 2746,
+      "words": 1444,
       "minutes": 4,
       "mtime": "2026-12-14T08:35:22.191Z"
     },
@@ -3710,7 +4008,8 @@
         "开发/2-2-后端核心基础/09-接口幂等与防重",
         "开发/1-3-分布式与Linux/01-幂等超时限流与隔离"
       ],
-      "chars": 3335,
+      "chars": 8005,
+      "words": 2819,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.193Z"
     },
@@ -3728,8 +4027,9 @@
         "开发/2-2-后端核心基础/02-MyBatis映射与线上问题",
         "开发/1-2-计算机基础与JVM/01-网络握手与超时排查"
       ],
-      "chars": 1999,
-      "minutes": 5,
+      "chars": 8305,
+      "words": 2730,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.193Z"
     },
     {
@@ -3746,7 +4046,8 @@
         "开发/4-1-工作技能/05-线上问题六步排查",
         "开发/1-3-分布式与Linux/02-Linux定位与托管"
       ],
-      "chars": 3147,
+      "chars": 7970,
+      "words": 2817,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.194Z"
     },
@@ -3764,7 +4065,8 @@
         "开发/4-1-工作技能/04-调试与在线诊断技巧",
         "开发/4-1-工作技能/05-线上问题六步排查"
       ],
-      "chars": 3633,
+      "chars": 10740,
+      "words": 3079,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.194Z"
     },
@@ -3782,7 +4084,8 @@
         "开发/3-4-存量改造/8-微服务形态",
         "开发/1-3-分布式与Linux/01-幂等超时限流与隔离"
       ],
-      "chars": 3634,
+      "chars": 10100,
+      "words": 3163,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.194Z"
     },
@@ -3802,8 +4105,9 @@
         "开发/4-1-工作技能/05-线上问题六步排查",
         "开发/4-1-工作技能/07-上线发布与回滚值守"
       ],
-      "chars": 1557,
-      "minutes": 4,
+      "chars": 2344,
+      "words": 1232,
+      "minutes": 3,
       "mtime": "2026-12-14T08:35:22.219Z"
     },
     {
@@ -3820,7 +4124,8 @@
         "开发/2-2-后端核心基础/03-Redis缓存治理与一致性",
         "开发/1-2-计算机基础与JVM/03-进程线程与IO模型"
       ],
-      "chars": 3418,
+      "chars": 8493,
+      "words": 2998,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.220Z"
     },
@@ -3838,8 +4143,9 @@
         "开发/4-1-工作技能/05-线上问题六步排查",
         "开发/4-1-工作技能/07-上线发布与回滚值守"
       ],
-      "chars": 3470,
-      "minutes": 9,
+      "chars": 8086,
+      "words": 2672,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.220Z"
     },
     {
@@ -3857,7 +4163,8 @@
         "开发/4-1-工作技能/07-上线发布与回滚值守",
         "开发/0-总览与路径/02-需求到上线的真实流程"
       ],
-      "chars": 6107,
+      "chars": 13172,
+      "words": 5070,
       "minutes": 15,
       "mtime": "2026-12-14T08:35:22.222Z"
     },
@@ -3877,7 +4184,8 @@
         "开发/2-1-工程协作规范/05-建表索引与安全变更",
         "开发/2-3-系统安全/05-数据脱敏实战"
       ],
-      "chars": 4891,
+      "chars": 13007,
+      "words": 4121,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.222Z"
     },
@@ -3898,7 +4206,8 @@
         "开发/2-2-后端核心基础/09-接口幂等与防重",
         "开发/4-1-工作技能/02-接口文档与契约变更"
       ],
-      "chars": 5162,
+      "chars": 11115,
+      "words": 4389,
       "minutes": 13,
       "mtime": "2026-12-14T08:35:22.222Z"
     },
@@ -3918,8 +4227,9 @@
         "开发/2-2-后端核心基础/07-镜像构建与CI-CD发布",
         "开发/3-1-AI应用开发原理/5-工程化实践"
       ],
-      "chars": 4577,
-      "minutes": 11,
+      "chars": 12255,
+      "words": 4058,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.223Z"
     },
     {
@@ -3937,8 +4247,9 @@
         "开发/2-2-后端核心基础/08-Flyway迁移与安全变更",
         "开发/2-2-后端核心基础/02-MyBatis映射与线上问题"
       ],
-      "chars": 5301,
-      "minutes": 13,
+      "chars": 10574,
+      "words": 4333,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.223Z"
     },
     {
@@ -3962,8 +4273,9 @@
         "开发/2-1-工程协作规范/05-建表索引与安全变更",
         "开发/0-总览与路径/00-开发卷学习路径与验收"
       ],
-      "chars": 6486,
-      "minutes": 16,
+      "chars": 12439,
+      "words": 5569,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.224Z"
     },
     {
@@ -3979,7 +4291,8 @@
         "开发/2-2-后端核心基础/03-Redis缓存治理与一致性",
         "开发/3-1-AI应用开发原理/3-SSE流式输出"
       ],
-      "chars": 2955,
+      "chars": 6188,
+      "words": 2477,
       "minutes": 7,
       "mtime": "2026-12-14T08:35:22.224Z"
     },
@@ -3996,8 +4309,9 @@
         "开发/2-2-后端核心基础/09-接口幂等与防重",
         "开发/3-1-AI应用开发原理/3-SSE流式输出"
       ],
-      "chars": 3534,
-      "minutes": 9,
+      "chars": 6223,
+      "words": 2606,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.225Z"
     },
     {
@@ -4013,7 +4327,8 @@
         "开发/2-2-后端核心基础/08-Flyway迁移与安全变更",
         "开发/2-2-后端核心基础/09-接口幂等与防重"
       ],
-      "chars": 3338,
+      "chars": 7542,
+      "words": 2589,
       "minutes": 8,
       "mtime": "2026-12-14T08:35:22.225Z"
     },
@@ -4030,8 +4345,9 @@
         "开发/2-2-后端核心基础/02-MyBatis映射与线上问题",
         "开发/2-2-后端核心基础/10-SpringAI接入与降级"
       ],
-      "chars": 3837,
-      "minutes": 10,
+      "chars": 5588,
+      "words": 2936,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.225Z"
     },
     {
@@ -4044,8 +4360,9 @@
       "links": [
         "开发/2-2-后端核心基础/05-MySQL索引事务与锁"
       ],
-      "chars": 6306,
-      "minutes": 16,
+      "chars": 11831,
+      "words": 4721,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.226Z"
     },
     {
@@ -4058,8 +4375,9 @@
       "links": [
         "开发/2-2-后端核心基础/06-线程池与并发写冲突"
       ],
-      "chars": 6422,
-      "minutes": 16,
+      "chars": 13946,
+      "words": 5176,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.226Z"
     },
     {
@@ -4075,8 +4393,9 @@
         "开发/2-2-后端核心基础/09-接口幂等与防重",
         "开发/2-2-后端核心基础/03-Redis缓存治理与一致性"
       ],
-      "chars": 3750,
-      "minutes": 9,
+      "chars": 5625,
+      "words": 2664,
+      "minutes": 7,
       "mtime": "2026-12-14T08:35:22.226Z"
     },
     {
@@ -4093,7 +4412,8 @@
         "开发/2-4-监控与运维/4-故障处理",
         "开发/3-1-AI应用开发原理/3-SSE流式输出"
       ],
-      "chars": 3449,
+      "chars": 9938,
+      "words": 2883,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.227Z"
     },
@@ -4110,8 +4430,9 @@
         "开发/2-2-后端核心基础/02-MyBatis映射与线上问题",
         "开发/2-4-监控与运维/1-日志体系"
       ],
-      "chars": 3466,
-      "minutes": 9,
+      "chars": 6155,
+      "words": 2704,
+      "minutes": 8,
       "mtime": "2026-12-14T08:35:22.227Z"
     },
     {
@@ -4124,8 +4445,9 @@
       "links": [
         "开发/2-2-后端核心基础/04-RabbitMQ可靠投递与消费幂等"
       ],
-      "chars": 6093,
-      "minutes": 15,
+      "chars": 11749,
+      "words": 4615,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.228Z"
     },
     {
@@ -4142,8 +4464,9 @@
         "开发/2-3-系统安全/05-数据脱敏实战",
         "开发/3-4-存量改造/6-成本与配额"
       ],
-      "chars": 1435,
-      "minutes": 4,
+      "chars": 7780,
+      "words": 3271,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.229Z"
     },
     {
@@ -4160,8 +4483,9 @@
         "开发/2-2-后端核心基础/10-SpringAI接入与降级",
         "开发/3-2-Python与AI应用/05-评测脚本"
       ],
-      "chars": 5353,
-      "minutes": 13,
+      "chars": 10547,
+      "words": 4314,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.229Z"
     },
     {
@@ -4178,8 +4502,9 @@
         "开发/3-4-存量改造/3-身份与数据接缝",
         "开发/2-1-工程协作规范/03-API契约与兼容演进"
       ],
-      "chars": 4026,
-      "minutes": 10,
+      "chars": 12483,
+      "words": 4434,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.231Z"
     },
     {
@@ -4192,8 +4517,9 @@
       "links": [
         "开发/2-3-系统安全/04-接口防刷限流"
       ],
-      "chars": 5406,
-      "minutes": 14,
+      "chars": 11373,
+      "words": 4054,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.232Z"
     },
     {
@@ -4212,8 +4538,9 @@
         "开发/2-2-后端核心基础/05-MySQL索引事务与锁",
         "开发/3-3-智能体与编排/9-Prompt注入与输出审核"
       ],
-      "chars": 4522,
-      "minutes": 11,
+      "chars": 11721,
+      "words": 4258,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.251Z"
     },
     {
@@ -4226,8 +4553,9 @@
       "links": [
         "开发/2-2-后端核心基础/09-接口幂等与防重"
       ],
-      "chars": 5177,
-      "minutes": 13,
+      "chars": 10835,
+      "words": 3979,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.252Z"
     },
     {
@@ -4248,8 +4576,9 @@
         "开发/3-4-存量改造/3-身份与数据接缝",
         "开发/2-1-工程协作规范/03-API契约与兼容演进"
       ],
-      "chars": 4571,
-      "minutes": 11,
+      "chars": 11999,
+      "words": 4245,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.253Z"
     },
     {
@@ -4270,8 +4599,9 @@
         "开发/2-1-工程协作规范/03-API契约与兼容演进",
         "开发/4-1-工作技能/02-接口文档与契约变更"
       ],
-      "chars": 4411,
-      "minutes": 11,
+      "chars": 12598,
+      "words": 3381,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.254Z"
     },
     {
@@ -4294,8 +4624,9 @@
         "开发/4-1-工作技能/05-线上问题六步排查",
         "开发/2-2-后端核心基础/02-MyBatis映射与线上问题"
       ],
-      "chars": 5075,
-      "minutes": 13,
+      "chars": 16156,
+      "words": 4834,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.255Z"
     },
     {
@@ -4317,7 +4648,8 @@
         "开发/4-1-工作技能/04-调试与在线诊断技巧",
         "开发/3-4-存量改造/9-完整案例与事故库"
       ],
-      "chars": 5445,
+      "chars": 17133,
+      "words": 4759,
       "minutes": 14,
       "mtime": "2026-12-14T08:35:22.256Z"
     },
@@ -4331,8 +4663,9 @@
       "links": [
         "开发/3-1-AI应用开发原理/3-SSE流式输出"
       ],
-      "chars": 4721,
-      "minutes": 12,
+      "chars": 11380,
+      "words": 5053,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.259Z"
     },
     {
@@ -4345,8 +4678,9 @@
       "links": [
         "开发/3-1-AI应用开发原理/4-Agent与工具调用"
       ],
-      "chars": 4317,
-      "minutes": 11,
+      "chars": 11556,
+      "words": 4814,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.280Z"
     },
     {
@@ -4359,8 +4693,9 @@
       "links": [
         "开发/3-1-AI应用开发原理/5-工程化实践"
       ],
-      "chars": 4111,
-      "minutes": 10,
+      "chars": 11532,
+      "words": 4795,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.283Z"
     },
     {
@@ -4373,8 +4708,9 @@
       "links": [
         "开发/3-1-AI应用开发原理/6-Vibe Coding全流程"
       ],
-      "chars": 4267,
-      "minutes": 11,
+      "chars": 10555,
+      "words": 4460,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.284Z"
     },
     {
@@ -4387,8 +4723,9 @@
       "links": [
         "开发/3-2-Python与AI应用/01-Python速通-从Java视角"
       ],
-      "chars": 4488,
-      "minutes": 11,
+      "chars": 9174,
+      "words": 4248,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.286Z"
     },
     {
@@ -4405,8 +4742,9 @@
         "开发/3-2-Python与AI应用/05-评测脚本",
         "开发/3-2-Python与AI应用/01-Python速通-从Java视角"
       ],
-      "chars": 5064,
-      "minutes": 13,
+      "chars": 11778,
+      "words": 4517,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.288Z"
     },
     {
@@ -4419,8 +4757,9 @@
       "links": [
         "开发/3-2-Python与AI应用/02-FastAPI服务化"
       ],
-      "chars": 5627,
-      "minutes": 14,
+      "chars": 13695,
+      "words": 5239,
+      "minutes": 16,
       "mtime": "2026-12-14T08:35:22.289Z"
     },
     {
@@ -4433,7 +4772,8 @@
       "links": [
         "开发/3-2-Python与AI应用/04-Java网关对接"
       ],
-      "chars": 5485,
+      "chars": 11748,
+      "words": 4674,
       "minutes": 14,
       "mtime": "2026-12-14T08:35:22.290Z"
     },
@@ -4445,8 +4785,9 @@
       "tags": [],
       "aliases": [],
       "links": [],
-      "chars": 4735,
-      "minutes": 12,
+      "chars": 9676,
+      "words": 4409,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.291Z"
     },
     {
@@ -4459,7 +4800,8 @@
       "links": [
         "开发/3-2-Python与AI应用/05-评测脚本"
       ],
-      "chars": 4858,
+      "chars": 9439,
+      "words": 4165,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.292Z"
     },
@@ -4473,8 +4815,9 @@
       "links": [
         "开发/3-2-Python与AI应用/06-工程化与部署"
       ],
-      "chars": 5140,
-      "minutes": 13,
+      "chars": 11837,
+      "words": 5095,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.293Z"
     },
     {
@@ -4487,8 +4830,9 @@
       "links": [
         "开发/3-2-Python与AI应用/07-AI应用从0到上线全流程"
       ],
-      "chars": 4852,
-      "minutes": 12,
+      "chars": 12371,
+      "words": 5212,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.326Z"
     },
     {
@@ -4501,8 +4845,9 @@
       "links": [
         "开发/3-2-Python与AI应用/08-非结构化解析"
       ],
-      "chars": 5978,
-      "minutes": 15,
+      "chars": 15037,
+      "words": 6069,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.327Z"
     },
     {
@@ -4515,8 +4860,9 @@
       "links": [
         "开发/3-2-Python与AI应用/09-Python异步与并发"
       ],
-      "chars": 4261,
-      "minutes": 11,
+      "chars": 10465,
+      "words": 4555,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.330Z"
     },
     {
@@ -4529,8 +4875,9 @@
       "links": [
         "开发/3-3-智能体与编排/00-智能体框架与工程总览"
       ],
-      "chars": 4796,
-      "minutes": 12,
+      "chars": 12137,
+      "words": 5218,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.330Z"
     },
     {
@@ -4543,8 +4890,9 @@
       "links": [
         "开发/3-3-智能体与编排/1-LangChain核心"
       ],
-      "chars": 4346,
-      "minutes": 11,
+      "chars": 11019,
+      "words": 4557,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.332Z"
     },
     {
@@ -4557,8 +4905,9 @@
       "links": [
         "开发/3-3-智能体与编排/2-LangGraph与多智能体"
       ],
-      "chars": 4618,
-      "minutes": 12,
+      "chars": 10954,
+      "words": 4702,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.333Z"
     },
     {
@@ -4571,8 +4920,9 @@
       "links": [
         "开发/3-3-智能体与编排/3-MCP与工具生态"
       ],
-      "chars": 4442,
-      "minutes": 11,
+      "chars": 10683,
+      "words": 4630,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.334Z"
     },
     {
@@ -4585,8 +4935,9 @@
       "links": [
         "开发/3-3-智能体与编排/4-Agent范式与执行循环"
       ],
-      "chars": 4206,
-      "minutes": 11,
+      "chars": 10957,
+      "words": 4508,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.357Z"
     },
     {
@@ -4599,8 +4950,9 @@
       "links": [
         "开发/3-3-智能体与编排/5-Agent评测"
       ],
-      "chars": 4224,
-      "minutes": 11,
+      "chars": 11532,
+      "words": 4586,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.359Z"
     },
     {
@@ -4613,8 +4965,9 @@
       "links": [
         "开发/3-3-智能体与编排/6-项目拆解与简历落点"
       ],
-      "chars": 6052,
-      "minutes": 15,
+      "chars": 13579,
+      "words": 5909,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.359Z"
     },
     {
@@ -4627,8 +4980,9 @@
       "links": [
         "开发/3-3-智能体与编排/8-可观测与成本"
       ],
-      "chars": 6386,
-      "minutes": 16,
+      "chars": 15031,
+      "words": 6651,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.360Z"
     },
     {
@@ -4641,8 +4995,9 @@
       "links": [
         "开发/3-3-智能体与编排/9-Prompt注入与输出审核"
       ],
-      "chars": 6235,
-      "minutes": 16,
+      "chars": 14699,
+      "words": 6209,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.361Z"
     },
     {
@@ -4655,8 +5010,9 @@
       "links": [
         "开发/3-3-智能体与编排/项目-四个开源Agent项目精读"
       ],
-      "chars": 5302,
-      "minutes": 13,
+      "chars": 12119,
+      "words": 5366,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.362Z"
     },
     {
@@ -4669,8 +5025,9 @@
       "links": [
         "开发/3-4-存量改造/00-存量系统AI化改造总览"
       ],
-      "chars": 6461,
-      "minutes": 16,
+      "chars": 15596,
+      "words": 6379,
+      "minutes": 19,
       "mtime": "2026-12-14T08:35:22.364Z"
     },
     {
@@ -4688,8 +5045,9 @@
         "开发/2-2-后端核心基础/09-接口幂等与防重",
         "开发/2-3-系统安全/04-接口防刷限流"
       ],
-      "chars": 4672,
-      "minutes": 12,
+      "chars": 9319,
+      "words": 4042,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.365Z"
     },
     {
@@ -4707,8 +5065,9 @@
         "开发/3-3-智能体与编排/8-可观测与成本",
         "开发/1-3-分布式与Linux/01-幂等超时限流与隔离"
       ],
-      "chars": 4017,
-      "minutes": 10,
+      "chars": 6681,
+      "words": 3313,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.387Z"
     },
     {
@@ -4726,7 +5085,8 @@
         "开发/3-4-存量改造/7-质量与回归",
         "开发/3-2-Python与AI应用/07-AI应用从0到上线全流程"
       ],
-      "chars": 4884,
+      "chars": 8296,
+      "words": 4484,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.388Z"
     },
@@ -4746,7 +5106,8 @@
         "开发/2-2-后端核心基础/08-Flyway迁移与安全变更",
         "开发/2-1-工程协作规范/03-API契约与兼容演进"
       ],
-      "chars": 4760,
+      "chars": 8257,
+      "words": 4344,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.390Z"
     },
@@ -4766,7 +5127,8 @@
         "开发/2-3-系统安全/01-RBAC权限实战",
         "开发/4-1-工作技能/07-上线发布与回滚值守"
       ],
-      "chars": 5337,
+      "chars": 8928,
+      "words": 4590,
       "minutes": 13,
       "mtime": "2026-12-14T08:35:22.392Z"
     },
@@ -4786,7 +5148,8 @@
         "开发/3-4-存量改造/8-微服务形态",
         "开发/3-2-Python与AI应用/04-Java网关对接"
       ],
-      "chars": 4788,
+      "chars": 9937,
+      "words": 4300,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.393Z"
     },
@@ -4806,8 +5169,9 @@
         "开发/2-3-系统安全/01-RBAC权限实战",
         "开发/2-3-系统安全/05-数据脱敏实战"
       ],
-      "chars": 4892,
-      "minutes": 12,
+      "chars": 8525,
+      "words": 3906,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.393Z"
     },
     {
@@ -4826,7 +5190,8 @@
         "开发/3-2-Python与AI应用/08-非结构化解析",
         "开发/3-2-Python与AI应用/05-评测脚本"
       ],
-      "chars": 4764,
+      "chars": 8276,
+      "words": 4287,
       "minutes": 12,
       "mtime": "2026-12-14T08:35:22.419Z"
     },
@@ -4840,8 +5205,9 @@
       "links": [
         "开发/3-4-存量改造/7-质量与回归"
       ],
-      "chars": 5718,
-      "minutes": 14,
+      "chars": 11168,
+      "words": 5129,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.420Z"
     },
     {
@@ -4860,8 +5226,9 @@
         "开发/3-3-智能体与编排/8-可观测与成本",
         "开发/2-3-系统安全/04-接口防刷限流"
       ],
-      "chars": 5338,
-      "minutes": 13,
+      "chars": 10877,
+      "words": 4354,
+      "minutes": 12,
       "mtime": "2026-12-14T08:35:22.421Z"
     },
     {
@@ -4874,7 +5241,8 @@
       "links": [
         "开发/3-2-Python与AI应用/05-评测脚本"
       ],
-      "chars": 5184,
+      "chars": 9629,
+      "words": 4513,
       "minutes": 13,
       "mtime": "2026-12-14T08:35:22.422Z"
     },
@@ -4894,8 +5262,9 @@
         "开发/1-3-分布式与Linux/01-幂等超时限流与隔离",
         "开发/2-2-后端核心基础/06-线程池与并发写冲突"
       ],
-      "chars": 5709,
-      "minutes": 14,
+      "chars": 10067,
+      "words": 4603,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.423Z"
     },
     {
@@ -4914,8 +5283,9 @@
         "开发/3-4-存量改造/8-微服务形态",
         "开发/4-1-工作技能/07-上线发布与回滚值守"
       ],
-      "chars": 5526,
-      "minutes": 14,
+      "chars": 11982,
+      "words": 4708,
+      "minutes": 13,
       "mtime": "2026-12-14T08:35:22.424Z"
     },
     {
@@ -4933,8 +5303,9 @@
         "开发/4-1-工作技能/06-多环境与配置隔离",
         "开发/2-1-工程协作规范/06-需求评审与工时估算"
       ],
-      "chars": 4037,
-      "minutes": 10,
+      "chars": 10260,
+      "words": 3729,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.424Z"
     },
     {
@@ -4952,8 +5323,9 @@
         "开发/4-1-工作技能/01-技术方案写作",
         "开发/4-1-工作技能/05-线上问题六步排查"
       ],
-      "chars": 4314,
-      "minutes": 11,
+      "chars": 9793,
+      "words": 3446,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.425Z"
     },
     {
@@ -4971,8 +5343,9 @@
         "开发/2-2-后端核心基础/08-Flyway迁移与安全变更",
         "开发/0-总览与路径/00-开发卷学习路径与验收"
       ],
-      "chars": 3513,
-      "minutes": 9,
+      "chars": 9273,
+      "words": 3392,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.425Z"
     },
     {
@@ -4990,7 +5363,8 @@
         "开发/4-1-工作技能/06-多环境与配置隔离",
         "开发/0-总览与路径/00-开发卷学习路径与验收"
       ],
-      "chars": 4123,
+      "chars": 9701,
+      "words": 3358,
       "minutes": 10,
       "mtime": "2026-12-14T08:35:22.426Z"
     },
@@ -5009,8 +5383,9 @@
         "开发/4-1-工作技能/07-上线发布与回滚值守",
         "开发/0-总览与路径/00-开发卷学习路径与验收"
       ],
-      "chars": 3767,
-      "minutes": 9,
+      "chars": 9347,
+      "words": 3401,
+      "minutes": 10,
       "mtime": "2026-12-14T08:35:22.427Z"
     },
     {
@@ -5028,7 +5403,8 @@
         "开发/4-1-工作技能/05-线上问题六步排查",
         "开发/2-2-后端核心基础/07-镜像构建与CI-CD发布"
       ],
-      "chars": 4138,
+      "chars": 10201,
+      "words": 3427,
       "minutes": 10,
       "mtime": "2026-12-14T08:35:22.427Z"
     },
@@ -5047,8 +5423,9 @@
         "开发/4-1-工作技能/03-Git救援与风险命令",
         "开发/4-1-工作技能/05-线上问题六步排查"
       ],
-      "chars": 3882,
-      "minutes": 10,
+      "chars": 7916,
+      "words": 3178,
+      "minutes": 9,
       "mtime": "2026-12-14T08:35:22.427Z"
     },
     {
@@ -5066,7 +5443,8 @@
         "开发/4-1-工作技能/07-上线发布与回滚值守",
         "开发/2-2-后端核心基础/09-接口幂等与防重"
       ],
-      "chars": 3883,
+      "chars": 10793,
+      "words": 3531,
       "minutes": 10,
       "mtime": "2026-12-14T08:35:22.428Z"
     },
@@ -5085,8 +5463,9 @@
         "开发/2-4-监控与运维/4-故障处理",
         "开发/3-4-存量改造/9-完整案例与事故库"
       ],
-      "chars": 3948,
-      "minutes": 10,
+      "chars": 11526,
+      "words": 3907,
+      "minutes": 11,
       "mtime": "2026-12-14T08:35:22.428Z"
     },
     {
@@ -5109,7 +5488,8 @@
         "开发/4-2-补充/01-AI问答后端非模型链路",
         "开发/3-3-智能体与编排/6-项目拆解与简历落点"
       ],
-      "chars": 3622,
+      "chars": 7517,
+      "words": 3021,
       "minutes": 9,
       "mtime": "2026-12-14T08:35:22.429Z"
     },
@@ -5131,7 +5511,8 @@
         "开发/2-2-后端核心基础/10-SpringAI接入与降级",
         "开发/3-2-Python与AI应用/03-RAG全链路"
       ],
-      "chars": 5503,
+      "chars": 15935,
+      "words": 4693,
       "minutes": 14,
       "mtime": "2026-12-14T08:35:22.429Z"
     },
@@ -5153,8 +5534,9 @@
         "考研/考研全程规划-2026.10至2027.12（G盘资料版）",
         "考研/专业课/00-专业课总览"
       ],
-      "chars": 4260,
-      "minutes": 11,
+      "chars": 5409,
+      "words": 2817,
+      "minutes": 8,
       "mtime": "2026-11-29T14:45:54.451Z"
     },
     {
@@ -5182,7 +5564,8 @@
         "考研/政治/00-政治总览",
         "考研/专业课/00-专业课总览"
       ],
-      "chars": 440,
+      "chars": 757,
+      "words": 396,
       "minutes": 1,
       "mtime": "2026-11-29T14:45:54.452Z"
     },
@@ -5218,7 +5601,8 @@
         "考研/专业课/05-第3层-成布（全11章·40节原文）",
         "考研/专业课/06-阶段二-织网（2026.12-2027.01）"
       ],
-      "chars": 870,
+      "chars": 1222,
+      "words": 572,
       "minutes": 2,
       "mtime": "2026-11-29T14:45:54.453Z"
     },
@@ -5241,8 +5625,9 @@
         "考研/专业课/03-第1层-织网（全11章·40条目+要点名）",
         "考研/专业课/04-第2层-缝线（全11章·句+分项原文）"
       ],
-      "chars": 10813,
-      "minutes": 27,
+      "chars": 13932,
+      "words": 7981,
+      "minutes": 22,
       "mtime": "2026-11-22T15:36:44.216Z"
     },
     {
@@ -5264,8 +5649,9 @@
         "考研/专业课/04-第2层-缝线（全11章·句+分项原文）",
         "考研/专业课/06-阶段二-织网（2026.12-2027.01）"
       ],
-      "chars": 47877,
-      "minutes": 120,
+      "chars": 62715,
+      "words": 42180,
+      "minutes": 112,
       "mtime": "2026-11-22T15:36:44.217Z"
     },
     {
@@ -5286,8 +5672,9 @@
         "考研/专业课/05-第3层-成布（全11章·40节原文）",
         "考研/专业课/07-阶段三-缝线第4-8章（2027.02-03）"
       ],
-      "chars": 75980,
-      "minutes": 190,
+      "chars": 94898,
+      "words": 67500,
+      "minutes": 177,
       "mtime": "2026-11-22T15:36:44.220Z"
     },
     {
@@ -5308,8 +5695,9 @@
         "考研/专业课/04-第2层-缝线（全11章·句+分项原文）",
         "考研/专业课/10-阶段六-成布（2027.07.22-09.30）"
       ],
-      "chars": 80452,
-      "minutes": 201,
+      "chars": 93638,
+      "words": 66857,
+      "minutes": 170,
       "mtime": "2026-12-14T08:35:22.433Z"
     },
     {
@@ -5330,8 +5718,9 @@
         "考研/专业课/03-第1层-织网（全11章·40条目+要点名）",
         "考研/专业课/07-阶段三-缝线第4-8章（2027.02-03）"
       ],
-      "chars": 58405,
-      "minutes": 146,
+      "chars": 75463,
+      "words": 51387,
+      "minutes": 136,
       "mtime": "2026-11-22T15:36:44.224Z"
     },
     {
@@ -5352,8 +5741,9 @@
         "考研/专业课/06-阶段二-织网（2026.12-2027.01）",
         "考研/专业课/08-阶段四-缝线第9-11章（2027.04-06）"
       ],
-      "chars": 50946,
-      "minutes": 127,
+      "chars": 63953,
+      "words": 45721,
+      "minutes": 119,
       "mtime": "2026-11-22T15:36:44.224Z"
     },
     {
@@ -5374,8 +5764,9 @@
         "考研/专业课/07-阶段三-缝线第4-8章（2027.02-03）",
         "考研/专业课/09-阶段五-全网串联（2027.07.01-07.21）"
       ],
-      "chars": 80569,
-      "minutes": 201,
+      "chars": 94826,
+      "words": 67494,
+      "minutes": 173,
       "mtime": "2026-11-22T15:36:44.226Z"
     },
     {
@@ -5396,8 +5787,9 @@
         "考研/专业课/08-阶段四-缝线第9-11章（2027.04-06）",
         "考研/专业课/10-阶段六-成布（2027.07.22-09.30）"
       ],
-      "chars": 76453,
-      "minutes": 191,
+      "chars": 95572,
+      "words": 67893,
+      "minutes": 178,
       "mtime": "2026-11-22T15:36:44.229Z"
     },
     {
@@ -5418,8 +5810,9 @@
         "考研/专业课/09-阶段五-全网串联（2027.07.01-07.21）",
         "考研/专业课/11-阶段七-压缩背（2027.10）"
       ],
-      "chars": 81261,
-      "minutes": 203,
+      "chars": 94727,
+      "words": 67255,
+      "minutes": 171,
       "mtime": "2026-12-14T08:35:22.435Z"
     },
     {
@@ -5440,8 +5833,9 @@
         "考研/专业课/10-阶段六-成布（2027.07.22-09.30）",
         "考研/专业课/12-阶段八-整本默写（2027.11-考前）"
       ],
-      "chars": 47931,
-      "minutes": 120,
+      "chars": 62731,
+      "words": 42166,
+      "minutes": 112,
       "mtime": "2026-11-22T15:36:44.232Z"
     },
     {
@@ -5462,8 +5856,9 @@
         "考研/专业课/05-第3层-成布（全11章·40节原文）",
         "考研/专业课/11-阶段七-压缩背（2027.10）"
       ],
-      "chars": 80463,
-      "minutes": 201,
+      "chars": 93632,
+      "words": 66845,
+      "minutes": 170,
       "mtime": "2026-12-14T08:35:22.437Z"
     },
     {
@@ -5485,8 +5880,9 @@
         "考研/英语/00-英语总览",
         "考研/考研全程规划-2026.10至2027.12（G盘资料版）"
       ],
-      "chars": 686,
-      "minutes": 2,
+      "chars": 928,
+      "words": 479,
+      "minutes": 1,
       "mtime": "2026-11-29T14:45:54.454Z"
     },
     {
@@ -5506,8 +5902,9 @@
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第9章-向量",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第4章-向量与方程组"
       ],
-      "chars": 11354,
-      "minutes": 28,
+      "chars": 12537,
+      "words": 4237,
+      "minutes": 15,
       "mtime": "2026-11-29T14:45:54.455Z"
     },
     {
@@ -5527,8 +5924,9 @@
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第12章-二次型",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第5章-矩阵相似理论"
       ],
-      "chars": 11665,
-      "minutes": 29,
+      "chars": 12933,
+      "words": 4357,
+      "minutes": 16,
       "mtime": "2026-11-29T14:45:54.456Z"
     },
     {
@@ -5548,8 +5946,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第6章-二次型",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第6章-二次型"
       ],
-      "chars": 12629,
-      "minutes": 32,
+      "chars": 13869,
+      "words": 5074,
+      "minutes": 19,
       "mtime": "2026-11-29T14:45:54.457Z"
     },
     {
@@ -5569,8 +5968,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式"
       ],
-      "chars": 5444,
-      "minutes": 14,
+      "chars": 5959,
+      "words": 1799,
+      "minutes": 7,
       "mtime": "2026-11-29T14:45:54.458Z"
     },
     {
@@ -5590,8 +5990,9 @@
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第9章-向量",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第2章-矩阵"
       ],
-      "chars": 7081,
-      "minutes": 18,
+      "chars": 7827,
+      "words": 2376,
+      "minutes": 9,
       "mtime": "2026-11-29T14:45:54.459Z"
     },
     {
@@ -5611,8 +6012,9 @@
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第8章-矩阵",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第4章-向量与方程组"
       ],
-      "chars": 8698,
-      "minutes": 22,
+      "chars": 9544,
+      "words": 3174,
+      "minutes": 11,
       "mtime": "2026-11-29T14:45:54.460Z"
     },
     {
@@ -5632,8 +6034,9 @@
         "考研/数学/高数/第1章-函数极限连续",
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第1章-函数极限连续"
       ],
-      "chars": 13451,
-      "minutes": 34,
+      "chars": 14675,
+      "words": 4404,
+      "minutes": 17,
       "mtime": "2026-11-29T14:45:54.462Z"
     },
     {
@@ -5653,8 +6056,9 @@
         "考研/教材/教材MD/27李林《880题·数二高数篇》/27李林《880题·数二高数篇》-第3章-一元函数积分学及其应用",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 21716,
-      "minutes": 54,
+      "chars": 24105,
+      "words": 8100,
+      "minutes": 30,
       "mtime": "2026-11-29T14:45:54.463Z"
     },
     {
@@ -5674,8 +6078,9 @@
         "考研/教材/教材MD/27李林《880题·数二高数篇》/27李林《880题·数二高数篇》-第4章-多元函数微分学及其应用",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 27591,
-      "minutes": 69,
+      "chars": 29767,
+      "words": 8857,
+      "minutes": 34,
       "mtime": "2026-11-29T14:45:54.463Z"
     },
     {
@@ -5695,8 +6100,9 @@
         "考研/教材/教材MD/27李林《880题·数二高数篇》/27李林《880题·数二高数篇》-第5章-二重积分",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 10628,
-      "minutes": 27,
+      "chars": 11728,
+      "words": 3818,
+      "minutes": 14,
       "mtime": "2026-11-29T14:45:54.465Z"
     },
     {
@@ -5716,8 +6122,9 @@
         "考研/教材/教材MD/27李林《880题·数二高数篇》/27李林《880题·数二高数篇》-第6章-微分方程及其应用",
         "考研/数学/高数/第9章-二重积分"
       ],
-      "chars": 15102,
-      "minutes": 38,
+      "chars": 16091,
+      "words": 4312,
+      "minutes": 18,
       "mtime": "2026-11-29T14:45:54.465Z"
     },
     {
@@ -5737,8 +6144,9 @@
         "考研/数学/高数/第7章-微分方程",
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第7章-微分方程"
       ],
-      "chars": 10983,
-      "minutes": 27,
+      "chars": 12112,
+      "words": 4335,
+      "minutes": 16,
       "mtime": "2026-11-29T14:45:54.467Z"
     },
     {
@@ -5763,8 +6171,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第5章-多元函数微分学",
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第6章-二重积分"
       ],
-      "chars": 130897,
-      "minutes": 327,
+      "chars": 137505,
+      "words": 36428,
+      "minutes": 150,
       "mtime": "2026-11-29T14:45:54.468Z"
     },
     {
@@ -5786,8 +6195,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第2章-一元函数微分学",
         "考研/数学/高数/第1章-函数极限连续"
       ],
-      "chars": 8256,
-      "minutes": 21,
+      "chars": 9148,
+      "words": 2600,
+      "minutes": 10,
       "mtime": "2026-11-29T14:45:54.469Z"
     },
     {
@@ -5810,8 +6220,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第3章-一元函数积分学",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 8017,
-      "minutes": 20,
+      "chars": 9138,
+      "words": 2993,
+      "minutes": 11,
       "mtime": "2026-11-29T14:45:54.470Z"
     },
     {
@@ -5834,8 +6245,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第4章-常微分方程",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 10069,
-      "minutes": 25,
+      "chars": 11201,
+      "words": 3273,
+      "minutes": 12,
       "mtime": "2026-11-29T14:45:54.471Z"
     },
     {
@@ -5858,8 +6270,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第5章-多元函数微分学",
         "考研/数学/高数/第7章-微分方程"
       ],
-      "chars": 5529,
-      "minutes": 14,
+      "chars": 6307,
+      "words": 2185,
+      "minutes": 8,
       "mtime": "2026-11-29T14:45:54.472Z"
     },
     {
@@ -5882,8 +6295,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第6章-二重积分",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 8958,
-      "minutes": 22,
+      "chars": 10038,
+      "words": 3443,
+      "minutes": 12,
       "mtime": "2026-11-29T14:45:54.473Z"
     },
     {
@@ -5905,8 +6319,9 @@
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第5章-多元函数微分学",
         "考研/数学/高数/第9章-二重积分"
       ],
-      "chars": 10408,
-      "minutes": 26,
+      "chars": 11153,
+      "words": 2810,
+      "minutes": 11,
       "mtime": "2026-11-29T14:45:54.474Z"
     },
     {
@@ -5927,8 +6342,9 @@
         "考研/数学/高数/第1章-函数极限连续",
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第1章-函数极限连续"
       ],
-      "chars": 53960,
-      "minutes": 135,
+      "chars": 64730,
+      "words": 18957,
+      "minutes": 71,
       "mtime": "2026-11-29T14:45:54.475Z"
     },
     {
@@ -5949,8 +6365,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第3章-微分中值定理及导数应用",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 20892,
-      "minutes": 52,
+      "chars": 24907,
+      "words": 7743,
+      "minutes": 29,
       "mtime": "2026-11-29T14:45:54.476Z"
     },
     {
@@ -5971,8 +6388,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第4章-不定积分",
         "考研/数学/高数/第3章-微分中值定理及导数应用"
       ],
-      "chars": 15480,
-      "minutes": 39,
+      "chars": 18932,
+      "words": 6779,
+      "minutes": 23,
       "mtime": "2026-11-29T14:45:54.477Z"
     },
     {
@@ -5993,8 +6411,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第5章-定积分与反常积分",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 25369,
-      "minutes": 63,
+      "chars": 28323,
+      "words": 7373,
+      "minutes": 30,
       "mtime": "2026-11-29T14:45:54.479Z"
     },
     {
@@ -6015,8 +6434,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第6章-定积分的应用",
         "考研/数学/高数/第5章-定积分与反常积分"
       ],
-      "chars": 33539,
-      "minutes": 84,
+      "chars": 37779,
+      "words": 10237,
+      "minutes": 40,
       "mtime": "2026-11-29T14:45:54.480Z"
     },
     {
@@ -6037,8 +6457,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第7章-微分方程",
         "考研/数学/高数/第6章-定积分应用与极坐标"
       ],
-      "chars": 7955,
-      "minutes": 20,
+      "chars": 9208,
+      "words": 3208,
+      "minutes": 11,
       "mtime": "2026-11-29T14:45:54.481Z"
     },
     {
@@ -6059,8 +6480,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第8章-多元函数微分学",
         "考研/数学/高数/第7章-微分方程"
       ],
-      "chars": 15929,
-      "minutes": 40,
+      "chars": 18152,
+      "words": 6336,
+      "minutes": 22,
       "mtime": "2026-11-29T14:45:54.483Z"
     },
     {
@@ -6081,8 +6503,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第9章-二重积分",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 31279,
-      "minutes": 78,
+      "chars": 34529,
+      "words": 10783,
+      "minutes": 40,
       "mtime": "2026-11-29T14:45:54.484Z"
     },
     {
@@ -6103,8 +6526,9 @@
         "考研/数学/高数/第9章-二重积分",
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第9章-二重积分"
       ],
-      "chars": 11286,
-      "minutes": 28,
+      "chars": 12398,
+      "words": 3651,
+      "minutes": 14,
       "mtime": "2026-11-29T14:45:54.485Z"
     },
     {
@@ -6125,8 +6549,9 @@
         "考研/数学/高数/第1章-函数极限连续",
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第1章-函数极限连续"
       ],
-      "chars": 6929,
-      "minutes": 17,
+      "chars": 8009,
+      "words": 2538,
+      "minutes": 9,
       "mtime": "2026-11-29T14:45:54.486Z"
     },
     {
@@ -6147,8 +6572,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第3章-微分中值定理及导数应用",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 4341,
-      "minutes": 11,
+      "chars": 5066,
+      "words": 1605,
+      "minutes": 6,
       "mtime": "2026-11-29T14:45:54.487Z"
     },
     {
@@ -6169,8 +6595,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第4章-不定积分",
         "考研/数学/高数/第3章-微分中值定理及导数应用"
       ],
-      "chars": 4766,
-      "minutes": 12,
+      "chars": 5661,
+      "words": 2104,
+      "minutes": 7,
       "mtime": "2026-11-29T14:45:54.488Z"
     },
     {
@@ -6191,8 +6618,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第5章-定积分与反常积分",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 3043,
-      "minutes": 8,
+      "chars": 3510,
+      "words": 1034,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.489Z"
     },
     {
@@ -6213,8 +6641,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第6章-定积分的应用",
         "考研/数学/高数/第5章-定积分与反常积分"
       ],
-      "chars": 7179,
-      "minutes": 18,
+      "chars": 7987,
+      "words": 2128,
+      "minutes": 8,
       "mtime": "2026-11-29T14:45:54.490Z"
     },
     {
@@ -6235,8 +6664,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第7章-微分方程",
         "考研/数学/高数/第6章-定积分应用与极坐标"
       ],
-      "chars": 3738,
-      "minutes": 9,
+      "chars": 4294,
+      "words": 1568,
+      "minutes": 5,
       "mtime": "2026-11-29T14:45:54.491Z"
     },
     {
@@ -6257,8 +6687,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第8章-多元函数微分学",
         "考研/数学/高数/第7章-微分方程"
       ],
-      "chars": 4526,
-      "minutes": 11,
+      "chars": 5299,
+      "words": 1800,
+      "minutes": 6,
       "mtime": "2026-11-29T14:45:54.491Z"
     },
     {
@@ -6279,8 +6710,9 @@
         "考研/教材/教材MD/27武忠祥《高数基础篇》严选题/27武忠祥《高数基础篇》严选题-第9章-二重积分",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 6972,
-      "minutes": 17,
+      "chars": 7914,
+      "words": 2297,
+      "minutes": 9,
       "mtime": "2026-11-29T14:45:54.492Z"
     },
     {
@@ -6301,8 +6733,9 @@
         "考研/数学/高数/第9章-二重积分",
         "考研/教材/教材MD/27武忠祥《高数基础篇》/27武忠祥《高数基础篇》-第9章-二重积分"
       ],
-      "chars": 6007,
-      "minutes": 15,
+      "chars": 6593,
+      "words": 1762,
+      "minutes": 7,
       "mtime": "2026-11-29T14:45:54.493Z"
     },
     {
@@ -6324,8 +6757,9 @@
         "考研/数学/高数/第1章-函数极限连续",
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第1章-函数极限连续"
       ],
-      "chars": 87182,
-      "minutes": 218,
+      "chars": 94313,
+      "words": 27382,
+      "minutes": 104,
       "mtime": "2026-11-29T14:45:54.494Z"
     },
     {
@@ -6347,8 +6781,9 @@
         "考研/教材/教材MD/27武忠祥《高数辅导讲义》（强化）/27武忠祥《高数辅导讲义》（强化）-第3章-一元函数积分学",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 70297,
-      "minutes": 176,
+      "chars": 77231,
+      "words": 24359,
+      "minutes": 90,
       "mtime": "2026-11-29T14:45:54.495Z"
     },
     {
@@ -6370,8 +6805,9 @@
         "考研/教材/教材MD/27武忠祥《高数辅导讲义》（强化）/27武忠祥《高数辅导讲义》（强化）-第4章-常微分方程",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 79757,
-      "minutes": 199,
+      "chars": 85977,
+      "words": 25405,
+      "minutes": 97,
       "mtime": "2026-11-29T14:45:54.497Z"
     },
     {
@@ -6393,8 +6829,9 @@
         "考研/教材/教材MD/27武忠祥《高数辅导讲义》（强化）/27武忠祥《高数辅导讲义》（强化）-第5章-多元函数微分学",
         "考研/数学/高数/第7章-微分方程"
       ],
-      "chars": 18411,
-      "minutes": 46,
+      "chars": 20387,
+      "words": 7374,
+      "minutes": 26,
       "mtime": "2026-11-29T14:45:54.497Z"
     },
     {
@@ -6416,8 +6853,9 @@
         "考研/教材/教材MD/27武忠祥《高数辅导讲义》（强化）/27武忠祥《高数辅导讲义》（强化）-第6章-二重积分",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 59248,
-      "minutes": 148,
+      "chars": 64475,
+      "words": 18729,
+      "minutes": 71,
       "mtime": "2026-11-29T14:45:54.499Z"
     },
     {
@@ -6439,8 +6877,9 @@
         "考研/数学/高数/第9章-二重积分",
         "考研/教材/教材MD/27武忠祥《严选题》（强化）/27武忠祥《严选题》（强化）-题目-第6章-二重积分"
       ],
-      "chars": 33725,
-      "minutes": 84,
+      "chars": 35888,
+      "words": 9968,
+      "minutes": 39,
       "mtime": "2026-11-29T14:45:54.500Z"
     },
     {
@@ -6460,8 +6899,9 @@
         "考研/教材/教材MD/27没咋了《线代强化讲义·做题本》/27没咋了《线代强化讲义·做题本》-第1章-行列式与矩阵",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式"
       ],
-      "chars": 41825,
-      "minutes": 105,
+      "chars": 44673,
+      "words": 14570,
+      "minutes": 55,
       "mtime": "2026-11-29T14:45:54.501Z"
     },
     {
@@ -6481,8 +6921,9 @@
         "考研/教材/教材MD/27没咋了《线代强化讲义·做题本》/27没咋了《线代强化讲义·做题本》-第1章-行列式与矩阵",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式"
       ],
-      "chars": 14272,
-      "minutes": 36,
+      "chars": 15974,
+      "words": 5304,
+      "minutes": 20,
       "mtime": "2026-11-29T14:45:54.502Z"
     },
     {
@@ -6502,8 +6943,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式"
       ],
-      "chars": 9127,
-      "minutes": 23,
+      "chars": 10168,
+      "words": 3367,
+      "minutes": 13,
       "mtime": "2026-11-29T14:45:54.504Z"
     },
     {
@@ -6523,8 +6965,9 @@
         "考研/教材/教材MD/27没咋了《线代强化讲义·做题本》/27没咋了《线代强化讲义·做题本》-第3章-矩阵相似",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第4章-向量与方程组"
       ],
-      "chars": 12337,
-      "minutes": 31,
+      "chars": 13435,
+      "words": 4406,
+      "minutes": 16,
       "mtime": "2026-11-29T14:45:54.504Z"
     },
     {
@@ -6544,8 +6987,9 @@
         "考研/教材/教材MD/27没咋了《线代强化讲义·做题本》/27没咋了《线代强化讲义·做题本》-第4章-二次型",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第5章-矩阵相似理论"
       ],
-      "chars": 7431,
-      "minutes": 19,
+      "chars": 8286,
+      "words": 2951,
+      "minutes": 10,
       "mtime": "2026-11-29T14:45:54.506Z"
     },
     {
@@ -6565,8 +7009,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第6章-二次型",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第6章-二次型"
       ],
-      "chars": 6617,
-      "minutes": 17,
+      "chars": 7363,
+      "words": 3057,
+      "minutes": 11,
       "mtime": "2026-11-29T14:45:54.507Z"
     },
     {
@@ -6584,8 +7029,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第2章-矩阵",
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第7章-行列式"
       ],
-      "chars": 21406,
-      "minutes": 54,
+      "chars": 22817,
+      "words": 8146,
+      "minutes": 30,
       "mtime": "2026-11-29T14:45:54.508Z"
     },
     {
@@ -6603,8 +7049,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第1章-行列式",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第3章-线性方程组（初步认识）"
       ],
-      "chars": 54705,
-      "minutes": 137,
+      "chars": 59877,
+      "words": 20365,
+      "minutes": 74,
       "mtime": "2026-11-29T14:45:54.509Z"
     },
     {
@@ -6624,8 +7071,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第2章-矩阵",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第4章-向量与方程组"
       ],
-      "chars": 13246,
-      "minutes": 33,
+      "chars": 14434,
+      "words": 6028,
+      "minutes": 21,
       "mtime": "2026-11-29T14:45:54.510Z"
     },
     {
@@ -6645,8 +7093,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第3章-线性方程组（初步认识）",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第5章-矩阵相似理论"
       ],
-      "chars": 47246,
-      "minutes": 118,
+      "chars": 51111,
+      "words": 18110,
+      "minutes": 63,
       "mtime": "2026-11-29T14:45:54.511Z"
     },
     {
@@ -6666,8 +7115,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第4章-向量与方程组",
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第6章-二次型"
       ],
-      "chars": 38955,
-      "minutes": 97,
+      "chars": 42496,
+      "words": 14409,
+      "minutes": 51,
       "mtime": "2026-11-29T14:45:54.513Z"
     },
     {
@@ -6687,8 +7137,9 @@
         "考研/教材/教材MD/27没咋了《线性代数通关讲义》/27没咋了《线性代数通关讲义》-第5章-矩阵相似理论",
         "考研/教材/教材MD/27李林《880题·数二线代篇》/27李林《880题·数二线代篇》-第12章-二次型"
       ],
-      "chars": 20707,
-      "minutes": 52,
+      "chars": 22537,
+      "words": 8723,
+      "minutes": 31,
       "mtime": "2026-11-29T14:45:54.513Z"
     },
     {
@@ -6705,8 +7156,9 @@
         "视听资料检验"
       ],
       "links": [],
-      "chars": 4031,
-      "minutes": 10,
+      "chars": 4922,
+      "words": 3188,
+      "minutes": 8,
       "mtime": "2026-11-21T07:30:16.152Z"
     },
     {
@@ -6723,8 +7175,9 @@
         "生物物证及DNA技术"
       ],
       "links": [],
-      "chars": 10627,
-      "minutes": 27,
+      "chars": 12641,
+      "words": 8142,
+      "minutes": 21,
       "mtime": "2026-11-21T07:30:16.152Z"
     },
     {
@@ -6741,8 +7194,9 @@
         "概述"
       ],
       "links": [],
-      "chars": 5329,
-      "minutes": 13,
+      "chars": 6347,
+      "words": 4334,
+      "minutes": 11,
       "mtime": "2026-11-21T07:30:16.153Z"
     },
     {
@@ -6760,8 +7214,9 @@
         "物证鉴定"
       ],
       "links": [],
-      "chars": 4841,
-      "minutes": 12,
+      "chars": 5671,
+      "words": 3874,
+      "minutes": 10,
       "mtime": "2026-11-21T07:30:16.153Z"
     },
     {
@@ -6778,8 +7233,9 @@
         "分析方法与技术"
       ],
       "links": [],
-      "chars": 6982,
-      "minutes": 17,
+      "chars": 8003,
+      "words": 5586,
+      "minutes": 14,
       "mtime": "2026-11-21T07:30:16.154Z"
     },
     {
@@ -6796,8 +7252,9 @@
         "刑事影像技术"
       ],
       "links": [],
-      "chars": 9222,
-      "minutes": 23,
+      "chars": 10738,
+      "words": 7230,
+      "minutes": 19,
       "mtime": "2026-11-21T07:30:16.154Z"
     },
     {
@@ -6814,8 +7271,9 @@
         "痕迹检验"
       ],
       "links": [],
-      "chars": 25680,
-      "minutes": 64,
+      "chars": 30168,
+      "words": 20527,
+      "minutes": 53,
       "mtime": "2026-11-21T07:30:16.155Z"
     },
     {
@@ -6832,8 +7290,9 @@
         "文件检验"
       ],
       "links": [],
-      "chars": 16477,
-      "minutes": 41,
+      "chars": 18729,
+      "words": 13884,
+      "minutes": 35,
       "mtime": "2026-11-21T07:30:16.155Z"
     },
     {
@@ -6850,8 +7309,9 @@
         "微量物证检验"
       ],
       "links": [],
-      "chars": 10860,
-      "minutes": 27,
+      "chars": 12374,
+      "words": 9057,
+      "minutes": 23,
       "mtime": "2026-11-21T07:30:16.156Z"
     },
     {
@@ -6868,8 +7328,9 @@
         "毒物毒品检验"
       ],
       "links": [],
-      "chars": 7330,
-      "minutes": 18,
+      "chars": 8348,
+      "words": 5959,
+      "minutes": 15,
       "mtime": "2026-11-21T07:30:16.157Z"
     },
     {
@@ -6886,8 +7347,9 @@
         "电子物证检验"
       ],
       "links": [],
-      "chars": 8818,
-      "minutes": 22,
+      "chars": 10250,
+      "words": 7115,
+      "minutes": 18,
       "mtime": "2026-11-21T07:30:16.157Z"
     },
     {
@@ -6906,8 +7368,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第2组-句子12-22",
         "考研/英语/00-英语总览"
       ],
-      "chars": 2791,
-      "minutes": 7,
+      "chars": 3708,
+      "words": 925,
+      "minutes": 3,
       "mtime": "2026-11-29T14:45:54.514Z"
     },
     {
@@ -6927,8 +7390,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第3组-句子23-33",
         "考研/英语/00-英语总览"
       ],
-      "chars": 2881,
-      "minutes": 7,
+      "chars": 3851,
+      "words": 996,
+      "minutes": 3,
       "mtime": "2026-11-29T14:45:54.515Z"
     },
     {
@@ -6948,8 +7412,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第4组-句子34-44",
         "考研/英语/00-英语总览"
       ],
-      "chars": 3062,
-      "minutes": 8,
+      "chars": 4043,
+      "words": 1014,
+      "minutes": 3,
       "mtime": "2026-11-29T14:45:54.516Z"
     },
     {
@@ -6969,8 +7434,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第5组-句子45-55",
         "考研/英语/00-英语总览"
       ],
-      "chars": 2928,
-      "minutes": 7,
+      "chars": 3918,
+      "words": 1028,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.517Z"
     },
     {
@@ -6990,8 +7456,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第6组-句子56-66",
         "考研/英语/00-英语总览"
       ],
-      "chars": 3505,
-      "minutes": 9,
+      "chars": 4564,
+      "words": 1119,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.518Z"
     },
     {
@@ -7011,8 +7478,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第7组-句子67-77",
         "考研/英语/00-英语总览"
       ],
-      "chars": 3286,
-      "minutes": 8,
+      "chars": 4320,
+      "words": 1089,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.519Z"
     },
     {
@@ -7032,8 +7500,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第8组-句子78-88",
         "考研/英语/00-英语总览"
       ],
-      "chars": 3006,
-      "minutes": 8,
+      "chars": 3987,
+      "words": 1035,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.520Z"
     },
     {
@@ -7052,8 +7521,9 @@
         "考研/教材/教材MD/刘晓燕《88句终结长难句》/刘晓燕《88句终结长难句》-第7组-句子67-77",
         "考研/英语/00-英语总览"
       ],
-      "chars": 3269,
-      "minutes": 8,
+      "chars": 4275,
+      "words": 1055,
+      "minutes": 4,
       "mtime": "2026-11-29T14:45:54.522Z"
     },
     {
@@ -7076,8 +7546,9 @@
         "考研/教材/教材MD/数二660《基础过关660》高数篇/数二660《基础过关660》高数篇-题目",
         "考研/数学/00-数学总览"
       ],
-      "chars": 316185,
-      "minutes": 790,
+      "chars": 336507,
+      "words": 92944,
+      "minutes": 368,
       "mtime": "2026-11-29T14:45:54.525Z"
     },
     {
@@ -7098,8 +7569,9 @@
         "考研/教材/教材MD/数二660《基础过关660》高数篇/数二660《基础过关660》高数篇-答案解析",
         "考研/数学/00-数学总览"
       ],
-      "chars": 93501,
-      "minutes": 234,
+      "chars": 102264,
+      "words": 28968,
+      "minutes": 110,
       "mtime": "2026-11-29T14:45:54.526Z"
     },
     {
@@ -7135,8 +7607,9 @@
         "考研/数学/高数/第9章-二重积分",
         "考研/考研全程规划-2026.10至2027.12（G盘资料版）"
       ],
-      "chars": 1201,
-      "minutes": 3,
+      "chars": 1656,
+      "words": 883,
+      "minutes": 2,
       "mtime": "2026-11-29T14:45:54.527Z"
     },
     {
@@ -7156,8 +7629,9 @@
         "考研/数学/00-数学总览",
         "考研/数学/高数/第1章-函数极限连续"
       ],
-      "chars": 32673,
-      "minutes": 82,
+      "chars": 37655,
+      "words": 11693,
+      "minutes": 43,
       "mtime": "2026-12-14T08:35:22.438Z"
     },
     {
@@ -7178,8 +7652,9 @@
         "考研/数学/高数/第0章-初等数学基础",
         "考研/数学/高数/第2章-导数与微分"
       ],
-      "chars": 30340,
-      "minutes": 76,
+      "chars": 34825,
+      "words": 9794,
+      "minutes": 36,
       "mtime": "2026-12-14T08:35:22.439Z"
     },
     {
@@ -7200,8 +7675,9 @@
         "考研/数学/高数/第1章-函数极限连续",
         "考研/数学/高数/第3章-微分中值定理及导数应用"
       ],
-      "chars": 17989,
-      "minutes": 45,
+      "chars": 20098,
+      "words": 5548,
+      "minutes": 21,
       "mtime": "2026-12-14T08:35:22.440Z"
     },
     {
@@ -7222,8 +7698,9 @@
         "考研/数学/高数/第2章-导数与微分",
         "考研/数学/高数/第4章-不定积分"
       ],
-      "chars": 14489,
-      "minutes": 36,
+      "chars": 16503,
+      "words": 4874,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.442Z"
     },
     {
@@ -7244,8 +7721,9 @@
         "考研/数学/高数/第3章-微分中值定理及导数应用",
         "考研/数学/高数/第5章-定积分与反常积分"
       ],
-      "chars": 17152,
-      "minutes": 43,
+      "chars": 18814,
+      "words": 4853,
+      "minutes": 20,
       "mtime": "2026-12-14T08:35:22.443Z"
     },
     {
@@ -7266,8 +7744,9 @@
         "考研/数学/高数/第4章-不定积分",
         "考研/数学/高数/第6章-定积分应用与极坐标"
       ],
-      "chars": 24086,
-      "minutes": 60,
+      "chars": 26051,
+      "words": 6974,
+      "minutes": 28,
       "mtime": "2026-12-14T08:35:22.444Z"
     },
     {
@@ -7288,8 +7767,9 @@
         "考研/数学/高数/第5章-定积分与反常积分",
         "考研/数学/高数/第7章-微分方程"
       ],
-      "chars": 25106,
-      "minutes": 63,
+      "chars": 28291,
+      "words": 7918,
+      "minutes": 30,
       "mtime": "2026-12-14T08:35:22.445Z"
     },
     {
@@ -7310,8 +7790,9 @@
         "考研/数学/高数/第6章-定积分应用与极坐标",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 12293,
-      "minutes": 31,
+      "chars": 13837,
+      "words": 3948,
+      "minutes": 15,
       "mtime": "2026-12-14T08:35:22.446Z"
     },
     {
@@ -7332,8 +7813,9 @@
         "考研/数学/高数/第7章-微分方程",
         "考研/数学/高数/第9章-二重积分"
       ],
-      "chars": 14088,
-      "minutes": 35,
+      "chars": 15749,
+      "words": 4298,
+      "minutes": 17,
       "mtime": "2026-12-14T08:35:22.448Z"
     },
     {
@@ -7353,8 +7835,9 @@
         "考研/数学/00-数学总览",
         "考研/数学/高数/第8章-多元函数微分学"
       ],
-      "chars": 11985,
-      "minutes": 30,
+      "chars": 13280,
+      "words": 3524,
+      "minutes": 14,
       "mtime": "2026-12-14T08:35:22.449Z"
     },
     {
@@ -7376,8 +7859,9 @@
         "考研/政治/00-政治总览",
         "考研/专业课/00-专业课总览"
       ],
-      "chars": 3450,
-      "minutes": 9,
+      "chars": 4514,
+      "words": 2357,
+      "minutes": 7,
       "mtime": "2026-11-29T14:45:54.539Z"
     },
     {
@@ -7396,8 +7880,9 @@
         "考研/00-考研总览",
         "考研/考研全程规划-2026.10至2027.12（G盘资料版）"
       ],
-      "chars": 2933,
-      "minutes": 7,
+      "chars": 3816,
+      "words": 2331,
+      "minutes": 6,
       "mtime": "2026-11-22T15:36:44.319Z"
     },
     {
@@ -7419,7 +7904,8 @@
         "考研/政治/00-政治总览",
         "考研/考研全程规划-2026.10至2027.12（G盘资料版）"
       ],
-      "chars": 954,
+      "chars": 1296,
+      "words": 689,
       "minutes": 2,
       "mtime": "2026-11-29T14:45:54.541Z"
     },
@@ -7434,8 +7920,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 9825,
-      "minutes": 25,
+      "chars": 12773,
+      "words": 6060,
+      "minutes": 18,
       "mtime": "2026-12-14T08:35:22.516Z"
     },
     {
@@ -7449,8 +7936,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 33021,
-      "minutes": 83,
+      "chars": 45156,
+      "words": 23437,
+      "minutes": 64,
       "mtime": "2026-12-14T08:35:22.517Z"
     },
     {
@@ -7465,8 +7953,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 12749,
-      "minutes": 32,
+      "chars": 17183,
+      "words": 10513,
+      "minutes": 29,
       "mtime": "2026-12-14T08:35:22.518Z"
     },
     {
@@ -7480,8 +7969,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 32357,
-      "minutes": 81,
+      "chars": 44183,
+      "words": 23501,
+      "minutes": 64,
       "mtime": "2026-12-14T08:35:22.518Z"
     },
     {
@@ -7495,8 +7985,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 44587,
-      "minutes": 111,
+      "chars": 58471,
+      "words": 27204,
+      "minutes": 77,
       "mtime": "2026-12-14T08:35:22.521Z"
     },
     {
@@ -7510,8 +8001,9 @@
       ],
       "aliases": [],
       "links": [],
-      "chars": 54319,
-      "minutes": 136,
+      "chars": 72428,
+      "words": 42032,
+      "minutes": 111,
       "mtime": "2026-12-14T08:35:22.522Z"
     }
   ],

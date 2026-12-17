@@ -7,6 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { obsidianStats } from './obsidian-stats.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
@@ -152,13 +153,8 @@ function parseNotes() {
     for (const t of tags) tagMap.set(t, (tagMap.get(t) || 0) + 1)
     for (const target of links) edges.push({ source: slug, target })
 
-    // 字数（去空白、去 md 标记）与阅读时长估算 400 字/分钟；时间取源文件 mtime
-    const plain = stripCode(body)
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-      .replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1')
-      .replace(/^[#>*\-\s]+/gm, '')
-      .replace(/\s+/g, '')
-    const chars = plain.length
+    // 词数 / 字符数：与 Obsidian 状态栏完全同口径（见 obsidian-stats.mjs）；时间取源文件 mtime
+    const { chars, words, minutes } = obsidianStats(raw)
     const mtime = fs.statSync(full).mtime.toISOString()
 
     notes.push({
@@ -171,7 +167,8 @@ function parseNotes() {
       links,
       images,
       chars,
-      minutes: Math.max(1, Math.round(chars / 400)),
+      words,
+      minutes,
       mtime,
       headings: extractHeadings(body),
       content: body.replace(/^\s+/, ''),
@@ -255,6 +252,7 @@ function main() {
       tags: n.tags,
       aliases: n.aliases,
       chars: n.chars,
+      words: n.words,
       minutes: n.minutes,
       mtime: n.mtime,
       headings: n.headings,

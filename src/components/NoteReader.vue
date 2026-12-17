@@ -22,7 +22,9 @@ const crumbs = computed(() => {
     .split('/')
     .filter(Boolean)
 })
-// 元信息：字数 / 阅读时长 / 源文件更新时间
+// 元信息：词数 / 字符数（与 Obsidian 状态栏同口径） / 阅读时长 / 源文件更新时间
+const wordsText = computed(() => (props.note?.words || 0).toLocaleString('en-US'))
+const charsText = computed(() => (props.note?.chars || 0).toLocaleString('en-US'))
 const updatedText = computed(() => {
   const m = props.note?.mtime
   if (!m) return ''
@@ -407,7 +409,9 @@ function onMathKey(e) {
         </p>
         <h1 class="title">{{ note.title }}</h1>
         <p class="stats mono">
-          <span>{{ note.chars || 0 }} 字</span>
+          <span>{{ wordsText }} 个词</span>
+          <span class="dot">·</span>
+          <span>{{ charsText }} 个字符</span>
           <span class="dot">·</span>
           <span>约 {{ note.minutes || 1 }} 分钟</span>
           <template v-if="updatedText">
