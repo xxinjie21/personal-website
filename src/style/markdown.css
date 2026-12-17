@@ -33,6 +33,11 @@
 .markdown p {
   margin: 0 0 13px;
 }
+/* 加粗统一用真 700 字重，和常规正文拉开清楚的粗细差（与 Obsidian 一致） */
+.markdown strong,
+.markdown b {
+  font-weight: 700;
+}
 .markdown ul,
 .markdown ol {
   margin: 0 0 12px;

@@ -1,5 +1,5 @@
 /* ===== 设计令牌：暖白纸感 + 暖橙 ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   /* 底色：暖白纸 */
@@ -70,10 +70,11 @@ body,
 body {
   background: transparent;
   color: var(--text);
-  /* 全站同一套字体：拉丁用 Inter，中文优先思源/鸿蒙/苹方，Windows 落回更饱满的微软雅黑正文体 */
+  /* 全站同一套字体：拉丁用 Inter，中文优先系统自带且有真粗体的字体（Windows 用微软雅黑，
+     和 Obsidian 一致，加粗才够明显）；其余作为其他平台回退 */
   font-family: 'Inter', 'Segoe UI Variable Text', -apple-system, BlinkMacSystemFont,
-    'MiSans', 'HarmonyOS Sans SC', 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
+    'PingFang SC', 'Microsoft YaHei', 'MiSans', 'HarmonyOS Sans SC', 'Source Han Sans SC',
+    'Noto Sans SC', sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.85;
