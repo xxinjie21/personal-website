@@ -211,15 +211,6 @@
   background: #fff;
   cursor: zoom-in;
   padding: 8px;
-  /* 图片进视口才淡入：滚动高峰只有 opacity 在变，不给每张图额外挂 transform 图层 */
-  transition: opacity 0.26s var(--ease), transform 0.28s var(--ease);
-}
-.markdown .md-img.img-await {
-  opacity: 0;
-}
-.markdown .md-img.img-in {
-  opacity: 1;
-  transform: none;
 }
 .markdown figcaption {
   font-size: 11.5px;

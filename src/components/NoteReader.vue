@@ -129,6 +129,8 @@ function bindBody() {
     })
   })
   el.querySelectorAll('.md-img').forEach((img) => {
+    if (img.dataset.zoomBound) return
+    img.dataset.zoomBound = '1'
     img.addEventListener('click', () => emit('lightbox', { src: img.src, alt: img.dataset.alt || '' }))
   })
   applyHighlight()

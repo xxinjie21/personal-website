@@ -31,12 +31,16 @@ function dimAttrs(name) {
   return meta && meta.w && meta.h ? ` width="${meta.w}" height="${meta.h}"` : ''
 }
 
+// 首屏附近的图片直接预加载，不等滚动；后面的仍按需懒加载，避免一次性拉几十张大图
+let imgSeq = 0
 function imgTag(name, fallbackSrc, alt) {
+  const eager = imgSeq++ < 6
+  const loading = eager ? 'eager' : 'lazy'
   const pick = pickWebp(name)
   if (pick) {
-    return `<img class="md-img" src="${esc(pick.src)}" srcset="${esc(pick.srcset)}" sizes="${IMG_SIZES}" width="${pick.w}" height="${pick.h}" alt="${esc(alt)}" loading="lazy" decoding="async" data-alt="${esc(alt)}">`
+    return `<img class="md-img" src="${esc(pick.src)}" srcset="${esc(pick.srcset)}" sizes="${IMG_SIZES}" width="${pick.w}" height="${pick.h}" alt="${esc(alt)}" loading="${loading}" decoding="async" data-alt="${esc(alt)}">`
   }
-  return `<img class="md-img" src="${esc(fallbackSrc)}"${dimAttrs(name)} alt="${esc(alt)}" loading="lazy" decoding="async" data-alt="${esc(alt)}">`
+  return `<img class="md-img" src="${esc(fallbackSrc)}"${dimAttrs(name)} alt="${esc(alt)}" loading="${loading}" decoding="async" data-alt="${esc(alt)}">`
 }
 
 function esc(s = '') {
@@ -170,6 +174,7 @@ marked.use({ renderer: headingRenderer })
 
 export function renderMarkdown(src = '') {
   headingCounters.clear()
+  imgSeq = 0
   // 去掉 Obsidian 注释 %%...%%
   const cleaned = src.replace(/%%[\s\S]*?%%/g, '')
   return marked.parse(cleaned)
@@ -204,32 +209,7 @@ export function enhanceRendered(container) {
     wrap.appendChild(table)
   })
 
-  // 图片进视口再淡入：长文里滚动到哪张，哪张才浮现
-  const io =
-    typeof IntersectionObserver !== 'undefined'
-      ? new IntersectionObserver(
-          (entries) => {
-            entries.forEach((en) => {
-              if (!en.isIntersecting) return
-              en.target.classList.add('img-in')
-              io.unobserve(en.target)
-            })
-          },
-          // 提前 900px 就开始淡入：图还没到眼前就已经解码好，滚过去不会先白一块
-          { rootMargin: '900px 0px 900px 0px', threshold: 0 }
-        )
-      : null
-  container.querySelectorAll('.md-img').forEach((img) => {
-    if (img.dataset.revealBound) return
-    img.dataset.revealBound = '1'
-    if (!io || img.complete) {
-      img.classList.add('img-in')
-      return
-    }
-    img.classList.add('img-await')
-    io.observe(img)
-  })
-}
+  }
 
 export function extractTags(text = '') {
   const out = new Set()

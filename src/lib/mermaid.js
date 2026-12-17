@@ -99,26 +99,128 @@ function fitMermaid(svg, holder) {
 }
 
 let resizeBound = false
+let resizeTimer = 0
 function bindMermaidResize() {
   if (resizeBound) return
   resizeBound = true
   window.addEventListener(
     'resize',
     () => {
-      document.querySelectorAll('.md-mermaid svg').forEach((svg) => {
-        const holder = svg.closest('.md-mermaid')
-        if (holder) fitMermaid(svg, holder)
-      })
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        document.querySelectorAll('.md-mermaid svg').forEach((svg) => {
+          const holder = svg.closest('.md-mermaid')
+          if (holder) fitMermaid(svg, holder)
+        })
+      }, 120)
     },
     { passive: true }
   )
 }
 
+// 同一条图渲染过就记住：切笔记再切回来、同篇里重复的图直接复用，不再重画
+const svgCache = new Map()
+
+// 渲染任务分高/低两档：滚到跟前的图（IntersectionObserver 命中）先画，
+// 空闲时再逐张把其余图提前画好；同一时刻只画一张，避免 mermaid 并发冲突
+const highQueue = []
+const lowQueue = []
+let pumping = false
+let warmList = []
+let warmScheduled = false
+let lastScrollAt = 0
+let scrollBound = false
+
+function onAnyScroll() {
+  lastScrollAt = performance.now()
+}
+
+function scheduleIdle(cb) {
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 2500 })
+  else setTimeout(() => cb({ timeRemaining: () => 8 }), 180)
+}
+
+function pump() {
+  if (pumping) return
+  pumping = true
+  ;(async () => {
+    for (;;) {
+      let job = null
+      while (highQueue.length) {
+        const j = highQueue.shift()
+        if (!j.holder.isConnected) {
+          j.state = 'done'
+          j.resolve()
+          continue
+        }
+        job = j
+        break
+      }
+      if (!job) {
+        while (lowQueue.length) {
+          const j = lowQueue.shift()
+          if (!j.holder.isConnected) {
+            j.state = 'done'
+            j.resolve()
+            continue
+          }
+          job = j
+          break
+        }
+      }
+      if (!job) break
+      job.state = 'running'
+      try {
+        await renderOne(job)
+      } catch (e) {
+        console.warn('[mermaid]', e)
+      }
+      job.state = 'done'
+      job.resolve()
+    }
+    pumping = false
+  })()
+}
+
+function enqueue(job, urgent) {
+  if (job.state !== 'pending') return
+  job.state = 'queued'
+  if (urgent) highQueue.push(job)
+  else lowQueue.push(job)
+  pump()
+}
+
+function warmStep() {
+  warmScheduled = false
+  while (warmList.length) {
+    const job = warmList[0]
+    if (!job.holder.isConnected || job.state !== 'pending') {
+      warmList.shift()
+      continue
+    }
+    // 用户正在滚动时先让路，别跟滚动抢主线程
+    if (performance.now() - lastScrollAt < 180) {
+      warmScheduled = true
+      scheduleIdle(warmStep)
+      return
+    }
+    warmList.shift()
+    enqueue(job, false)
+    job.done.then(() => {
+      if (warmList.length && !warmScheduled) {
+        warmScheduled = true
+        scheduleIdle(warmStep)
+      }
+    })
+    return
+  }
+}
+
 /**
  * 把正文里的 ```mermaid 代码块换成真图。
  * 语法错误时不炸页面：退回源码展示，并标一句提示。
- * 图表库本身 700KB 起，所以先占位，滚到附近（800px 内）才下载 + 渲染：
- * 长文里十几张图不会在首屏把带宽和主线程一次性吃掉。
+ * 图表库本身 700KB 起，所以发现 mermaid 块就立刻开始下载（不等滚到附近），
+ * 首屏附近的先画，其余在浏览器空闲时逐张提前画好，滚过去就是现成的。
  */
 export async function renderMermaidBlocks(root) {
   if (!root) return
@@ -135,69 +237,90 @@ export async function renderMermaidBlocks(root) {
     holder.className = 'md-mermaid md-mermaid-pending'
     holder.innerHTML = '<div class="md-mermaid-hold">图表待显示</div>'
     pre.replaceWith(holder)
-    jobs.push({ holder, src: code.textContent || '' })
+    let resolve
+    const done = new Promise((r) => (resolve = r))
+    jobs.push({ holder, src: code.textContent || '', state: 'pending', done, resolve })
   }
   if (!jobs.length) return
 
-  // 串行渲染：mermaid.render 并发跑会互相抢临时节点
-  let chain = Promise.resolve()
-  const queue = (job) => {
-    chain = chain.then(() => renderOne(job)).catch((e) => console.warn('[mermaid]', e))
+  // 提前把图表库拉下来，别等滚到第一张图才开始下载
+  loadMermaid().catch(() => {})
+  if (!scrollBound) {
+    scrollBound = true
+    window.addEventListener('scroll', onAnyScroll, { passive: true, capture: true })
   }
 
   if (typeof IntersectionObserver === 'undefined') {
-    jobs.forEach(queue)
-    return chain
+    jobs.forEach((j) => enqueue(j, true))
+    return
   }
 
+  const byHolder = new Map(jobs.map((j) => [j.holder, j]))
   const io = new IntersectionObserver(
     (entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue
+      const hits = entries.filter((en) => en.isIntersecting)
+      // 同一批命中的按离视口中心越近越先画
+      hits.sort((a, b) => {
+        const da = Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - window.innerHeight / 2)
+        const db = Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - window.innerHeight / 2)
+        return da - db
+      })
+      for (const en of hits) {
         io.unobserve(en.target)
-        const job = jobs.find((j) => j.holder === en.target)
-        if (job) queue(job)
+        const job = byHolder.get(en.target)
+        if (job) enqueue(job, true)
       }
     },
-    { rootMargin: '800px 0px 800px 0px' }
+    { rootMargin: '1400px 0px 1400px 0px' }
   )
   jobs.forEach((j) => io.observe(j.holder))
-  return chain
+
+  // 其余图表排队等空闲预热
+  warmList.push(...jobs)
+  if (!warmScheduled) {
+    warmScheduled = true
+    scheduleIdle(warmStep)
+  }
 }
 
 async function renderOne({ holder, src }) {
   if (!holder.isConnected) return
+  const cached = svgCache.get(src)
+  if (cached) {
+    mountSvg(holder, cached)
+    return
+  }
   const mermaid = await loadMermaid()
+  if (!holder.isConnected) return
   const id = `mmd-${Date.now().toString(36)}-${seq++}`
 
   try {
-    await mermaid.parse(src)
-  } catch {
-    holder.classList.remove('md-mermaid-pending')
-    holder.classList.add('md-mermaid-error')
-    holder.innerHTML = `<p class="md-mermaid-tip">图表语法有问题，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
-    return
-  }
-
-  try {
+    // mermaid.render 内部自带解析，不再单独 parse 一遍（长文里几十张图能省一半时间）
     const { svg } = await mermaid.render(id, src)
+    svgCache.set(src, svg)
     if (!holder.isConnected) return
-    holder.classList.remove('md-mermaid-pending')
-    holder.innerHTML = svg
-    const svgEl = holder.querySelector('svg')
-    if (svgEl) {
-      svgEl.removeAttribute('height')
-      // 必须先进 DOM 才量得到容器宽度
-      fitMermaid(svgEl, holder)
-      bindMermaidResize()
-    }
+    mountSvg(holder, svg)
   } catch (err) {
-    // 渲染阶段失败：清掉 mermaid 临时塞进 body 的节点，退回源码
+    // 渲染/解析失败：清掉 mermaid 临时塞进 body 的节点，退回源码
     document.getElementById(id)?.remove()
     document.getElementById(`d${id}`)?.remove()
     holder.classList.remove('md-mermaid-pending')
     holder.classList.add('md-mermaid-error')
-    holder.innerHTML = `<p class="md-mermaid-tip">图表渲染失败，先按源码显示</p><pre><code>${escapeHtml(src)}</code></pre>`
+    const msg = /parse|syntax|expecting/i.test(String(err?.message || err || ''))
+      ? '图表语法有问题，先按源码显示'
+      : '图表渲染失败，先按源码显示'
+    holder.innerHTML = `<p class="md-mermaid-tip">${msg}</p><pre><code>${escapeHtml(src)}</code></pre>`
     console.warn('[mermaid]', err)
   }
+}
+
+function mountSvg(holder, svg) {
+  holder.classList.remove('md-mermaid-pending')
+  holder.innerHTML = svg
+  const svgEl = holder.querySelector('svg')
+  if (!svgEl) return
+  svgEl.removeAttribute('height')
+  // 先进 DOM 才量得到容器宽度
+  fitMermaid(svgEl, holder)
+  bindMermaidResize()
 }
