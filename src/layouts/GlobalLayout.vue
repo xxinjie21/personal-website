@@ -116,7 +116,7 @@ const onBrandClick = () => {
   requestAnimationFrame(() => {
     sweeping.value = true
     clearTimeout(sweepTimer)
-    sweepTimer = setTimeout(() => (sweeping.value = false), 1200)
+    sweepTimer = setTimeout(() => (sweeping.value = false), 1500)
   })
   if (window.location.pathname === '/') {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -329,13 +329,11 @@ const onBrandClick = () => {
   line-height: 1;
 }
 /* 品牌字：三笔描线，像手写一样一笔笔长出来，6 秒一轮；线条本身有暖橙渐变 */
-/* 平时字标常亮（不再每 6 秒淡出重画），只留很轻的明暗呼吸；悬停 / 点击才落笔重写一遍 */
 .wordmark {
   display: block;
   width: 67px;
   height: 20px;
   overflow: visible;
-  animation: brand-breathe 3.9s ease-in-out infinite;
 }
 .wordmark .stroke {
   fill: none;
@@ -344,20 +342,44 @@ const onBrandClick = () => {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 100;
+  /* 基础态保持完整可见：减少动效关掉动画时也不会变成空字 */
   stroke-dashoffset: 0;
   opacity: 1;
+  animation: xxj-draw 6s cubic-bezier(0.22, 0.9, 0.28, 1) infinite,
+    brand-breathe 3.9s ease-in-out infinite;
+}
+/* 三笔错峰：X、X、J 依次落笔 */
+.wordmark .s1 {
+  animation-delay: 0s, 0s;
+}
+.wordmark .s2 {
+  animation-delay: 0.26s, 0s;
+}
+.wordmark .s3 {
+  animation-delay: 0.52s, 0s;
 }
 @keyframes xxj-draw {
   0% {
     stroke-dashoffset: 100;
     opacity: 0;
   }
-  6% {
+  4% {
     opacity: 1;
   }
-  100% {
+  26% {
     stroke-dashoffset: 0;
+  }
+  86% {
+    stroke-dashoffset: 0;
+  }
+  94% {
+    stroke-dashoffset: -100;
     opacity: 1;
+  }
+  96.5%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 /* 字也跟着同一口气起伏：从 88% 到不透明的极轻变化，和圆环同频 */
@@ -370,19 +392,33 @@ const onBrandClick = () => {
     opacity: 1;
   }
 }
+/* 悬停 / 点击用独立的关键帧名，确保从第一笔重新下笔，收笔后停在完整可见状态 */
+@keyframes xxj-redraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
 /* 指针停在品牌上：重新描一遍三笔，让人知道这里可以点 */
 .brand:hover .wordmark .stroke {
-  animation: xxj-draw 1.8s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+  animation: xxj-redraw 1.4s cubic-bezier(0.22, 0.9, 0.28, 1) both;
 }
 .brand:hover .wordmark .s2 {
-  animation-delay: 0.14s;
+  animation-delay: 0.12s;
 }
 .brand:hover .wordmark .s3 {
-  animation-delay: 0.28s;
+  animation-delay: 0.24s;
 }
 /* 点击触发：整字快速重写一遍，作为“回首页”的动作反馈 */
 .brand.sweeping .wordmark .stroke {
-  animation: xxj-draw 1.1s ease-out 1 both;
+  animation: xxj-redraw 1.1s ease-out 1 both;
   animation-delay: 0s;
 }
 .brand.sweeping .wordmark .s2 {
