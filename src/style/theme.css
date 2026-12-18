@@ -31,7 +31,7 @@
   --bg-panel: #fffdfa;
   --bg-elevated: #fff8f0;
 
-  --nav-height: 56px;
+  --nav-height: 50px;
   --radius: 18px;
   --radius-sm: 12px;
   --glass: rgba(255, 253, 250, 0.86);
@@ -608,7 +608,7 @@ html.nav-loading::after {
 /* ===== 移动端基础：平板与手机 ===== */
 @media (max-width: 900px) {
   :root {
-    --nav-height: 54px;
+    --nav-height: 48px;
   }
   /* 移动端：根背景固定会拖慢触摸滚动，改回随内容 */
   html {

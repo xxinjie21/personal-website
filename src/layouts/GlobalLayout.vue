@@ -560,7 +560,7 @@ const onBrandClick = () => {
   .topbar {
     gap: 12px;
     padding: 0 14px;
-    height: 54px;
+    height: var(--nav-height);
     /* 移动端不叠实时模糊：顶栏改实底，滚动不再整条重绘 */
     background: #fdfaf6;
     backdrop-filter: none;
