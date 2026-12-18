@@ -1,8 +1,8 @@
 <script setup>
-// 首页：流动雕塑 + 大标题 + 三卷分区 + 标签跑马灯
+// 首页：知识星盘 + 大标题 + 三卷分区 + 标签跑马灯
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import RibbonScene from '../components/RibbonScene.vue'
+import KnowledgeOrrery from '../components/KnowledgeOrrery.vue'
 import Icon from '../components/Icon.vue'
 
 const router = useRouter()
@@ -108,7 +108,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
 
 <template>
   <section class="hero">
-    <RibbonScene class="ribbon" />
+    <KnowledgeOrrery class="orrery" :folders="folders" />
     <div class="hero-mask" aria-hidden="true"></div>
 
     <div class="copy">
@@ -164,7 +164,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
       </div>
     </div>
 
-    <p class="stage-note">移动光标 · 缎带会跟着呼吸</p>
+    <p class="stage-note">移动光标 · 知识星盘会跟着转</p>
 
     <!-- 水豚走路：直接用 Uiverse.io by Novaxlo 的元素（https://uiverse.io/Novaxlo/kind-snail-5, MIT），只做缩放与定位适配 -->
     <div class="capy-stage" aria-hidden="true">
@@ -202,7 +202,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
-.ribbon {
+.orrery {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -213,7 +213,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #f7f2ec 0%, rgba(247, 242, 236, 0.95) 24%, rgba(247, 242, 236, 0.6) 38%, rgba(247, 242, 236, 0.1) 50%, transparent 58%),
+    linear-gradient(90deg, #f7f2ec 0%, rgba(247, 242, 236, 0.98) 24%, rgba(247, 242, 236, 0.85) 33%, rgba(247, 242, 236, 0.35) 41%, transparent 46%),
     linear-gradient(180deg, rgba(247, 242, 236, 0.55), transparent 16%, transparent 84%, rgba(247, 242, 236, 0.6));
 }
 .copy {
@@ -511,11 +511,14 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
 
 /* 三卷 */
 
-@media (max-width: 1024px) {
+@media (max-width: 959px) {
   .hero-mask {
     background:
       linear-gradient(180deg, rgba(247, 242, 236, 0.92) 0%, rgba(247, 242, 236, 0.7) 55%, rgba(247, 242, 236, 0.95)),
       linear-gradient(90deg, #f7f2ec 0%, rgba(247, 242, 236, 0.75) 45%, transparent 80%);
+  }
+  .stage-note {
+    display: none;
   }
   .vol-grid {
     grid-template-columns: 1fr;
