@@ -677,7 +677,7 @@ function onMathKey(e) {
 }
 .title {
   margin: 0 0 12px;
-  font-family: 'Noto Serif SC', 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 30px;
   font-weight: 600;
   line-height: 1.32;
@@ -691,15 +691,15 @@ function onMathKey(e) {
 }
 .tag {
   font-size: 12px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(217, 87, 26, 0.13);
-  border: 1px solid rgba(217, 87, 26, 0.22);
-  color: var(--accent-soft);
+  background: rgba(217, 87, 26, 0.09);
+  border: 1px solid rgba(217, 87, 26, 0.18);
+  color: var(--accent-cream);
 }
 .alias {
   font-size: 12px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--border);
   color: var(--text-muted);

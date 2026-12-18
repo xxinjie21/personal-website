@@ -85,7 +85,7 @@
   line-height: 1.62;
 }
 .markdown pre code {
-  font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  font-family: var(--font-code);
   color: #4a3527;
   background: none;
   padding: 0;
@@ -126,7 +126,7 @@
 }
 .markdown .md-mermaid svg text,
 .markdown .md-mermaid svg tspan {
-  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-family: var(--font-diagram) !important;
 }
 .markdown .md-mermaid-error {
   text-align: left;
@@ -141,7 +141,7 @@
   margin: 0;
 }
 .markdown :not(pre) > code {
-  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-family: var(--font-code);
   font-size: 13px;
   padding: 1px 5px;
   border-radius: 4px;

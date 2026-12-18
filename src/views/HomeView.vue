@@ -112,7 +112,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
     <div class="hero-mask" aria-hidden="true"></div>
 
     <div class="copy">
-      <p class="eyebrow reveal"><i class="live"></i> KNOWLEDGE ATLAS — 2026</p>
+      <p class="eyebrow reveal"><i class="live"></i>知识地图 · 2026</p>
 
       <h1 class="reveal reveal-d1">
         笔记不是仓库，<br />
@@ -164,7 +164,7 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
       </div>
     </div>
 
-    <p class="stage-note mono">MOVE THE CURSOR · THE RIBBON BREATHES</p>
+    <p class="stage-note">移动光标 · 缎带会跟着呼吸</p>
 
     <!-- 水豚走路：直接用 Uiverse.io by Novaxlo 的元素（https://uiverse.io/Novaxlo/kind-snail-5, MIT），只做缩放与定位适配 -->
     <div class="capy-stage" aria-hidden="true">
@@ -219,14 +219,15 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
 .copy {
   position: relative;
   z-index: 3;
-max-width: 560px;
+  max-width: 560px;
 }
 /* 水豚走路：照搬 Uiverse.io by Novaxlo 的元素（MIT），缩得更小并沿整条底线一直往前爬 */
 .capy-stage{position:absolute;left:44px;right:300px;bottom:8px;height:72px;z-index:3;pointer-events:none;overflow:hidden;font-size:9px}
 /* 底线：拉通整段，不再用元素自带的短虚线 */
 .capy-stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:repeating-linear-gradient(90deg,rgba(126,84,46,.26) 0 7px,transparent 7px 15px)}
-.capy-mover{position:absolute;left:0;bottom:1px;animation:capy-crawl 34s linear infinite}
-@keyframes capy-crawl{0%{left:-104px;opacity:0}5%{opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.capy-mover{position:absolute;left:0;bottom:1px;transform:translateX(-104px);animation:capy-crawl 34s linear infinite}
+/* 用 transform 横移而不是动画 left：不触发布局，滚动 / 悬停时少一份重排 */
+@keyframes capy-crawl{0%{transform:translateX(-104px);opacity:0}5%{opacity:1}92%{opacity:1}100%{transform:translateX(calc(100vw - 344px));opacity:0}}
 .capybaraloader{width:14em;height:7.5em;position:relative;z-index:1;--color:rgb(204,125,45);--color2:rgb(83,56,28);transform:scale(.75);transform-origin:bottom left}
 .capybara{width:100%;height:7.5em;position:relative;z-index:1}
 .loader{display:none}
@@ -256,26 +257,52 @@ max-width: 560px;
     height: 58px;
     font-size: 7.5px;
   }
+  .capy-mover {
+    animation-name: capy-crawl-m;
+  }
+  @keyframes capy-crawl-m {
+    0% {
+      transform: translateX(-104px);
+      opacity: 0;
+    }
+    5%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(100vw - 36px));
+      opacity: 0;
+    }
+  }
 }
 .live {
+  position: relative;
   display: inline-block;
   width: 6px;
   height: 6px;
   margin-right: 9px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(217, 87, 26, 0.6);
-  animation: live 2.4s infinite;
+  flex: none;
+}
+/* 呼吸光圈：伪元素只做 scale + opacity，不逐帧重绘 box-shadow */
+.live::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: live 2.4s var(--ease) infinite;
 }
 @keyframes live {
   0% {
-    box-shadow: 0 0 0 0 rgba(217, 87, 26, 0.55);
+    transform: scale(0.7);
+    opacity: 0.7;
   }
-  70% {
-    box-shadow: 0 0 0 9px rgba(217, 87, 26, 0);
-  }
+  70%,
   100% {
-    box-shadow: 0 0 0 0 rgba(217, 87, 26, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 .copy h1 {
@@ -287,7 +314,7 @@ max-width: 560px;
 }
 .copy h1 em {
   font-style: normal;
-  font-family: 'Noto Serif SC', 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-weight: 600;
   color: var(--accent);
   text-shadow: 0 0 52px rgba(217, 87, 26, 0.38);
@@ -365,17 +392,17 @@ max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding: 12px 13px 10px;
+  gap: 7px;
+  padding: 14px 14px 12px;
   text-align: left;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--line);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.7), rgba(255, 250, 244, 0.82));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.82), rgba(255, 250, 244, 0.9));
   color: var(--text);
   overflow: hidden;
-  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
-    box-shadow 0.4s var(--ease);
+  transition: transform 0.32s var(--ease), border-color 0.32s var(--ease),
+    box-shadow 0.32s var(--ease);
 }
 .vol::before {
   content: '';
@@ -391,7 +418,7 @@ max-width: 560px;
 }
 .vol:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--vol) 45%, transparent);
+  border-color: rgba(217, 87, 26, 0.42);
   box-shadow: 0 18px 40px -26px rgba(217, 87, 26, 0.55);
 }
 .vol:hover::before {
@@ -422,28 +449,34 @@ max-width: 560px;
   width: 100%;
 }
 .vol-idx {
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 .vol-count {
-  font-size: 24px;
-  font-weight: 500;
+  font-size: 25px;
+  font-weight: 600;
   line-height: 1;
-  color: var(--vol);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cream);
+  transition: color 0.24s var(--ease);
+}
+.vol:hover .vol-count {
+  color: var(--accent);
 }
 .vol-name {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--text-dim);
 }
 .vol-bar {
   position: relative;
   display: block;
   width: 100%;
-  height: 1px;
-  margin-top: 4px;
+  height: 2px;
+  margin-top: 5px;
+  border-radius: 2px;
   background: rgba(86, 56, 36, 0.08);
   overflow: hidden;
 }
@@ -451,7 +484,8 @@ max-width: 560px;
   position: absolute;
   left: 0;
   top: 0;
-  height: 1px;
+  height: 2px;
+  border-radius: 2px;
   width: calc(var(--pct) * 100%);
   background: var(--vol);
 }
@@ -464,10 +498,9 @@ max-width: 560px;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  color: rgba(120, 80, 50, 0.62);
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 .stage-note::before {
   content: '';
@@ -586,9 +619,13 @@ max-width: 560px;
     border: 0;
     background: none;
     outline: none;
-    font-size: 13px;
+    font-size: 16px;
     font-family: inherit;
     color: var(--text);
+  }
+  .hero-search:focus-within {
+    border-color: rgba(217, 87, 26, 0.5);
+    box-shadow: 0 0 0 3px rgba(217, 87, 26, 0.1);
   }
   .hero-search input::placeholder {
     color: var(--text-muted);

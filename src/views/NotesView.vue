@@ -879,6 +879,7 @@ watch(
       type="button"
       class="edge-handle left"
       title="拖动或点击展开目录栏"
+      aria-label="拖动或点击展开目录栏"
       @pointerdown="startDrag('left', $event)"
       @click="togglePane('left')"
     >
@@ -906,6 +907,7 @@ watch(
             type="button"
             class="pane-toggle"
             :title="leftOpen ? '收起目录栏' : '展开目录栏'"
+            :aria-label="leftOpen ? '收起目录栏' : '展开目录栏'"
             @click="togglePane('left')"
           >
             <Icon name="chevron-left" :size="14" :weight="1.7" />
@@ -914,6 +916,7 @@ watch(
             type="button"
             class="pane-toggle search-btn"
             title="搜索 / 筛选笔记"
+            aria-label="搜索 / 筛选笔记"
             @click="openSearch"
           >
             <Icon name="search" :size="14" :weight="1.7" />
@@ -958,6 +961,7 @@ watch(
           class="pane-toggle"
           :class="{ off: !rightOpen }"
           :title="rightOpen ? '收起信息栏' : '展开信息栏'"
+          :aria-label="rightOpen ? '收起信息栏' : '展开信息栏'"
           @click="togglePane('right')"
         >
           <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1011,7 +1015,7 @@ watch(
               :class="{ open: !outlineCollapsed }"
               :size="9"
             />
-            <em class="rail-idx mono">01</em>大纲
+            大纲
           </span>
           <span class="rail-count">{{ outline.length }}</span>
         </div>
@@ -1069,14 +1073,14 @@ watch(
               :class="{ open: !linksCollapsed }"
               :size="9"
             />
-            <em class="rail-idx mono">02</em>链接
+            链接
           </span>
           <span class="rail-count">{{ relatedLinks.length }}</span>
         </div>
         <div class="rail-body">
         <ul v-if="relatedLinks.length" class="links">
           <li v-for="l in relatedLinks" :key="l.dir + l.slug">
-            <button type="button" class="link" @click="openNote(l.slug)">
+            <button type="button" class="link" :title="l.title" @click="openNote(l.slug)">
               <span class="link-dir">{{ l.dir === 'out' ? '→' : '←' }}</span>
               {{ l.title }}
             </button>
@@ -1093,6 +1097,7 @@ watch(
       type="button"
       class="edge-handle right"
       title="拖动或点击展开信息栏"
+      aria-label="拖动或点击展开信息栏"
       @pointerdown="startDrag('right', $event)"
       @click="togglePane('right')"
     >
@@ -1298,7 +1303,7 @@ watch(
 }
 .mini-key {
   font-style: normal;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   color: var(--muted);
   border: 1px solid rgba(217, 87, 26, 0.2);
@@ -1347,11 +1352,11 @@ watch(
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 9px;
   background: rgba(217, 87, 26, 0.05);
   color: var(--accent-soft);
   cursor: pointer;
@@ -1383,6 +1388,8 @@ watch(
   min-width: 0;
   min-height: 0;
   flex: 1 1 auto;
+  /* 正文区比左右两栏略亮一档，视线自然落在中间；纯色渐变，不增加绘制负担 */
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.72), rgba(255, 251, 246, 0.55));
 }
 .tabs {
   display: flex;
@@ -1399,58 +1406,35 @@ watch(
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
-  border: 1px solid transparent;
-  border-radius: 8px 8px 0 0;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 9px;
   background: transparent;
   color: var(--text-muted);
   font-size: 12.5px;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease),
-    border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: color 0.2s var(--ease), background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
   /* 新开的页签从上方轻轻落下来 */
   animation: tab-in 0.24s var(--ease) backwards;
 }
 @keyframes tab-in {
   from {
     opacity: 0;
-    transform: translateY(-5px) scale(0.97);
+    transform: translateY(-5px);
   }
 }
 .tab:hover {
   color: var(--text);
-  background: rgba(86, 56, 36, 0.05);
-  transform: translateY(-1px);
+  background: rgba(86, 56, 36, 0.055);
 }
 .tab.active {
-  background: rgba(217, 87, 26, 0.08);
-  border-color: rgba(217, 87, 26, 0.28);
-  border-bottom-color: transparent;
+  background: rgba(217, 87, 26, 0.1);
   color: var(--accent-cream);
-  box-shadow: inset 0 1px 0 rgba(196, 118, 46, 0.2);
-}
-/* 激活页签：顶边一道从中间长出来的暖光 */
-.tab.active::after {
-  content: '';
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  transform-origin: 50% 50%;
-  animation: tablight 0.5s var(--ease) both;
-}
-@keyframes tablight {
-  from {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(217, 87, 26, 0.16);
 }
 .tab-name {
   max-width: 160px;
@@ -1460,14 +1444,18 @@ watch(
 .tab-close {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: -4px;
+  border-radius: 5px;
   opacity: 0.5;
-  padding: 0 2px;
-  transition: opacity 0.2s var(--ease), transform 0.28s var(--ease), color 0.2s var(--ease);
+  transition: opacity 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
 }
 .tab-close:hover {
   opacity: 1;
-  color: #e0746b;
-  transform: rotate(90deg) scale(1.08);
+  color: var(--status-mastered);
+  background: rgba(192, 64, 26, 0.12);
 }
 .tabs-empty {
   font-size: 12.5px;
@@ -1481,7 +1469,7 @@ watch(
 }
 
 .rail {
-  background: linear-gradient(180deg, #fffdfa, #f8f1e8);
+  background: var(--panel-grad);
   border-left: 1px solid var(--border);
   box-shadow: inset 14px 0 28px -30px rgba(85, 53, 28, 0.35);
   overflow: hidden;
@@ -1548,30 +1536,38 @@ watch(
   user-select: none;
 }
 .rail-head {
-  cursor: pointer;
-  user-select: none;
-}.rail-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  margin-bottom: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 2px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  transition: color 0.2s var(--ease);
 }
-.rail-idx {
-  font-style: normal;
-  font-size: 10px;
-  margin-right: 8px;
-  color: var(--muted);
-  opacity: 0.75;
+.rail-head:hover {
+  color: var(--accent-cream);
 }
 .rail-count {
-  color: var(--text-muted);
-  font-weight: 400;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(126, 84, 46, 0.08);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .rail-empty {
   margin: 0;
@@ -1606,11 +1602,11 @@ watch(
   display: flex;
   align-items: flex-start;
   gap: 3px;
-  margin: 0 4px 0 0;
-  padding: 3px 6px 3px 0;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1.55;
+  margin: 0 2px 1px 0;
+  padding: 4px 6px 4px 0;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--text-dim);
   cursor: pointer;
   transition: background 0.16s var(--ease), color 0.16s var(--ease);
@@ -1649,16 +1645,16 @@ watch(
   white-space: normal;
   overflow-wrap: anywhere;
   padding-top: 1px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .outline-item.lv1 {
   margin-top: 4px;
 }
+.outline-item.lv1 .outline-text {
+  font-weight: 500;
+}
 .outline-item.lv2 {
   margin-top: 1px;
-}
-.outline-item.lv3 .outline-text {
-  font-weight: 600;
 }
 .outline-item.lv3 {
   color: var(--text-muted);
@@ -1669,7 +1665,7 @@ watch(
 }
 /* 当前阅读位置：像 Obsidian 那样整行实底高亮 */
 .outline-item.active {
-  background: rgba(217, 87, 26, 0.17);
+  background: rgba(217, 87, 26, 0.15);
   color: var(--accent-cream);
   font-weight: 600;
 }
@@ -1683,30 +1679,32 @@ watch(
 }
 .link {
   width: 100%;
+  min-height: 28px;
   text-align: left;
   border: none;
+  border-radius: 6px;
   background: transparent;
   color: var(--text);
-  font-size: 11.5px;
-  padding: 3px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 4px 4px;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: color 0.2s var(--ease), transform 0.22s var(--ease);
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
 }
 .link:hover {
-  color: var(--accent);
-  /* 链接往右让 3px，箭头往前探，方向感更明确 */
-  transform: translateX(3px);
+  color: var(--accent-cream);
+  background: rgba(217, 87, 26, 0.07);
 }
 .link-dir {
   display: inline-block;
-  width: 12px;
+  width: 14px;
   color: var(--accent-soft);
-  font-size: 10.5px;
+  font-size: 11px;
   opacity: 0.8;
-  transition: opacity 0.2s var(--ease), transform 0.22s var(--ease);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
 }
 .link:hover .link-dir {
   opacity: 1;

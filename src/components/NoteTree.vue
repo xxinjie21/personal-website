@@ -174,7 +174,7 @@ onMounted(async () => {
 <template>
   <aside class="tree">
     <div class="tree-head">
-      <span class="eyebrow">LIBRARY</span>
+      <span class="eyebrow">笔记库</span>
       <b class="mono">{{ notes.length }}</b>
       <div class="tree-head-actions">
         <slot name="actions" />
@@ -206,7 +206,7 @@ onMounted(async () => {
 .tree {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #fffdfa, #f8f1e8);
+  background: var(--panel-grad);
   border-right: 1px solid var(--border);
   box-shadow: inset -14px 0 28px -30px rgba(85, 53, 28, 0.35);
   min-height: 0;
@@ -215,50 +215,74 @@ onMounted(async () => {
 .tree-head {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 14px 14px 8px;
-}
-.tree-head .eyebrow {
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
+  gap: 8px;
+  padding: 14px 14px 10px;
 }
 .tree-head b {
-  font-size: 11.5px;
-  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(126, 84, 46, 0.08);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .tree-head-actions {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 .tree-search {
-  padding: 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
 }
 .tree-search input {
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 8px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
-  font-size: 12px;
+  font-size: 12.5px;
   outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.tree-search input::placeholder {
+  color: var(--muted);
+}
+.tree-search input:hover {
+  border-color: var(--line-strong);
 }
 .tree-search input:focus {
+  background: var(--panel-solid);
   border-color: rgba(217, 87, 26, 0.55);
   box-shadow: 0 0 0 3px rgba(217, 87, 26, 0.1);
 }
 .tree-body {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 4px 24px 0;
+  padding: 10px 6px 24px 4px;
 }
 .empty {
   padding: 12px;
   color: var(--text-muted);
   font-size: 12px;
+}
+
+/* 手机上输入框保持 16px，避免 iOS 聚焦时把页面放大 */
+@media (max-width: 900px) {
+  .tree-search input {
+    font-size: 16px;
+    height: 38px;
+  }
 }
 </style>

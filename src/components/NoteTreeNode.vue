@@ -91,26 +91,24 @@ export default { name: 'NoteTreeNode' }
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   width: 100%;
-  padding: 2px 6px 2px 0;
+  min-height: 28px;
+  padding: 4px 6px 4px 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   background: transparent;
   color: var(--text-dim);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
-  transition: background 0.16s var(--ease), color 0.16s var(--ease),
-    transform 0.22s var(--ease);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
 }
 .dir:hover,
 .file:hover {
-  background: rgba(86, 56, 36, 0.045);
+  background: rgba(86, 56, 36, 0.055);
   color: var(--text);
-  /* 指针掠过时整行往右让一点，像被吸住 */
-  transform: translateX(2px);
 }
 
 .dir-name,
@@ -176,8 +174,9 @@ export default { name: 'NoteTreeNode' }
   color: var(--text-dim);
 }
 .file.active {
-  background: rgba(217, 87, 26, 0.14);
+  background: rgba(217, 87, 26, 0.12);
   color: var(--accent-cream);
+  font-weight: 500;
 }
 /* 当前笔记：左侧一道 2px 橙条从中间“长”出来 */
 .file.active::before {
@@ -221,7 +220,7 @@ export default { name: 'NoteTreeNode' }
 
 .count {
   flex: none;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   color: var(--muted);
   opacity: 0.55;

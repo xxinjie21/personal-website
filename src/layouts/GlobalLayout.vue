@@ -103,9 +103,9 @@ onBeforeUnmount(() => {
 })
 
 const links = [
-  { to: '/', label: '首页', en: 'HOME' },
-  { to: '/notes', label: '笔记库', en: 'LIBRARY' },
-  { to: '/custom-pages', label: '自定义页', en: 'PAGES' },
+  { to: '/', label: '首页' },
+  { to: '/notes', label: '笔记库' },
+  { to: '/custom-pages', label: '自定义页' },
 ]
 
 // 点击品牌：文字补扫一次光；已在首页时顺手回顶部（给一个“到站了”的反馈）
@@ -154,14 +154,13 @@ const onBrandClick = () => {
 
     <nav class="nav">
       <router-link
-        v-for="(l, i) in links"
+        v-for="l in links"
         :key="l.to"
         :to="l.to"
         class="nav-link"
         @mouseenter="prefetchRoute(l.to)"
         @focus="prefetchRoute(l.to)"
       >
-        <i>0{{ i + 1 }}</i>
         <span>{{ l.label }}</span>
       </router-link>
     </nav>
@@ -247,7 +246,8 @@ const onBrandClick = () => {
   display: grid;
   place-items: center;
   background: conic-gradient(from 140deg, #ff5e22, #ffb067, #7a3d1d, #ff5e22);
-  /* 环在转 + 整体随呼吸缩放、光圈一明一暗（3.9s 一呼一吸） */
+  box-shadow: 0 0 22px -6px rgba(217, 87, 26, 0.5);
+  /* 环在转 + 整体随呼吸缩放（3.9s 一呼一吸）；只动 transform/scale，不逐帧重绘阴影 */
   animation: mark-spin 9s linear infinite, mark-breathe 3.9s ease-in-out infinite;
 }
 @keyframes mark-spin {
@@ -260,11 +260,9 @@ const onBrandClick = () => {
   0%,
   100% {
     scale: 1;
-    box-shadow: 0 0 18px -6px rgba(217, 87, 26, 0.5), 0 0 0 0 rgba(217, 87, 26, 0);
   }
   50% {
     scale: calc(1 + var(--breathe));
-    box-shadow: 0 0 46px 2px rgba(255, 110, 40, 0.72), 0 0 0 5px rgba(217, 87, 26, 0.08);
   }
 }
 /* 指针停上来：呼吸幅度加深，像人注意到你 */
@@ -277,7 +275,7 @@ const onBrandClick = () => {
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: #f7f2ec;
+  background: var(--bg);
 }
 /* 外圈呼吸环：从中心向外扩散一圈再消失 */
 .mark::before {
@@ -317,12 +315,10 @@ const onBrandClick = () => {
   100% {
     transform: scale(1);
     opacity: 0.78;
-    box-shadow: 0 0 10px rgba(196, 118, 46, 0.7);
   }
   50% {
     transform: scale(1.5);
     opacity: 1;
-    box-shadow: 0 0 22px rgba(255, 140, 60, 0.95);
   }
 }
 /* 品牌字占满原来两行的高度：单行放大，垂直居中 */
@@ -333,11 +329,13 @@ const onBrandClick = () => {
   line-height: 1;
 }
 /* 品牌字：三笔描线，像手写一样一笔笔长出来，6 秒一轮；线条本身有暖橙渐变 */
+/* 平时字标常亮（不再每 6 秒淡出重画），只留很轻的明暗呼吸；悬停 / 点击才落笔重写一遍 */
 .wordmark {
   display: block;
   width: 67px;
   height: 20px;
   overflow: visible;
+  animation: brand-breathe 3.9s ease-in-out infinite;
 }
 .wordmark .stroke {
   fill: none;
@@ -346,57 +344,41 @@ const onBrandClick = () => {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: xxj-draw 6s cubic-bezier(0.22, 0.9, 0.28, 1) infinite,
-    brand-breathe 3.9s ease-in-out infinite;
-}
-/* 三笔错峰：X、X、J 依次落笔 */
-.wordmark .s1 {
-  animation-delay: 0s, 0s;
-}
-.wordmark .s2 {
-  animation-delay: 0.26s, 0s;
-}
-.wordmark .s3 {
-  animation-delay: 0.52s, 0s;
+  stroke-dashoffset: 0;
+  opacity: 1;
 }
 @keyframes xxj-draw {
   0% {
     stroke-dashoffset: 100;
     opacity: 0;
   }
-  4% {
+  6% {
     opacity: 1;
   }
-  26% {
-    stroke-dashoffset: 0;
-  }
-  86% {
-    stroke-dashoffset: 0;
-  }
-  94% {
-    stroke-dashoffset: -100;
-    opacity: 1;
-  }
-  96.5%,
   100% {
-    stroke-dashoffset: -100;
-    opacity: 0;
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 /* 字也跟着同一口气起伏：从 88% 到不透明的极轻变化，和圆环同频 */
 @keyframes brand-breathe {
   0%,
   100% {
-    opacity: 0.86;
+    opacity: 0.88;
   }
   50% {
     opacity: 1;
   }
 }
-/* 指针停在品牌上：落笔提速，让人知道这里可以点 */
+/* 指针停在品牌上：重新描一遍三笔，让人知道这里可以点 */
 .brand:hover .wordmark .stroke {
-  animation-duration: 3s, 2.2s;
+  animation: xxj-draw 1.8s cubic-bezier(0.22, 0.9, 0.28, 1) both;
+}
+.brand:hover .wordmark .s2 {
+  animation-delay: 0.14s;
+}
+.brand:hover .wordmark .s3 {
+  animation-delay: 0.28s;
 }
 /* 点击触发：整字快速重写一遍，作为“回首页”的动作反馈 */
 .brand.sweeping .wordmark .stroke {
@@ -421,98 +403,29 @@ const onBrandClick = () => {
 }
 .nav-link {
   position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   padding: 8px 14px;
   border-radius: 999px;
   color: var(--text-dim);
-  transition: color 0.3s var(--ease), background 0.3s var(--ease),
-    transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-.nav-link i {
-  font-family: 'JetBrains Mono', monospace;
-  font-style: normal;
-  font-size: 10.5px;
-  color: var(--muted);
-  opacity: 0.7;
+  transition: color 0.24s var(--ease), background 0.24s var(--ease),
+    box-shadow 0.24s var(--ease);
 }
 .nav-link span {
   font-size: 14px;
-}
-.nav-link em {
-  font-style: normal;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  opacity: 0;
-  transform: translateY(2px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  line-height: 1.2;
 }
 .nav-link:hover {
-  color: var(--text);
-  background: rgba(217, 87, 26, 0.06);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px -16px rgba(217, 87, 26, 0.9);
+  color: var(--accent-cream);
+  background: rgba(217, 87, 26, 0.07);
 }
-.nav-link:hover em {
-  opacity: 0.8;
-  transform: translateY(0);
-}
-/* 悬停下划线：从左往右长出来（动效手册 · 悬停下划线生长） */
-.nav-link::before {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 2px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), rgba(217, 87, 26, 0.25));
-  transform: scaleX(0);
-  transform-origin: left center;
-  opacity: 0.75;
-  transition: transform 0.34s var(--ease), opacity 0.34s var(--ease);
-  pointer-events: none;
-}
-.nav-link:hover::before {
-  transform: scaleX(1);
-}
-/* 当前页已有中线，悬停线让位 */
-.nav-link.router-link-active::before {
-  display: none;
-}
+/* 当前页：一枚浅暖橙胶囊，和全站按钮 / 芯片同一套圆角语言 */
 .nav-link.router-link-active {
   color: var(--accent-cream);
-}
-.nav-link.router-link-active::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 2px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 10px rgba(217, 87, 26, 0.8);
-  transform-origin: 50% 50%;
-  animation: navline 0.6s var(--ease) both;
-}
-@keyframes navline {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-.nav-link.router-link-active em {
-  opacity: 0.55;
-  color: var(--accent-soft);
+  font-weight: 600;
+  background: rgba(217, 87, 26, 0.11);
+  box-shadow: inset 0 0 0 1px rgba(217, 87, 26, 0.16);
 }
 
 /* 右侧导航推到最右 */
@@ -533,7 +446,7 @@ const onBrandClick = () => {
   transition: color 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
 }
 .sync-text {
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.02em;
 }
@@ -607,11 +520,6 @@ const onBrandClick = () => {
   min-height: calc(100vh - var(--nav-height));
 }
 
-@media (max-width: 1180px) {
-  .nav-link em {
-    display: none;
-  }
-}
 @media (max-width: 900px) {
   .topbar {
     gap: 12px;
@@ -626,15 +534,8 @@ const onBrandClick = () => {
     background: #fffdfa;
   }
   .nav-link {
-    padding: 11px 12px;
+    padding: 10px 12px;
     min-height: 40px;
-    align-items: center;
-  }
-  .nav-link i {
-    display: none;
-  }
-  .nav-link em {
-    display: none;
   }
   .sync {
     display: none;
@@ -658,23 +559,20 @@ const onBrandClick = () => {
   .nav-link span {
     font-size: 13px;
   }
-  .nav-link.router-link-active::after {
-    left: 9px;
-    right: 9px;
-  }
   .brand {
     padding: 6px;
   }
 }
-/* 触屏：去掉悬停位移，补点击反馈 */
+/* 触屏：补点击反馈，保持当前页胶囊高亮 */
 @media (hover: none) {
   .nav-link:hover {
-    transform: none;
-    box-shadow: none;
-    background: none;
+    background: rgba(217, 87, 26, 0.07);
   }
   .nav-link:active {
-    background: rgba(217, 87, 26, 0.1);
+    background: rgba(217, 87, 26, 0.12);
+  }
+  .nav-link.router-link-active:hover {
+    background: rgba(217, 87, 26, 0.11);
   }
 }
 </style>

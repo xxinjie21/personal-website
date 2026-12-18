@@ -205,7 +205,7 @@ watch(pages, async () => {
 
   <section v-else class="pages-view">
     <header class="head reveal">
-      <p class="eyebrow">CUSTOM PAGES — SINGLE-FILE TOOLS</p>
+      <p class="eyebrow">自建工具 · 单文件 HTML</p>
       <h1>一页一件小事，<em>都放在这里。</em></h1>
       <p class="lede">
         背单词、刷题、临时对照……每件小事写成一个独立 HTML，丢进
@@ -335,13 +335,13 @@ watch(pages, async () => {
 }
 
 .head {
-  max-width: 680px;
-  margin-bottom: 48px;
+  max-width: 620px;
+  margin-bottom: 44px;
 }
 .head h1 {
   font-size: clamp(30px, 3.4vw, 46px);
   line-height: 1.2;
-  margin: 16px 0 14px;
+  margin: 12px 0 14px;
 }
 .head h1 em {
   font-style: normal;
@@ -371,7 +371,7 @@ watch(pages, async () => {
 }
 .resume b {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
 }
 .resume .dot {
   width: 5px;
@@ -402,7 +402,7 @@ watch(pages, async () => {
   background: var(--accent-cream);
 }
 code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   padding: 1px 6px;
   border-radius: 5px;
@@ -575,7 +575,7 @@ code {
   color: var(--accent-soft);
   opacity: 0;
   transform: translate(-4px, 4px) rotate(-8deg);
-  transition: all 0.4s var(--ease);
+  transition: opacity 0.32s var(--ease), transform 0.32s var(--ease), color 0.32s var(--ease);
 }
 .card:hover .go {
   opacity: 1;

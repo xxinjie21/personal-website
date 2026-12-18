@@ -39,7 +39,7 @@ const go = (path) => router.push(path)
 }
 .nf-title {
   margin: 0;
-  font-family: 'Noto Serif SC', 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 24px;
   color: var(--text);
   animation: nf-in 0.5s var(--ease) 0.06s both;
@@ -69,7 +69,7 @@ const go = (path) => router.push(path)
 .nf-ghost:hover {
   border-color: rgba(217, 87, 26, 0.35);
   color: var(--text);
-  background: #fffdfa;
+  background: var(--panel-solid);
 }
 @keyframes nf-in {
   from {
