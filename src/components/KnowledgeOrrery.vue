@@ -474,7 +474,7 @@ function tick(now) {
   pointer.y += (pointer.ty - pointer.y) * k
 
   group.rotation.y = Math.sin(t * 0.2) * 0.04 + pointer.x * 0.26
-  group.rotation.x = Math.sin(t * 0.24) * 0.024 - pointer.y * 0.14
+  group.rotation.x = Math.sin(t * 0.24) * 0.024 + pointer.y * 0.14
   group.position.set(baseX, baseY + Math.sin(t * 0.32) * 0.055, 0)
 
   for (let i = 0; i < rings.length; i++) {
