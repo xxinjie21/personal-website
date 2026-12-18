@@ -207,8 +207,8 @@ const onBrandClick = () => {
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 0 20px;
+  gap: 20px;
+  padding: 0 18px;
   background: rgba(255, 253, 250, 0.94);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 6px 16px -20px rgba(85, 53, 28, 0.26);
@@ -233,7 +233,7 @@ const onBrandClick = () => {
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   flex-shrink: 0;
   transition: transform 0.35s var(--ease);
 }
@@ -243,13 +243,13 @@ const onBrandClick = () => {
 .mark {
   --breathe: 0.075;
   position: relative;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: conic-gradient(from 140deg, #ff5e22, #ffb067, #7a3d1d, #ff5e22);
-  box-shadow: 0 0 18px -6px rgba(217, 87, 26, 0.5);
+  box-shadow: 0 0 14px -5px rgba(217, 87, 26, 0.5);
   /* 环在转 + 整体随呼吸缩放（3.9s 一呼一吸）；只动 transform/scale，不逐帧重绘阴影 */
   animation: mark-spin 9s linear infinite, mark-breathe 3.9s ease-in-out infinite;
 }
@@ -276,7 +276,7 @@ const onBrandClick = () => {
 .mark::after {
   content: '';
   position: absolute;
-  inset: 2.5px;
+  inset: 2px;
   border-radius: 50%;
   background: var(--bg);
 }
@@ -306,11 +306,11 @@ const onBrandClick = () => {
 .mark i {
   position: relative;
   z-index: 1;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--accent-cream);
-  box-shadow: 0 0 10px rgba(196, 118, 46, 0.9);
+  box-shadow: 0 0 8px rgba(196, 118, 46, 0.9);
   animation: core-breathe 3.9s var(--ease) infinite;
 }
 @keyframes core-breathe {
@@ -334,8 +334,8 @@ const onBrandClick = () => {
 /* 品牌字：三笔描线，像手写一样一笔笔长出来，6 秒一轮；线条本身有暖橙渐变 */
 .wordmark {
   display: block;
-  width: 58px;
-  height: 17px;
+  width: 50px;
+  height: 15px;
   overflow: visible;
 }
 .wordmark .stroke {
@@ -449,15 +449,15 @@ const onBrandClick = () => {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 5px 11px;
+  min-height: 28px;
+  padding: 4px 9px;
   border-radius: 999px;
   color: var(--text-dim);
   transition: color 0.24s var(--ease), background 0.24s var(--ease),
     box-shadow 0.24s var(--ease);
 }
 .nav-link span {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.2;
 }
 .nav-link:hover {
@@ -578,19 +578,19 @@ const onBrandClick = () => {
     background: #fffdfa;
   }
   .brand {
-    gap: 8px;
+    gap: 6px;
   }
   .mark {
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
   }
   .wordmark {
-    width: 52px;
-    height: 16px;
+    width: 46px;
+    height: 14px;
   }
   .nav-link {
-    padding: 7px 10px;
-    min-height: 36px;
+    padding: 6px 9px;
+    min-height: 34px;
   }
   .sync {
     display: none;
@@ -609,13 +609,13 @@ const onBrandClick = () => {
     margin-left: auto;
   }
   .nav-link {
-    padding: 7px 8px;
+    padding: 6px 8px;
   }
   .nav-link span {
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .brand {
-    padding: 4px;
+    padding: 3px;
   }
 }
 /* 触屏：补点击反馈，保持当前页胶囊高亮 */
