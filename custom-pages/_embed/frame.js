@@ -94,6 +94,8 @@
     return
   }
 
+  document.documentElement.classList.add('js-reveal')
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
