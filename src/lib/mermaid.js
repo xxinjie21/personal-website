@@ -16,6 +16,9 @@ function loadMermaid() {
         startOnLoad: false,
         securityLevel: 'strict',
         theme: 'base',
+        // Mermaid v12 默认布局是 elk（额外 1.5MB 的独立分包 + 首次加载明显卡顿）；
+        // 笔记里绝大多数是 flowchart，改成 dagre 更轻，也更接近 Obsidian 里的默认排版
+        layout: 'dagre',
         fontFamily: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
         themeVariables: {
           background: PAPER,
@@ -57,6 +60,7 @@ function loadMermaid() {
         // 笔记里的标签常用 <br/> 换行，保留 HTML 标签才能断行（strict 模式会做消毒）
         flowchart: { curve: 'basis', htmlLabels: true, padding: 12 },
         sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 32 },
+        state: { useMaxWidth: true, layout: 'dagre' },
         gantt: { useMaxWidth: true, barHeight: 20, barGap: 6 },
         er: { useMaxWidth: true },
         class: { useMaxWidth: true },
@@ -118,11 +122,62 @@ function bindMermaidResize() {
   )
 }
 
-// 同一条图渲染过就记住：切笔记再切回来、同篇里重复的图直接复用，不再重画
+// 同一条图渲染过就记住：切笔记再切回来、同篇里重复的图直接复用，不再重画。
+// 再落一份到 localStorage：下次刷新/再开这篇时直接贴现成 SVG，连 679KB 的图表库都不用下载
 const svgCache = new Map()
+const SVG_STORE_KEY = 'xxj:mermaid-svg:v1'
+const SVG_STORE_MAX_ENTRIES = 80
+const SVG_STORE_MAX_CHARS = 2_400_000
+let svgStoreLoaded = false
+let svgStoreTimer = 0
+
+function loadSvgStore() {
+  if (svgStoreLoaded) return
+  svgStoreLoaded = true
+  try {
+    const raw = localStorage.getItem(SVG_STORE_KEY)
+    if (!raw) return
+    const obj = JSON.parse(raw)
+    if (!obj || typeof obj !== 'object') return
+    for (const [k, v] of Object.entries(obj)) {
+      if (typeof v === 'string' && v.length < 400000) svgCache.set(k, v)
+    }
+  } catch {
+    /* 隐私模式 / 配额满：退回内存缓存 */
+  }
+}
+
+function saveSvgStore() {
+  clearTimeout(svgStoreTimer)
+  svgStoreTimer = setTimeout(() => {
+    try {
+      const picked = {}
+      let total = 0
+      let count = 0
+      const entries = [...svgCache.entries()]
+      for (let i = entries.length - 1; i >= 0 && count < SVG_STORE_MAX_ENTRIES; i--) {
+        const [k, v] = entries[i]
+        if (total + v.length > SVG_STORE_MAX_CHARS) continue
+        picked[k] = v
+        total += v.length
+        count++
+      }
+      localStorage.setItem(SVG_STORE_KEY, JSON.stringify(picked))
+    } catch {
+      /* 写不进去也不影响本次渲染 */
+    }
+  }, 1200)
+}
+
+function rememberSvg(src, svg) {
+  svgCache.delete(src)
+  svgCache.set(src, svg)
+  saveSvgStore()
+}
 
 // 渲染任务分高/低两档：滚到跟前的图（IntersectionObserver 命中）先画，
-// 空闲时再逐张把其余图提前画好；同一时刻只画一张，避免 mermaid 并发冲突
+// 附近 2 屏内的图在空闲时提前画好；更远的图保持占位，等滚近再画，避免长文一打开就把
+// 几十张图全在后台画完、把主线程长时间占住
 const highQueue = []
 const lowQueue = []
 let pumping = false
@@ -130,6 +185,8 @@ let warmList = []
 let warmScheduled = false
 let lastScrollAt = 0
 let scrollBound = false
+let activeRoot = null
+const rootObservers = new Set()
 
 function onAnyScroll() {
   lastScrollAt = performance.now()
@@ -183,11 +240,34 @@ function pump() {
 }
 
 function enqueue(job, urgent) {
-  if (job.state !== 'pending') return
+  if (job.state === 'done' || job.state === 'running') return
+  if (job.state === 'queued') {
+    if (urgent && lowQueue.includes(job)) {
+      lowQueue.splice(lowQueue.indexOf(job), 1)
+      if (!highQueue.includes(job)) highQueue.push(job)
+    }
+    return
+  }
   job.state = 'queued'
   if (urgent) highQueue.push(job)
   else lowQueue.push(job)
   pump()
+}
+
+// 换到另一篇笔记时，把上一篇还没画的占位和观察器丢掉，别让它们继续占着队列
+function dropDisconnected() {
+  for (const q of [highQueue, lowQueue, warmList]) {
+    for (let i = q.length - 1; i >= 0; i--) {
+      const j = q[i]
+      if (j.holder.isConnected) continue
+      q.splice(i, 1)
+      if (j.state !== 'running' && j.state !== 'done') {
+        j.state = 'done'
+        j.resolve()
+      }
+    }
+  }
+  warmScheduled = false
 }
 
 function warmStep() {
@@ -224,6 +304,7 @@ function warmStep() {
  */
 export async function renderMermaidBlocks(root) {
   if (!root) return
+  loadSvgStore()
   const codes = Array.from(root.querySelectorAll('pre > code')).filter(isMermaidCode)
   if (!codes.length) return
 
@@ -243,8 +324,14 @@ export async function renderMermaidBlocks(root) {
   }
   if (!jobs.length) return
 
-  // 提前把图表库拉下来，别等滚到第一张图才开始下载
-  loadMermaid().catch(() => {})
+  // 换了正文根节点：断开上一篇残留的观察器，清掉已经脱离文档的旧任务
+  if (activeRoot !== root) {
+    activeRoot = root
+    rootObservers.forEach((o) => o.disconnect())
+    rootObservers.clear()
+    dropDisconnected()
+  }
+
   if (!scrollBound) {
     scrollBound = true
     window.addEventListener('scroll', onAnyScroll, { passive: true, capture: true })
@@ -256,31 +343,55 @@ export async function renderMermaidBlocks(root) {
   }
 
   const byHolder = new Map(jobs.map((j) => [j.holder, j]))
-  const io = new IntersectionObserver(
+  // 正文是 .reader 内部滚动容器：观察器的 root 必须是它，rootMargin 才会按滚动窗口生效
+  // （root 用视口时，会被 .reader 的 overflow 裁剪，提前量等于没有）
+  const scrollRoot = root.closest('.reader') || null
+
+  // 近处：进入视口前后 1 屏以内，按离视口中心从近到远立刻排进高优队列
+  const nearIO = new IntersectionObserver(
     (entries) => {
       const hits = entries.filter((en) => en.isIntersecting)
-      // 同一批命中的按离视口中心越近越先画
       hits.sort((a, b) => {
         const da = Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - window.innerHeight / 2)
         const db = Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - window.innerHeight / 2)
         return da - db
       })
       for (const en of hits) {
-        io.unobserve(en.target)
+        nearIO.unobserve(en.target)
         const job = byHolder.get(en.target)
         if (job) enqueue(job, true)
       }
     },
-    { rootMargin: '1400px 0px 1400px 0px' }
+    { root: scrollRoot, rootMargin: '800px 0px 800px 0px' }
   )
-  jobs.forEach((j) => io.observe(j.holder))
 
-  // 其余图表排队等空闲预热
-  warmList.push(...jobs)
-  if (!warmScheduled) {
-    warmScheduled = true
-    scheduleIdle(warmStep)
-  }
+  // 预热：已经算过、缓存里有现成 SVG 的图，空闲时提前贴到 3 屏外占位上（纯 DOM 填充，很便宜）；
+  // 没画过的图不在这里后台渲染，避免用户刚开始读/滑动时被 100~300ms 的图表计算卡一下
+  const warmIO = new IntersectionObserver(
+    (entries) => {
+      let added = false
+      for (const en of entries) {
+        if (!en.isIntersecting) continue
+        warmIO.unobserve(en.target)
+        const job = byHolder.get(en.target)
+        if (!job || job.state !== 'pending' || !svgCache.has(job.src)) continue
+        warmList.push(job)
+        added = true
+      }
+      if (added && !warmScheduled) {
+        warmScheduled = true
+        scheduleIdle(warmStep)
+      }
+    },
+    { root: scrollRoot, rootMargin: '2400px 0px 2400px 0px' }
+  )
+
+  rootObservers.add(nearIO)
+  rootObservers.add(warmIO)
+  jobs.forEach((j) => {
+    nearIO.observe(j.holder)
+    warmIO.observe(j.holder)
+  })
 }
 
 async function renderOne({ holder, src }) {
@@ -297,7 +408,7 @@ async function renderOne({ holder, src }) {
   try {
     // mermaid.render 内部自带解析，不再单独 parse 一遍（长文里几十张图能省一半时间）
     const { svg } = await mermaid.render(id, src)
-    svgCache.set(src, svg)
+    rememberSvg(src, svg)
     if (!holder.isConnected) return
     mountSvg(holder, svg)
   } catch (err) {

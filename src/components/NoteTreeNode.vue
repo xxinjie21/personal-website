@@ -9,7 +9,7 @@ const props = defineProps({
   openPaths: { type: Object, default: () => ({}) },
   activeSlug: { type: String, default: '' },
 })
-const emit = defineEmits(['toggle', 'select'])
+const emit = defineEmits(['toggle', 'select', 'prefetch'])
 
 const dirs = computed(() => [...props.node.dirs.values()])
 const isOpen = computed(() => !!props.openPaths[props.node.path])
@@ -31,7 +31,8 @@ const isOpen = computed(() => !!props.openPaths[props.node.path])
       <span class="dir-name">{{ node.name }}</span>
     </button>
     <Transition name="fold">
-      <div v-show="!node.name || isOpen">
+      <!-- 折叠目录不挂 DOM：笔记库近 500 篇，首屏只渲染当前展开的那条路径，切笔记/首屏都快很多 -->
+      <div v-if="!node.name || isOpen">
       <NoteTreeNode
         v-for="dir in dirs"
         :key="dir.path"
@@ -41,6 +42,7 @@ const isOpen = computed(() => !!props.openPaths[props.node.path])
         :active-slug="activeSlug"
         @toggle="emit('toggle', $event)"
         @select="emit('select', $event)"
+        @prefetch="emit('prefetch', $event)"
       />
       <button
         v-for="note in node.files"
@@ -51,6 +53,8 @@ const isOpen = computed(() => !!props.openPaths[props.node.path])
         :title="note.rel"
         :style="{ paddingLeft: (node.name ? (depth + 1) * 10 + 12 : 7) + 'px' }"
         @click="emit('select', note.slug)"
+        @mouseenter="emit('prefetch', note.slug)"
+        @focus="emit('prefetch', note.slug)"
       >
         <Icon name="file" class="ico fileico" :size="11" />
         <span class="file-name">{{ note.title }}</span>

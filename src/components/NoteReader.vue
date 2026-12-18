@@ -12,7 +12,7 @@ const props = defineProps({
   next: { type: Object, default: null },
   resolveNote: { type: Function, default: null },
 })
-const emit = defineEmits(['open', 'lightbox', 'rendered'])
+const emit = defineEmits(['open', 'lightbox', 'rendered', 'prefetch'])
 
 // 面包屑：rel 里的目录层级拆开，末段去掉 .md
 const crumbs = computed(() => {
@@ -34,55 +34,92 @@ const updatedText = computed(() => {
 
 const bodyRef = ref(null)
 const html = ref('')
+const showTop = ref(false)
+const barEl = ref(null)
 
 // 长文渲染挪到 Worker：几十万字的笔记在主线程里解析要好几秒，页面会整个僵住。
 // 短文仍走同步（Worker 启动 + 往返反而更慢）。
 const LONG_DOC_CHARS = 24000
 let mdWorker = null
 let renderSeq = 0
+let pendingWorker = null
+// 渲染结果按笔记缓存：切回已读过的标签页直接复用 HTML，不再让 Worker / KaTeX 重算一遍
+const HTML_CACHE_MAX = 8
+const htmlCache = new Map()
+
+function rememberHtml(key, out) {
+  if (!key) return
+  htmlCache.delete(key)
+  htmlCache.set(key, out)
+  while (htmlCache.size > HTML_CACHE_MAX) htmlCache.delete(htmlCache.keys().next().value)
+}
 
 function getWorker() {
   if (mdWorker !== null) return mdWorker
   try {
     mdWorker = new Worker(new URL('../lib/markdown.worker.js', import.meta.url), { type: 'module' })
+    mdWorker.onmessage = (e) => {
+      const p = pendingWorker
+      if (!p || !e.data || e.data.id !== p.id) return
+      pendingWorker = null
+      p.resolve(typeof e.data.html === 'string' ? e.data.html : '')
+    }
+    mdWorker.onerror = () => {
+      const p = pendingWorker
+      if (!p) return
+      pendingWorker = null
+      p.resolve('')
+    }
   } catch {
     mdWorker = false
   }
   return mdWorker
 }
 
+function sendWorker(worker, id, content) {
+  return new Promise((resolve) => {
+    // 上一次请求还没回来就被新笔记顶掉：先放掉它，别让旧 Promise 永远挂着
+    if (pendingWorker) {
+      const old = pendingWorker
+      pendingWorker = null
+      old.resolve('')
+    }
+    pendingWorker = { id, resolve }
+    worker.postMessage({ id, content })
+  })
+}
+
 async function renderNote() {
   const note = props.note
+  showTop.value = false
+  if (barEl.value) barEl.value.style.transform = 'scaleX(0)'
   if (!note) {
+    renderSeq++
     html.value = ''
     return
   }
   const content = note.content || ''
+  const cacheKey = `${note.slug || ''}@${note.mtime || ''}`
+  if (htmlCache.has(cacheKey)) {
+    // 覆盖掉可能还在跑的旧渲染，直接把缓存贴回来
+    renderSeq++
+    html.value = htmlCache.get(cacheKey)
+    return
+  }
   const seq = ++renderSeq
 
+  let out
   if (content.length < LONG_DOC_CHARS) {
-    html.value = renderMarkdown(content)
-    return
+    out = renderMarkdown(content)
+  } else {
+    const worker = getWorker()
+    out = worker ? await sendWorker(worker, seq, content) : renderMarkdown(content)
   }
-
-  const worker = getWorker()
-  if (!worker) {
-    html.value = renderMarkdown(content)
-    return
-  }
-
-  const out = await new Promise((resolve) => {
-    const onMsg = (e) => {
-      if (!e.data || e.data.id !== seq) return
-      worker.removeEventListener('message', onMsg)
-      resolve(typeof e.data.html === 'string' ? e.data.html : '')
-    }
-    worker.addEventListener('message', onMsg)
-    worker.postMessage({ id: seq, content })
-  })
 
   // 期间已经切到别的笔记：这份结果直接丢掉
   if (seq !== renderSeq) return
+  out = out || ''
+  rememberHtml(cacheKey, out)
   html.value = out
 }
 
@@ -115,6 +152,41 @@ function bindMdLink(a) {
   })
 }
 
+// 图片提前一小段距离开始加载并异步解码：滚到图时已经解码完成，不会出现空白再“刷”出来
+let imgIO = null
+function ensureImgIO() {
+  if (imgIO || typeof IntersectionObserver === 'undefined') return
+  imgIO = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue
+        const img = en.target
+        imgIO.unobserve(img)
+        if (img.loading === 'lazy') img.loading = 'eager'
+        if (img.complete) continue
+        if (typeof img.decode === 'function') img.decode().catch(() => {})
+      }
+    },
+    { root: readerEl.value || null, rootMargin: '1600px 0px 1600px 0px' }
+  )
+}
+
+function loadImagesAhead(root = bodyRef.value) {
+  if (!root) return
+  const imgs = root.querySelectorAll('.md-img[loading="lazy"]')
+  if (!imgs.length) return
+  if (typeof IntersectionObserver === 'undefined') {
+    imgs.forEach((img) => (img.loading = 'eager'))
+    return
+  }
+  ensureImgIO()
+  imgs.forEach((img) => {
+    if (img.dataset.lazyWatch) return
+    img.dataset.lazyWatch = '1'
+    imgIO.observe(img)
+  })
+}
+
 function bindBody() {
   const el = bodyRef.value
   if (!el) return
@@ -123,6 +195,8 @@ function bindBody() {
   el.querySelectorAll('a[href]').forEach(bindMdLink)
 
   el.querySelectorAll('.wiki-link').forEach((a) => {
+    if (a.dataset.wikiBound) return
+    a.dataset.wikiBound = '1'
     a.addEventListener('click', (e) => {
       e.preventDefault()
       emit('open', a.dataset.target)
@@ -135,7 +209,8 @@ function bindBody() {
   })
   applyHighlight()
   fitMathBlocks(el)
-  // 有 ```mermaid 块才去下载图表库，渲染失败自动退回源码，不阻塞正文
+  loadImagesAhead(el)
+  // 有 ```mermaid 块时先把代码块换成占位，真正滚到附近才下载图表库并绘制，不阻塞正文
   renderMermaidBlocks(el).catch((e) => console.warn('[mermaid]', e))
 }
 
@@ -278,11 +353,12 @@ function mountBody() {
   kids.slice(0, FIRST).forEach((n) => first.appendChild(n))
   el.appendChild(first)
   bindBody()
+  emit('rendered', props.note?.slug)
 
   let i = FIRST
   if (i >= kids.length) return
-  // 剩下的下一帧一次铺完：分太多批，每一批都要重排整个正文，总时间反而更长
-  const CHUNK = 100000
+  // 剩下的按约 300 块一批分帧铺：超大长文不让单帧一次性塞进上千块造成长卡顿
+  const CHUNK = 300
   const step = () => {
     mountRaf = 0
     if (!el.isConnected) return
@@ -293,8 +369,9 @@ function mountBody() {
     if (i < kids.length) {
       mountRaf = requestAnimationFrame(step)
     } else {
-      // 全部铺完再补一次：后段的双链、图片、Mermaid 才能接上
+      // 全部铺完再补一次：后段的双链、图片、公式、Mermaid 才能接上
       bindBody()
+      emit('rendered', props.note?.slug)
     }
   }
   mountRaf = requestAnimationFrame(step)
@@ -323,6 +400,15 @@ watch(
 onBeforeUnmount(() => {
   observer?.disconnect()
   if (mountRaf) cancelAnimationFrame(mountRaf)
+  if (imgIO) {
+    imgIO.disconnect()
+    imgIO = null
+  }
+  if (pendingWorker) {
+    const p = pendingWorker
+    pendingWorker = null
+    p.resolve('')
+  }
   if (mdWorker) {
     try {
       mdWorker.terminate()
@@ -333,19 +419,24 @@ onBeforeUnmount(() => {
 
 defineExpose({ bindBody })
 
-// 阅读进度：容器滚动比例，喂给顶部那条 2px 暖橙细线
-// rAF 节流：长文滚动时别每一帧都去读 scrollHeight / 改响应式
-const prog = ref(0)
+// 阅读进度：容器滚动比例，喂给顶部那条 2px 暖橙细线。
+// 进度条直接改 DOM 的 transform，不把每帧都写成响应式数据，避免滚动时整块阅读器跟着重渲染
 const readerEl = ref(null)
 let scrollTick = false
+function updateProgress(el) {
+  const total = el.scrollHeight - el.clientHeight
+  const p = total > 8 ? Math.min(1, Math.max(0, el.scrollTop / total)) : 0
+  if (barEl.value) barEl.value.style.transform = `scaleX(${p.toFixed(4)})`
+  const top = p > 0.1
+  if (showTop.value !== top) showTop.value = top
+}
 function onScroll(e) {
   const el = e.currentTarget
   if (scrollTick) return
   scrollTick = true
   requestAnimationFrame(() => {
     scrollTick = false
-    const total = el.scrollHeight - el.clientHeight
-    prog.value = total > 8 ? Math.min(1, Math.max(0, el.scrollTop / total)) : 0
+    updateProgress(el)
   })
 }
 function toTop() {
@@ -371,6 +462,10 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onMathKey)
   window.removeEventListener('resize', onResize)
   clearTimeout(fitTimer)
+  if (mathIO) {
+    mathIO.disconnect()
+    mathIO = null
+  }
 })
 function onMathKey(e) {
   if (e.key === 'Escape') closeMath()
@@ -380,7 +475,7 @@ function onMathKey(e) {
 <template>
   <div class="reader" ref="readerEl" @scroll="onScroll">
     <button
-      v-if="prog > 0.1"
+      v-if="showTop"
       type="button"
       class="to-top"
       title="回到顶部"
@@ -390,7 +485,7 @@ function onMathKey(e) {
         <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
       </svg>
     </button>
-    <span class="read-bar" :style="{ transform: `scaleX(${prog})` }" aria-hidden="true"></span>
+    <span ref="barEl" class="read-bar" style="transform: scaleX(0)" aria-hidden="true"></span>
     <div v-if="loading" class="skeleton" aria-hidden="true">
       <div class="sk-dots"><i></i><i></i><i></i></div>
       <span class="sk-line sk-title"></span>
@@ -427,12 +522,12 @@ function onMathKey(e) {
       <div ref="bodyRef" class="markdown" @click="onMathClick"></div>
 
       <nav v-if="prev || next" class="pager">
-        <button v-if="prev" type="button" class="pager-btn prev" @click="emit('open', prev.slug)">
+        <button v-if="prev" type="button" class="pager-btn prev" @click="emit('open', prev.slug)" @mouseenter="emit('prefetch', prev.slug)" @focus="emit('prefetch', prev.slug)">
           <span class="pager-dir">← 上一篇</span>
           <span class="pager-name">{{ prev.title }}</span>
         </button>
         <span v-else class="pager-gap"></span>
-        <button v-if="next" type="button" class="pager-btn next" @click="emit('open', next.slug)">
+        <button v-if="next" type="button" class="pager-btn next" @click="emit('open', next.slug)" @mouseenter="emit('prefetch', next.slug)" @focus="emit('prefetch', next.slug)">
           <span class="pager-dir">下一篇 →</span>
           <span class="pager-name">{{ next.title }}</span>
         </button>

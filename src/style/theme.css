@@ -1,5 +1,6 @@
 /* ===== 设计令牌：暖白纸感 + 暖橙 ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+/* 字体样式表移到 index.html 里异步加载：CSS 里的 @import 会阻塞整页渲染，
+   国内访问 Google Fonts 慢/不通时，整站都会白屏等它 */
 
 :root {
   /* 底色：暖白纸 */

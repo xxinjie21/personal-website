@@ -51,11 +51,13 @@ function resolveRelPath(href, baseRel) {
   return relMap.get(rel) || null
 }
 
-// 正文懒加载
+// 正文懒加载 + 按需预取：鼠标移到目录项 / 空闲时先拉下一篇的 JSON，点开不再等 chunk
 const noteModules = import.meta.glob('../data/notes/*.json')
 const loaded = ref(null)
 const loading = ref(false)
 const cache = new Map()
+const fetching = new Map()
+let loadToken = 0
 
 // 首屏定位：路由带的笔记 → 上次打开 → 第一篇，同步算好再渲染，文件树就不会先全展开再收
 function pickInitialSlug() {
@@ -101,33 +103,55 @@ function noteTitle(slug) {
   return noteBySlug.get(slug)?.title || slug
 }
 
-async function loadNote(slug) {
-  if (!slug) {
-    loaded.value = null
-    return
-  }
+function fetchNoteData(slug) {
   const entry = noteBySlug.get(slug)
-  if (!entry) return
-  if (cache.has(slug)) {
-    loaded.value = cache.get(slug)
-    return
-  }
+  if (!entry) return Promise.resolve(null)
+  if (cache.has(slug)) return Promise.resolve(cache.get(slug))
+  if (fetching.has(slug)) return fetching.get(slug)
   const key = `../data/notes/${entry.file}.json`
   const importer = noteModules[key]
-  if (!importer) {
+  if (!importer) return Promise.resolve(null)
+  const p = importer()
+    .then((mod) => {
+      cache.set(slug, mod.default)
+      fetching.delete(slug)
+      return mod.default
+    })
+    .catch((err) => {
+      fetching.delete(slug)
+      console.warn('[notes] 读取失败', slug, err)
+      return null
+    })
+  fetching.set(slug, p)
+  return p
+}
+
+function prefetchNote(slug) {
+  if (!slug || cache.has(slug) || fetching.has(slug)) return
+  fetchNoteData(slug)
+}
+
+async function loadNote(slug) {
+  const token = ++loadToken
+  if (!slug) {
     loaded.value = null
+    loading.value = false
+    return
+  }
+  if (!noteBySlug.get(slug)) return
+  if (cache.has(slug)) {
+    loaded.value = cache.get(slug)
+    loading.value = false
     return
   }
   loading.value = true
   try {
-    const mod = await importer()
-    cache.set(slug, mod.default)
-    loaded.value = mod.default
-  } catch (err) {
-    console.warn('[notes] 读取失败', slug, err)
-    loaded.value = null
+    const data = await fetchNoteData(slug)
+    // 期间已经切到别的笔记：旧结果直接丢掉，别把上上篇内容盖回来
+    if (token !== loadToken) return
+    loaded.value = data
   } finally {
-    loading.value = false
+    if (token === loadToken) loading.value = false
   }
 }
 
@@ -175,14 +199,23 @@ function saveScroll(slug) {
   const top = el.getBoundingClientRect().top
   const blocks = md.children
   let idx = -1
-  let dy = 0
-  for (let i = 0; i < blocks.length; i++) {
-    const r = blocks[i].getBoundingClientRect()
+  // 块按纵向顺序排列，用二分找第一个还在视口里的块；长文几千块不用逐个量
+  let lo = 0
+  let hi = blocks.length - 1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    const r = blocks[mid].getBoundingClientRect()
     if (r.bottom > top + 4) {
-      idx = i
-      dy = Math.round(r.top - top)
-      break
+      idx = mid
+      hi = mid - 1
+    } else {
+      lo = mid + 1
     }
+  }
+  let dy = 0
+  if (idx > -1) {
+    const r = blocks[idx].getBoundingClientRect()
+    dy = Math.round(r.top - top)
   }
   scrollMemory.set(slug, {
     y,
@@ -190,29 +223,64 @@ function saveScroll(slug) {
     dy,
     count: blocks.length,
     // 留一段文字当指纹：序号只在本轮 DOM 里有效，靠文字兜底才能确保落在同一段
-    key: idx > -1 ? (blocks[idx].textContent || '').trim().slice(0, 36) : '',
+    key: idx > -1 ? (blocks[idx].textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) : '',
   })
 }
 
 let restoreToken = 0
 let restoreObserver = null
 let watchedMd = null
+let restoreTimers = []
+function clearRestoreTimers() {
+  for (const id of restoreTimers) clearTimeout(id)
+  restoreTimers = []
+}
 
 function restoreScroll(slug) {
   const mem = scrollMemory.get(slug)
   const token = ++restoreToken
+  clearRestoreTimers()
   if (restoreObserver) {
     restoreObserver.disconnect()
     restoreObserver = null
     watchedMd = null
   }
-  if (!mem) return
+  if (!mem) {
+    // 第一次打开这篇：回到顶部，别沿用上一篇的滚动位置
+    const box = readerBox()
+    if (box && box.scrollTop > 0) box.scrollTop = 0
+    return
+  }
 
   let done = false
   let guarding = false
   let stableTimer = 0
   let hardTimer = 0
   let guardTimer = 0
+  let targetEl = null
+
+  function normText(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim()
+  }
+  // 同一个 slug 的块结构不变，但图片/图表晚到会把目标段上方撑高几万像素；
+  // 找到目标块后认准它本身，别因为序号错位或像素漂移就放弃
+  function locateBlock(md) {
+    if (targetEl && targetEl.parentElement === md) return targetEl
+    const blocks = md.children
+    const key = mem.key ? mem.key.slice(0, 60) : ''
+    let b = mem.idx >= 0 && mem.idx < blocks.length ? blocks[mem.idx] : null
+    if (b && key && !normText(b).startsWith(key)) b = null
+    if (!b && key) {
+      for (let i = 0; i < blocks.length; i++) {
+        if (normText(blocks[i]).startsWith(key)) {
+          b = blocks[i]
+          break
+        }
+      }
+    }
+    if (b && key) targetEl = b
+    return b
+  }
 
   // 用户自己一动（滚轮 / 触摸 / 键盘）就收工，别把人拽回去
   function finish() {
@@ -222,6 +290,7 @@ function restoreScroll(slug) {
     clearTimeout(hardTimer)
     clearInterval(guardTimer)
     guardTimer = 0
+    clearRestoreTimers()
     if (restoreObserver) {
       restoreObserver.disconnect()
       restoreObserver = null
@@ -253,18 +322,20 @@ function restoreScroll(slug) {
     const startedAt = performance.now()
     guardTimer = setInterval(() => {
       if (done || token !== restoreToken) return
+      if (loaded.value?.slug !== slug) return finish()
       const cur = readerBox()
       const md = cur && cur.querySelector('.markdown')
       if (!cur || !md || !md.children.length) return finish()
       if (performance.now() - startedAt > 9000) return finish()
-      if (mem.idx < 0 || mem.idx >= md.children.length) return finish()
-      const b = md.children[mem.idx]
+      const b = locateBlock(md)
+      if (!b) return finish()
       const top = cur.getBoundingClientRect().top
       const diff = b.getBoundingClientRect().top - top - mem.dy
-      // 只收几千像素以内的漂移（图片、图表撑高造成的那种）；差得离谱说明序号已经对不上，
-      // 硬掰只会把人甩到别处，宁可放手
-      if (Math.abs(diff) > 6000) return finish()
-      if (Math.abs(diff) > 24) cur.scrollTop += diff
+      // 指纹确认过是同一段，就算上方几十张图把内容撑高几万像素也要拉回来；
+      // 没指纹（图片块等）才保守限制在小范围
+      const limit = mem.key ? 300000 : 6000
+      if (Math.abs(diff) > limit) return finish()
+      if (Math.abs(diff) > 16) cur.scrollTop += diff
     }, 280)
   }
 
@@ -272,6 +343,8 @@ function restoreScroll(slug) {
 
   function align() {
     if (done || guarding || token !== restoreToken) return
+    // 旧笔记的正文还没换下去时别在旧 DOM 上定位（否则会误把旧笔记的块当成目标）
+    if (loaded.value?.slug !== slug) return
     const el = readerBox()
     if (!el) return
     if (el.style.overflowAnchor !== 'none') el.style.overflowAnchor = 'none'
@@ -281,19 +354,7 @@ function restoreScroll(slug) {
     // 分片挂载期间只挂了前几百块，这时按块定位会越算越偏，先按像素粗定位，
     // 等整篇补齐了再做精确对齐
     const complete = !mem.count || blocks.length >= mem.count
-    let block = complete && mem.idx >= 0 && mem.idx < blocks.length ? blocks[mem.idx] : null
-    // 序号对不上文字时（分片挂载、块拆分都会让序号漂）按文字找回来
-    if (block && mem.key && !(block.textContent || '').trim().startsWith(mem.key.slice(0, 24))) {
-      block = null
-    }
-    if (!block && complete && mem.key) {
-      for (let i = 0; i < blocks.length; i++) {
-        if ((blocks[i].textContent || '').trim().startsWith(mem.key.slice(0, 24))) {
-          block = blocks[i]
-          break
-        }
-      }
-    }
+    const block = complete ? locateBlock(md) : null
     if (!block) {
       const max = Math.max(0, el.scrollHeight - el.clientHeight)
       const y = Math.min(mem.y, max)
@@ -303,7 +364,7 @@ function restoreScroll(slug) {
     // 先把目标块滚进视口，让它的真实尺寸定下来（屏外的块是按 contain-intrinsic-size
     // 估算的，坐标会差出几万像素），再按"块顶 - 视口顶 = 当初的偏移"做精确修正。
     // 修正本身会再渲染一批块，所以反复几轮直到不再动
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
       try {
         block.scrollIntoView({ block: 'start', behavior: 'instant' })
       } catch {
@@ -323,6 +384,8 @@ function restoreScroll(slug) {
 
   // 长文是 Worker 渲染 + 分片挂载来的，正文会一波一波变高：每波都补一次
   function observe() {
+    if (done || token !== restoreToken) return
+    if (loaded.value?.slug !== slug) return
     const md = readerBox()?.querySelector('.markdown')
     if (!md || md === watchedMd) return
     if (restoreObserver) restoreObserver.disconnect()
@@ -342,7 +405,7 @@ function restoreScroll(slug) {
   }
 
   // loadNote 是异步的，先按几拍贴，正文挂上来之后交给 ResizeObserver 跟着补
-  ;[0, 50, 110, 200, 320, 500, 700, 950, 1250, 1600, 2000].forEach((ms) =>
+  restoreTimers = [0, 50, 110, 200, 320, 500, 700, 950, 1250, 1600, 2000].map((ms) =>
     setTimeout(() => {
       observe()
       align()
@@ -645,19 +708,54 @@ function toggleCollapse(id) {
 // 当前阅读位置：按标题离阅读区顶部的距离算，整行高亮跟着滚动走
 const activeHeading = ref('')
 let outlineTick = 0
+// 标题节点缓存：滚动时不再反复 querySelectorAll 全篇标题，也不对每个标题做 O(n) 的 rows.some
+let headingRoot = null
+let headingEls = []
+const outlineIdSet = computed(() => new Set(outline.value.map((h) => h.id)))
+function refreshHeadings() {
+  const md = document.querySelector('.reader .markdown')
+  headingRoot = md
+  headingEls = md ? Array.from(md.querySelectorAll('h1, h2, h3, h4, h5, h6')) : []
+}
 function trackHeading() {
-  const reader = document.querySelector('.reader')
+  const reader = readerBox()
   if (!reader) return
-  const heads = reader.querySelectorAll('.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6')
+  const md = reader.querySelector('.markdown')
+  if (!md) return
+  if (md !== headingRoot) refreshHeadings()
+  const heads = headingEls
   const line = reader.getBoundingClientRect().top + 100
   const rows = outline.value
+  const allowed = outlineIdSet.value
   let cur = ''
-  // 只认大纲里真实存在的标题（书名那层 h1 会被过滤掉，不能算当前项）
-  heads.forEach((el) => {
-    if (el.getBoundingClientRect().top <= line && rows.some((r) => r.id === el.id)) cur = el.id
-  })
+  if (heads.length) {
+    let lo = 0
+    let hi = heads.length - 1
+    let pos = -1
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1
+      const top = heads[mid].getBoundingClientRect().top
+      if (top <= line) {
+        pos = mid
+        lo = mid + 1
+      } else {
+        hi = mid - 1
+      }
+    }
+    // 只认大纲里真实存在的标题（书名那层 h1 会被过滤掉，不能算当前项）
+    for (let i = pos; i >= 0; i--) {
+      if (allowed.has(heads[i].id)) {
+        cur = heads[i].id
+        break
+      }
+    }
+  }
   if (!cur && rows.length) cur = rows[0].id
-  activeHeading.value = cur
+  if (activeHeading.value !== cur) activeHeading.value = cur
+}
+function onRendered() {
+  refreshHeadings()
+  trackHeading()
 }
 function onOutlineScroll() {
   if (outlineTick) return
@@ -667,12 +765,23 @@ function onOutlineScroll() {
   }, 60)
 }
 watch(activeSlug, () => {
-  setTimeout(trackHeading, 200)
-  setTimeout(trackHeading, 700)
+  headingRoot = null
+  headingEls = []
+  setTimeout(() => {
+    refreshHeadings()
+    trackHeading()
+  }, 200)
+  setTimeout(() => {
+    refreshHeadings()
+    trackHeading()
+  }, 700)
 }, { flush: 'post' })
 // 正文渲染完（大纲有内容）后再标一次，避免阅读区还没挂上元素
 watch(outline, () => {
-  if (outline.value.length) setTimeout(trackHeading, 160)
+  if (outline.value.length) setTimeout(() => {
+    refreshHeadings()
+    trackHeading()
+  }, 160)
 }, { flush: 'post' })
 
 // 大纲左侧的橙色指示条：跟着当前项滑，滚动时右栏不是“跳色块”而是“一条线在走”
@@ -862,7 +971,17 @@ onMounted(async () => {
   }
 })
 
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  stopJump()
+  clearRestoreTimers()
+  if (restoreObserver) {
+    restoreObserver.disconnect()
+    restoreObserver = null
+    watchedMd = null
+  }
+  clearTimeout(outlineTick)
+})
 
 watch(
   () => route.query.note,
@@ -901,6 +1020,7 @@ watch(
         :focus-dir="focusDir"
         @update:keyword="keyword = $event"
         @select="openNote($event)"
+        @prefetch="prefetchNote"
       >
         <template #actions>
           <button
@@ -980,7 +1100,8 @@ watch(
         :resolve-note="resolveRelPath"
         @open="followLink"
         @lightbox="toggleLightbox"
-        @rendered="trackHeading"
+        @rendered="onRendered"
+        @prefetch="prefetchNote"
       />
     </main>
 

@@ -8,8 +8,10 @@ export { slugifyHeading } from './slug.js'
 
 const ASSET_BASE = `${import.meta.env.BASE_URL || './'}notes-assets/`.replace(/([^:]\/)\/+/g, '$1')
 const OPT_BASE = `${import.meta.env.BASE_URL || './'}notes-assets-opt/`.replace(/([^:]\/)\/+/g, '$1')
-// 正文列最大 760px，窄屏占满视口；用于让浏览器在两档 WebP 里挑合适的
-const IMG_SIZES = '(max-width: 860px) calc(100vw - 48px), 760px'
+// 与 .article 的实际列宽保持一致：min(100%, clamp(760px, 58vw, 1080px))，窄屏占满视口；
+// 这样浏览器才会按实际显示宽度挑档位，不会在宽屏上拿到偏小的图或平白多下大图
+const IMG_SIZES =
+  '(max-width: 900px) calc(100vw - 48px), (max-width: 1310px) 760px, (max-width: 1862px) 58vw, 1080px'
 
 // 优先用 WebP 变体（体积约为原 PNG 的 1/5），缺失时回退原图
 function pickWebp(name) {

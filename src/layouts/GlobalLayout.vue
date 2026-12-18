@@ -65,6 +65,9 @@ const drawScrub = (scroller) => {
 let scrollRaf = 0
 let scrollTarget = null
 const onScroll = (e) => {
+  // 笔记页：窗口本身不滚，顶栏压平且右侧悬浮进度条停用；正文滚动由阅读器自己处理。
+  // 这里直接跳过，省掉滚动时每帧一次 querySelector / scrollTop 读取
+  if (flatTopbar.value) return
   const t = e && e.target
   if (t && t !== document && t !== document.documentElement && t !== window) scrollTarget = t
   if (scrollRaf) return

@@ -10,7 +10,7 @@ const props = defineProps({
   // 从首页文件夹卡片进来时的目标目录：整条路径展开并滚到它
   focusDir: { type: String, default: '' },
 })
-const emit = defineEmits(['select', 'update:keyword'])
+const emit = defineEmits(['select', 'update:keyword', 'prefetch'])
 
 // 展开状态只存在内存里：进入笔记库时只展开当前笔记的父级目录，其余全部收起
 const expanded = ref(new Set())
@@ -195,6 +195,7 @@ onMounted(async () => {
         :active-slug="activeSlug"
         @toggle="toggle"
         @select="emit('select', $event)"
+        @prefetch="emit('prefetch', $event)"
       />
       <p v-if="!notes.length" class="empty">笔记库为空（notes/ 为占位子模块或未拉取）</p>
       <p v-else-if="!filtered.length" class="empty">无匹配结果</p>
