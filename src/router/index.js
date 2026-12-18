@@ -96,11 +96,13 @@ if (canViewTransition) {
   }, true)
 }
 
-// 首屏稳定后空闲时预热其它页面，用户到处点点也不会临时下载大块代码
+// 首屏稳定 + 星盘画完后再预热其它页面：别在首屏就跟 Three.js 抢网络和主线程
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
-idle(() => {
-  prefetchRoute('/notes')
-  prefetchRoute('/custom-pages')
-})
+setTimeout(() => {
+  idle(() => {
+    prefetchRoute('/notes')
+    prefetchRoute('/custom-pages')
+  })
+}, 1800)
 
 export default router

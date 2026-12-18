@@ -338,10 +338,10 @@ button {
 /* ===== 页面切换：离场轻收、入场缓落，像翻过一页纸 ===== */
 /* ===== 页面转场：View Transitions，旧页轻轻退场，新页从下方落进来 ===== */
 ::view-transition-old(root) {
-  animation: vt-out 0.22s ease both;
+  animation: vt-out 0.14s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 0.36s var(--ease) both;
+  animation: vt-in 0.22s var(--ease) both;
 }
 @keyframes vt-out {
   to {

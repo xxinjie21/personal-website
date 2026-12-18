@@ -17,25 +17,8 @@ const lastPage = computed(() => pages.value.find((p) => p.slug === lastSlug.valu
 const shellEl = ref(null)
 const enterFrom = ref(null)
 const frameStyle = ref({})
-// 离场时缩回的落点（进入时那张卡片的缩略窗位置）
-const exitTo = ref(null)
-let stopGuard = null
-let exiting = false
 
 onMounted(async () => {
-  // 从自定义页回列表时，先让整页缩回卡片再放行导航，形成反向共享元素
-  stopGuard = router.beforeEach(async (to, from) => {
-    if (!from.params?.page) return true
-    if (to.path !== '/custom-pages' && to.path !== '/custom-pages/') return true
-    if (exiting) return true
-    const frame = shellEl.value?.querySelector('.page-frame')
-    const toRect = exitTo.value
-    if (!frame || !toRect) return true
-    exiting = true
-    await shrinkFrame(frame, toRect)
-    exiting = false
-    return true
-  })
   try {
     const mod = await import('../data/site-manifest.json')
     pages.value = mod.default.customPages || []
@@ -52,26 +35,9 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
-  if (stopGuard) stopGuard()
   if (thumbIO) thumbIO.disconnect()
+  clearTimeout(thumbTimer)
 })
-
-// 整页缩回卡片缩略窗的位置
-function shrinkFrame(frame, to) {
-  return new Promise((resolve) => {
-    const from = frame.getBoundingClientRect()
-    if (!from.width || !from.height) return resolve()
-    frame.style.transformOrigin = '0 0'
-    frame.style.transform = 'none'
-    void frame.offsetWidth
-    requestAnimationFrame(() => {
-      frame.style.transition = 'transform 0.44s cubic-bezier(.4,0,.2,1), border-radius 0.44s ease'
-      frame.style.transform = `translate(${to.x - from.left}px, ${to.y - from.top}px) scale(${to.w / from.width}, ${to.h / from.height})`
-      frame.style.borderRadius = '12px'
-      setTimeout(resolve, 460)
-    })
-  })
-}
 
 // 不管从卡片、导航还是直接敲地址进来，都算「最后打开的一页」
 watch(
@@ -113,7 +79,7 @@ watch(
       transformOrigin: '0 0',
       transform: 'none',
       borderRadius: '0 0 12px 12px',
-      transition: 'transform 0.52s cubic-bezier(.22,.9,.28,1), border-radius 0.52s ease',
+      transition: 'transform 0.34s cubic-bezier(.22,.9,.28,1), border-radius 0.34s ease',
     }
   },
   { immediate: true }
@@ -127,7 +93,6 @@ function openPage(p, e) {
   e.preventDefault()
   const r = thumb.getBoundingClientRect()
   enterFrom.value = { x: r.left, y: r.top, w: r.width, h: r.height }
-  exitTo.value = { ...enterFrom.value }
   remember(p)
   router.push(`/custom-pages/${p.slug}`)
 }
@@ -163,18 +128,26 @@ function untilt(e) {
   e.currentTarget.style.setProperty('--ry', '0deg')
 }
 
-// 缩略预览：卡片进视口就把该页 iframe 装进来直接显示，不用悬停触发
+// 缩略预览：卡片进视口才装 iframe；回到列表先让菜单立刻画出来，
+// 等一小会儿再开始加载原页 iframe，别让多个完整页面拖慢返回速度
 const gridEl = ref(null)
 const thumbOn = ref({})
+const thumbReady = ref(false)
 const thumbSrc = (s) => `${import.meta.env.BASE_URL}pagedocs/${s}.html`
 let thumbIO = null
+let thumbTimer = 0
 function showThumb(slug) {
   if (!thumbOn.value[slug]) thumbOn.value = { ...thumbOn.value, [slug]: true }
 }
-// 一屏内的卡片先加载；还在下面的等滚近了再装，避免首屏一次拉好几个整页
-watch(pages, async () => {
+async function setupThumbs() {
+  clearTimeout(thumbTimer)
+  if (thumbIO) {
+    thumbIO.disconnect()
+    thumbIO = null
+  }
+  thumbOn.value = {}
+  thumbReady.value = false
   await nextTick()
-  if (thumbIO) thumbIO.disconnect()
   if (!gridEl.value) return
   thumbIO = new IntersectionObserver(
     (entries) => {
@@ -184,9 +157,25 @@ watch(pages, async () => {
         thumbIO.unobserve(en.target)
       })
     },
-    { rootMargin: '300px 0px' }
+    { rootMargin: '200px 0px' }
   )
   gridEl.value.querySelectorAll('.thumb[data-slug]').forEach((el) => thumbIO.observe(el))
+  thumbTimer = setTimeout(() => {
+    thumbReady.value = true
+  }, 140)
+}
+watch([pages, slug], async ([, cur]) => {
+  if (cur) {
+    clearTimeout(thumbTimer)
+    thumbReady.value = false
+    thumbOn.value = {}
+    if (thumbIO) {
+      thumbIO.disconnect()
+      thumbIO = null
+    }
+    return
+  }
+  await setupThumbs()
 })
 </script>
 
@@ -233,7 +222,7 @@ watch(pages, async () => {
             <span class="pnum mono">{{ String(i + 1).padStart(2, '0') }}</span>
           </span>
           <iframe
-            v-if="thumbOn[p.slug]"
+            v-if="thumbOn[p.slug] && thumbReady"
             :src="thumbSrc(p.slug)"
             class="tf"
             :title="`${p.title} 实时预览`"

@@ -1,0 +1,26 @@
+// 只导出知识星盘用到的 Three.js 类，让 Rollup 做 tree-shaking：
+// 原来整包 three 约 736KB，按需导出后能砍掉一大半，首页星盘下载与执行都更快
+export {
+  AdditiveBlending,
+  AmbientLight,
+  BoxGeometry,
+  CanvasTexture,
+  CatmullRomCurve3,
+  DirectionalLight,
+  Group,
+  Mesh,
+  MeshBasicMaterial,
+  MeshPhongMaterial,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  SphereGeometry,
+  Sprite,
+  SpriteMaterial,
+  SRGBColorSpace,
+  TorusGeometry,
+  TubeGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from 'three'

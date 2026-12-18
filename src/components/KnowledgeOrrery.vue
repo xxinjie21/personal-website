@@ -35,8 +35,6 @@ let threads = []
 let raf = 0
 let ro = null
 let io = null
-let idleId = 0
-let idleHandle = null
 let disposed = false
 let built = false
 let running = false
@@ -277,12 +275,12 @@ function build() {
   floor.position.set(0, -3.35, -2.4)
   group.add(floor)
 
-  // 核心：一颗暖釉陶瓷珠
-  const coreMat = new THREE.MeshStandardMaterial({
+  // 核心：一颗暖釉陶瓷珠。用 Phong 高光代替 PBR 材质，观感接近但着色器编译轻得多
+  const coreMat = new THREE.MeshPhongMaterial({
     color: '#f5cba6',
-    roughness: 0.34,
-    metalness: 0.06,
-    emissive: new THREE.Color('#d9571a'),
+    specular: '#fff1df',
+    shininess: 58,
+    emissive: '#d9571a',
     emissiveIntensity: 0.18,
   })
   core = new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 20), coreMat)
@@ -437,10 +435,11 @@ function resize() {
     return
   }
 
-  let dpr = Math.min(window.devicePixelRatio || 1, 2)
-  const MAX_PX = 5_000_000
+  // 高分屏最多 1.75 倍，再按总像素封顶，27 寸大屏不白白多烧 GPU
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.75)
+  const MAX_PX = 3_000_000
   if (w * h * dpr * dpr > MAX_PX) {
-    dpr = Math.max(1, Math.sqrt(MAX_PX / (w * h)))
+    dpr = Math.max(0.85, Math.sqrt(MAX_PX / (w * h)))
   }
   renderer.setPixelRatio(dpr)
   renderer.setSize(w, h, false)
@@ -527,25 +526,41 @@ function onLeave() {
   pointer.ty = 0
 }
 
+let reduceMq = null
+
+// 组件创建时就和首屏文字并行下载按需打包后的 Three.js，不再等空闲回调那 900ms
+const threePromise =
+  typeof window !== 'undefined' && window.innerWidth >= 960
+    ? import('../lib/three-orrery.js').catch((err) => {
+        console.warn('知识星盘加载失败，使用静态占位', err)
+        return null
+      })
+    : null
+
 function init() {
   if (disposed || built) return
   if (window.innerWidth < 960) {
     // 窄屏不加载 WebGL，直接走纯 CSS 占位
     return
   }
-  import('three')
-    .then((mod) => {
-      if (disposed || built) return
-      THREE = mod
+  const p =
+    threePromise ||
+    import('../lib/three-orrery.js').catch((err) => {
+      console.warn('知识星盘加载失败，使用静态占位', err)
+      return null
+    })
+  p.then((mod) => {
+    if (!mod || disposed || built) return
+    THREE = mod
+    try {
       build()
       window.addEventListener('pointermove', onPointer, { passive: true })
       document.addEventListener('pointerleave', onLeave, { passive: true })
       window.addEventListener('blur', onLeave, { passive: true })
-    })
-    .catch((err) => {
-      // WebGL 不可用时保留 CSS 占位环，不黑屏
-      console.warn('知识星盘加载失败，使用静态占位', err)
-    })
+    } catch (err) {
+      console.warn('知识星盘初始化失败，使用静态占位', err)
+    }
+  })
 }
 
 function onReduceChange(e) {
@@ -575,23 +590,13 @@ onMounted(() => {
   reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)')
   reduceMq.addEventListener?.('change', onReduceChange)
 
-  // 首屏文字先画出来，Three 等浏览器空下来再加载
-  if (reduced) {
-    init()
-  } else if ('requestIdleCallback' in window) {
-    idleHandle = window.requestIdleCallback(init, { timeout: 900 })
-  } else {
-    idleId = window.setTimeout(init, 120)
-  }
+  // WebGL 模块已经在并行下载，挂载后立刻构建；窄屏仍只保留 CSS 占位
+  init()
 })
-
-let reduceMq = null
 
 onBeforeUnmount(() => {
   disposed = true
   stop()
-  if (idleHandle && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleHandle)
-  if (idleId) clearTimeout(idleId)
   ro?.disconnect()
   io?.disconnect()
   document.removeEventListener('visibilitychange', onVisibility)
@@ -618,6 +623,7 @@ onBeforeUnmount(() => {
       }
     })
   }
+  renderer?.forceContextLoss?.()
   renderer?.dispose()
   renderer?.domElement?.remove()
   renderer = null
@@ -627,12 +633,27 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="el" class="orrery" :class="{ 'is-ready': ready }" aria-hidden="true">
-    <!-- CSS 占位：Three 加载前 / 无 WebGL / 小屏时保留几道年轮 -->
+    <!-- 占位：Three 到位前 / 无 WebGL / 小屏时，先用纯 CSS 画出年轮与六张目录卡，不留空白 -->
     <div class="orrery-fallback">
-      <i class="f1"></i>
-      <i class="f2"></i>
-      <i class="f3"></i>
-      <b></b>
+      <div class="fb-rings">
+        <i class="f1"></i>
+        <i class="f2"></i>
+        <i class="f3"></i>
+        <b></b>
+      </div>
+      <div v-if="folders.length" class="fb-cards">
+        <div
+          v-for="(f, i) in folders.slice(0, 6)"
+          :key="f.name"
+          class="fc"
+          :class="`fc${i}`"
+          :style="{ '--c': f.color || PALETTE[i % 4] }"
+        >
+          <span class="fi">{{ f.idx || String(i + 1).padStart(2, '0') }}</span>
+          <strong class="fn">{{ f.name }}</strong>
+          <span class="fk"><em>{{ f.count }}</em> 篇</span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -652,7 +673,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.55s var(--ease, ease);
+  transition: opacity 0.28s var(--ease, ease);
 }
 .orrery.is-ready :deep(canvas) {
   opacity: 1;
@@ -661,44 +682,113 @@ onBeforeUnmount(() => {
   position: absolute;
   left: 68%;
   top: 50%;
-  width: min(42vw, 500px);
+  width: min(40vw, 500px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   opacity: 1;
-  transition: opacity 0.45s var(--ease, ease);
+  transition: opacity 0.22s var(--ease, ease);
 }
 .orrery.is-ready .orrery-fallback {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease, ease), visibility 0s 0.22s;
 }
-.orrery-fallback i {
+.fb-rings {
+  position: absolute;
+  inset: 0;
+}
+.fb-rings i {
   position: absolute;
   border-radius: 50%;
   border: 1px solid rgba(190, 122, 74, 0.22);
 }
-.orrery-fallback .f1 {
+.fb-rings .f1 {
   inset: 18%;
   border-color: rgba(217, 87, 26, 0.3);
 }
-.orrery-fallback .f2 {
+.fb-rings .f2 {
   inset: 4%;
   border-color: rgba(160, 112, 76, 0.16);
 }
-.orrery-fallback .f3 {
+.fb-rings .f3 {
   inset: 34%;
   border-style: dashed;
   border-color: rgba(160, 112, 76, 0.2);
 }
-.orrery-fallback b {
+.fb-rings b {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle at 35% 32%, #ffe4c8, #e8915a 58%, #c75a22);
   box-shadow: 0 0 40px 14px rgba(217, 87, 26, 0.18);
 }
+.fb-cards {
+  position: absolute;
+  inset: 0;
+}
+.fc {
+  position: absolute;
+  width: 36%;
+  min-width: 118px;
+  padding: 10px 12px 11px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf8, #f7ebdc);
+  border: 1px solid rgba(86, 56, 36, 0.16);
+  box-shadow: 0 12px 26px -14px rgba(86, 48, 22, 0.28), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
+  color: #241a12;
+  overflow: hidden;
+  will-change: transform;
+}
+.fc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
+}
+.fc .fi {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #7a6252;
+  font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+.fc .fn {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc .fk {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #7a6252;
+}
+.fc .fk em {
+  font-style: normal;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #b34a16;
+  margin-right: 2px;
+}
+.fc0 { left: -28%; top: 13%; transform: rotate(-3deg); }
+.fc1 { left: 76%; top: 9%; transform: rotate(2deg); }
+.fc2 { left: 84%; top: 60%; transform: rotate(-2.5deg); }
+.fc3 { left: -20%; top: 68%; transform: rotate(2.5deg); }
+.fc4 { left: 30%; top: 88%; transform: rotate(-1.5deg); }
+.fc5 { left: 36%; top: -10%; transform: rotate(2deg) scale(0.92); }
 
 @media (max-width: 1099px) {
   .orrery-fallback {

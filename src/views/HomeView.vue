@@ -2,11 +2,19 @@
 // 首页：知识星盘 + 大标题 + 三卷分区 + 标签跑马灯
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { prefetchRoute } from '../router'
 import KnowledgeOrrery from '../components/KnowledgeOrrery.vue'
 import Icon from '../components/Icon.vue'
 
 const router = useRouter()
 const q = ref('')
+
+// 首页一加载就并行拉目录清单，不等挂载后再发请求
+const manifestPromise = import('../data/site-manifest.json')
+
+function prefetchNotes() {
+  prefetchRoute('/notes')
+}
 
 function goSearch() {
   router.push(q.value ? { path: '/notes', query: { q: q.value } } : { path: '/notes' })
@@ -94,13 +102,13 @@ function magnetReset(e) {
 }
 
 onMounted(async () => {
+  rotTimer = setTimeout(typeStep, 160)
   try {
-    const mod = await import('../data/site-manifest.json')
+    const mod = await manifestPromise
     manifest.value = mod.default
   } catch (err) {
     console.warn('manifest 读取失败', err)
   }
-  rotTimer = setTimeout(typeStep, 160)
 })
 
 onBeforeUnmount(() => clearTimeout(rotTimer))
@@ -123,6 +131,8 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
         <button
           class="btn btn-primary"
           @click="goNotes"
+          @mouseenter="prefetchNotes"
+          @focus="prefetchNotes"
           @pointermove="magnetMove"
           @pointerleave="magnetReset"
         >
@@ -151,6 +161,8 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
           class="vol"
           :style="{ '--vol': f.color, '--pct': f.pct }"
           @mousemove="volSpot"
+          @mouseenter="prefetchNotes"
+          @focus="prefetchNotes"
           @click="goNotes(f.name)"
           :title="`进入 ${f.name}（${f.count} 篇）`"
         >
