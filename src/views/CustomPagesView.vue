@@ -2,9 +2,11 @@
 import { computed, ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
+import { registerPageMeta } from '../lib/page-meta'
 
 // 页面清单由 build-script/parse.mjs 扫描 custom-pages/ 生成到 src/data/site-manifest.json
 const pages = ref([])
+const pagesLoaded = ref(false)
 const route = useRoute()
 const router = useRouter()
 const slug = computed(() => route.params.page || '')
@@ -25,6 +27,7 @@ onMounted(async () => {
   } catch {
     pages.value = []
   }
+  pagesLoaded.value = true
   if (!slug.value) {
     try {
       lastSlug.value = localStorage.getItem(LAST_KEY) || ''
@@ -107,6 +110,19 @@ function remember(p) {
 }
 
 const current = computed(() => pages.value.find((p) => p.slug === slug.value) || null)
+// 详情页标题/描述跟着清单里的页面名走；登记后路由 afterEach 也会优先用它，列表页仍用路由默认值
+watch(
+  [current, pagesLoaded],
+  ([page, loaded]) => {
+    if (!loaded || !page) return
+    registerPageMeta(
+      `/custom-pages/${page.slug}`,
+      page.title,
+      `${page.title}：XXJ 的自定义页面，打开即用。`
+    )
+  },
+  { immediate: true }
+)
 // 副本文件名与路由同名会被 dev server 的 .html 回落抢占（/custom-pages/x 直接返回 x.html），
 // 所以静态副本放在 pagedocs/ 目录，路由保持 /custom-pages/<slug>
 const frameSrc = computed(() => `${import.meta.env.BASE_URL}pagedocs/${slug.value}.html`)
@@ -194,11 +210,10 @@ watch([pages, slug], async ([, cur]) => {
 
   <section v-else class="pages-view">
     <header class="head reveal">
-      <p class="eyebrow">自建工具 · 单文件 HTML</p>
+      <p class="eyebrow">小工具 · 打开即用</p>
       <h1>一页一件小事，<em>都放在这里。</em></h1>
       <p class="lede">
-        背单词、刷题、临时对照……每件小事写成一个独立 HTML，丢进
-        <code>custom-pages/</code> 就会自动收进来，不用配路由；卡片上直接显示原页缩略，点开就是原页。
+        把平时用得到的小工具收在一处：卡片里就是原页的实时预览，点开直接用，不用再翻收藏夹。
       </p>
       <router-link v-if="lastPage" class="resume" :to="`/custom-pages/${lastPage.slug}`">
         <span class="dot" aria-hidden="true"></span>
@@ -234,7 +249,6 @@ watch([pages, slug], async ([, cur]) => {
         </span>
         <span class="meta">
           <h2>{{ p.title }}</h2>
-          <span class="file mono">{{ p.file }}</span>
         </span>
         <Icon name="arrow-up-right" class="go" :size="15" />
       </router-link>
@@ -243,12 +257,8 @@ watch([pages, slug], async ([, cur]) => {
     <div v-else class="empty reveal reveal-d1">
       <div class="empty-glow"></div>
       <span class="plus" aria-hidden="true"><Icon name="plus" :size="24" :weight="2" /></span>
-      <h2>还没有自定义页面</h2>
-      <p>
-        把 <code>.html</code> 放进 <code>custom-pages/</code>，再跑一次
-        <code>npm run parse</code>，这里就会长出一张卡片。
-      </p>
-      <p class="mono hint">custom-pages/ · 0 files</p>
+      <h2>这里还没有小工具</h2>
+      <p>整理好后会出现在这里，稍后再来看看。</p>
     </div>
   </section>
 </template>
@@ -390,14 +400,6 @@ watch([pages, slug], async ([, cur]) => {
 .resume:hover .dot {
   background: var(--accent-cream);
 }
-code {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: rgba(217, 87, 26, 0.09);
-  color: var(--accent-cream);
-}
 
 .grid {
   display: grid;
@@ -514,7 +516,8 @@ code {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 12px 10px 2px;
+  /* 右侧给悬停时浮现的箭头留位，标题不会和箭头叠在一起 */
+  padding: 12px 28px 2px 10px;
 }
 .idx {
   font-size: 11px;
@@ -549,13 +552,6 @@ code {
 .card h2 {
   font-size: 20px;
   line-height: 1.35;
-}
-.file {
-  font-size: 10.5px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .go {
   position: absolute;
@@ -613,12 +609,6 @@ code {
   line-height: 1.8;
   color: var(--text-dim);
 }
-.hint {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  color: var(--muted) !important;
-  margin-top: 10px !important;
-}
 
 @media (max-width: 760px) {
   .pages-view {
@@ -649,7 +639,7 @@ code {
     font-size: 14px;
     line-height: 1.75;
   }
-  /* 手机不做悬停预览：预览框缩成方形序号线，标题和文件名回到同一行 */
+  /* 手机不做悬停预览：预览框缩成方形序号线，标题回到同一行 */
   .card {
     flex-direction: row;
     align-items: center;
@@ -693,9 +683,6 @@ code {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-  .file {
-    font-size: 11.5px;
   }
   /* 触屏没有 hover，箭头常显，给一个明确的"可以点" */
   .go {

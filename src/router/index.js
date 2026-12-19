@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { applyRouteMeta } from '../lib/page-meta'
 
 // 页面按需加载：首页的 three.js 不再跟着首屏一起下载，进哪个页面才拉哪个页面的代码
 const loaders = {
@@ -9,10 +10,42 @@ const loaders = {
 }
 
 const routes = [
-  { path: '/', name: 'home', component: loaders.home, meta: { title: '主页' } },
-  { path: '/notes', name: 'notes', component: loaders.notes, meta: { title: 'Obsidian 笔记' } },
-  { path: '/custom-pages/:page?', name: 'custom-pages', component: loaders['custom-pages'], meta: { title: '自定义页面' } },
-  { path: '/:pathMatch(.*)*', name: 'not-found', component: loaders['not-found'], meta: { title: '页面不存在' } },
+  {
+    path: '/',
+    name: 'home',
+    component: loaders.home,
+    meta: {
+      title: 'XXJ',
+      description: 'XXJ 的个人知识站点：Obsidian 笔记阅读、章节大纲与自制小工具。',
+    },
+  },
+  {
+    path: '/notes',
+    name: 'notes',
+    component: loaders.notes,
+    meta: {
+      title: '笔记库',
+      description: 'XXJ 的 Obsidian 笔记库，支持目录、多标签阅读与章节大纲。',
+    },
+  },
+  {
+    path: '/custom-pages/:page?',
+    name: 'custom-pages',
+    component: loaders['custom-pages'],
+    meta: {
+      title: '自定义页',
+      description: 'XXJ 的自定义页面：把常用的小工具收在一处，打开即用。',
+    },
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: loaders['not-found'],
+    meta: {
+      title: '页面不存在',
+      description: 'XXJ 的个人知识站点：没有找到这个页面。',
+    },
+  },
 ]
 
 const router = createRouter({
@@ -25,9 +58,9 @@ if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1))
 }
 
-// 浏览器标签固定显示 XXJ（不随页面变，保持标签短而稳）
-router.afterEach(() => {
-  document.title = 'XXJ'
+// 浏览器标签显示「当前页 · XXJ」，同步 description / OG 等分享元信息
+router.afterEach((to) => {
+  applyRouteMeta(to)
 })
 
 // 预取：鼠标移到导航上 / 浏览器空闲时先把目标页的代码拉下来，
@@ -100,6 +133,9 @@ if (canViewTransition) {
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
 setTimeout(() => {
   idle(() => {
+    // 自定义页在 iframe 里加载独立文档，别在它访问期间再拉笔记库的大块代码抢带宽；
+    // 按回调真正执行时的路由判断，也覆盖「停留期间切到自定义页」的情况
+    if (router.currentRoute.value.path.startsWith('/custom-pages')) return
     prefetchRoute('/notes')
     prefetchRoute('/custom-pages')
   })

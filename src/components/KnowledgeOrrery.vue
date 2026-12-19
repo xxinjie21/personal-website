@@ -119,7 +119,7 @@ function paintCard(rec, data, idx, maxCount) {
   ctx.textAlign = 'left'
   ctx.textBaseline = 'alphabetic'
   ctx.fillStyle = '#7a6252'
-  ctx.font = '600 21px "JetBrains Mono", Consolas, ui-monospace, monospace'
+  ctx.font = '600 21px ui-monospace, Consolas, monospace'
   ctx.fillText(String(data.idx || String(idx + 1).padStart(2, '0')), 42, 54)
 
   // 右上角卷色圆点
@@ -757,7 +757,7 @@ onBeforeUnmount(() => {
   font-size: 10px;
   letter-spacing: 0.08em;
   color: #7a6252;
-  font-family: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  font-family: ui-monospace, Consolas, monospace;
 }
 .fc .fn {
   display: block;

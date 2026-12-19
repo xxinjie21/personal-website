@@ -1,30 +1,64 @@
 /* 三张开发页共用的交互层：顶栏投影 + 入场错峰 + 复制提示词
    由 custom-pages/_embed/frame.js 提供，构建后位于 /embed/frame.js */
 (() => {
-  // 统一复制：按钮变「已复制」1.4 秒，失败时退回 execCommand
+  // 复制结果给读屏一个状态播报：视觉隐藏，连续复制同一段也能重新播报
+  function announce(message) {
+    let live = document.getElementById('frame-status')
+    if (!live) {
+      live = document.createElement('div')
+      live.id = 'frame-status'
+      live.className = 'frame-sr'
+      live.setAttribute('role', 'status')
+      live.setAttribute('aria-live', 'polite')
+      live.setAttribute('aria-atomic', 'true')
+      document.body.appendChild(live)
+    }
+    live.textContent = ''
+    requestAnimationFrame(() => {
+      live.textContent = message
+    })
+  }
+
+  const copyTimers = new WeakMap()
+  // 统一复制：成功才变「已复制」1.4 秒；失败时退回 execCommand，仍失败就明确提示失败
   window.frameCopy = async function (text, btn, doneLabel = '已复制') {
-    if (!text) return
+    if (!text) return false
     const body = text.trim()
+    let ok = false
     try {
       await navigator.clipboard.writeText(body)
+      ok = true
     } catch (err) {
       const ta = document.createElement('textarea')
       ta.value = body
+      ta.setAttribute('readonly', '')
       ta.style.position = 'fixed'
+      ta.style.top = '-9999px'
       ta.style.opacity = '0'
       document.body.appendChild(ta)
       ta.select()
-      document.execCommand('copy')
+      try {
+        ok = document.execCommand('copy')
+      } catch (e) {
+        ok = false
+      }
       ta.remove()
     }
-    if (!btn) return
-    const old = btn.dataset.label || btn.textContent
-    btn.textContent = doneLabel
-    btn.classList.add('done')
-    setTimeout(() => {
-      btn.textContent = old
-      btn.classList.remove('done')
-    }, 1400)
+    announce(ok ? doneLabel : '复制失败，请手动复制')
+    if (!btn) return ok
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent
+    const label = btn.dataset.label
+    clearTimeout(copyTimers.get(btn))
+    btn.textContent = ok ? doneLabel : '复制失败'
+    btn.classList.toggle('done', ok)
+    copyTimers.set(
+      btn,
+      setTimeout(() => {
+        btn.textContent = label
+        btn.classList.remove('done')
+      }, 1400)
+    )
+    return ok
   }
 
   // 切换分组/阶段时统一给内容一次「淡入上浮」，重启动画不叠帧
