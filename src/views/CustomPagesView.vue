@@ -684,13 +684,14 @@ watch([pages, slug], async ([, cur]) => {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  /* 触屏没有 hover，箭头常显，给一个明确的"可以点" */
-  .go {
+  /* 触屏没有 hover，箭头常显，给一个明确的"可以点"。
+     图标 svg 自带内联 width/height=15，必须 !important 才能撑出 36px 方框，图标本身仍按内边距居中 */
+  .card .go {
     position: static;
     flex: none;
-    width: 34px;
-    height: 34px;
-    padding: 9.5px;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 10px;
     margin-left: 4px;
     box-sizing: border-box;
     display: grid;
@@ -702,8 +703,19 @@ watch([pages, slug], async ([, cur]) => {
     color: var(--accent-soft);
     background: rgba(217, 87, 26, 0.05);
   }
+  .resume {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
   .last {
     display: none;
+  }
+}
+/* 很窄的手机上标题第一句正好占满一行，让后半句整句换行，避免「里。」单字孤行 */
+@media (max-width: 460px) {
+  .head h1 em {
+    display: block;
   }
 }
 @media (prefers-reduced-motion: reduce) {

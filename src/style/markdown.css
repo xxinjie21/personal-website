@@ -166,6 +166,38 @@
   opacity: 1;
 }
 
+/* 触屏没有 hover：复制按钮常显。给正文顶部留出按钮高度，别盖住代码第一行 */
+@media (hover: none), (max-width: 900px) {
+  .markdown pre {
+    padding-top: 46px;
+  }
+  .markdown .code-copy {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    top: 6px;
+    right: 6px;
+    box-sizing: border-box;
+    min-width: 76px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+}
+
+/* 手机：图注字号收一档到可读范围 */
+@media (max-width: 640px) {
+  .markdown figcaption {
+    font-size: 12px;
+  }
+  .markdown table {
+    font-size: 13px;
+  }
+}
+
 /* 表格 */
 .markdown .table-wrap {
   overflow-x: auto;

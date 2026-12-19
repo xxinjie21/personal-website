@@ -647,17 +647,20 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
   }
   .hero-search button {
     flex: 0 0 auto;
-    height: 32px;
-    padding: 0 13px;
+    height: 36px;
+    padding: 0 14px;
     border: 1px solid rgba(217, 87, 26, 0.28);
     border-radius: 999px;
     background: rgba(217, 87, 26, 0.08);
     color: var(--accent-cream);
-    font-size: 11.5px;
+    font-size: 12.5px;
     letter-spacing: 0.04em;
   }
   .hero-search button:active {
     background: rgba(217, 87, 26, 0.16);
+  }
+  .vol-idx {
+    font-size: 12px;
   }
   .vol-row {
     grid-template-columns: 1fr;
@@ -684,6 +687,24 @@ onBeforeUnmount(() => clearTimeout(rotTimer))
     bottom: 6px;
     height: 52px;
     font-size: 7.5px;
+  }
+}
+/* 触屏没有 hover：点完不让卡片停在抬升/高亮态，按压反馈交给 :active */
+@media (hover: none) {
+  .vol:hover {
+    transform: none;
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  .vol:hover::before {
+    opacity: 0.16;
+    transform: none;
+  }
+  .vol:hover::after {
+    opacity: 0;
+  }
+  .vol:active {
+    transform: scale(0.994);
   }
 }
 </style>

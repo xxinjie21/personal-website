@@ -279,11 +279,15 @@ onMounted(async () => {
   font-size: 12px;
 }
 
-/* 手机上输入框保持 16px，避免 iOS 聚焦时把页面放大 */
+/* 手机上输入框保持 16px，避免 iOS 聚焦时把页面放大；高度也留够手指点按 */
 @media (max-width: 900px) {
   .tree-search input {
     font-size: 16px;
-    height: 38px;
+    height: 42px;
+  }
+  .tree-head b {
+    height: 22px;
+    font-size: 12px;
   }
 }
 </style>

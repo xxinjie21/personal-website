@@ -608,6 +608,8 @@ function onJumpUser() {
 function scrollTo(id) {
   const box = readerBox()
   if (!box || !document.getElementById(id)) return
+  // 手机上的大纲是覆盖式抽屉：点完标题就收起，让目标段落直接露出来
+  if (narrowScreen()) rightOpen.value = false
   // 正在恢复阅读进度的话，先让它停下，别两边抢滚动
   restoreToken++
   if (restoreObserver) {
@@ -803,7 +805,9 @@ const leftW = ref(250)
 const rightW = ref(272)
 // 窄屏默认收起两侧栏，正文独占一屏；桌面仍按原来的双栏打开
 const narrowScreen = () => (typeof window !== 'undefined' ? window.innerWidth <= 900 : false)
-const leftOpen = ref(!narrowScreen())
+// 从首页搜索/目录进来时，手机上先把目录抽屉拉出来，直接看到筛选结果
+const wantsTree = Boolean(String(route.query.q || '').trim() || String(route.query.dir || '').trim())
+const leftOpen = ref(!narrowScreen() || wantsTree)
 const rightOpen = ref(!narrowScreen())
 const dragging = ref('')
 
@@ -1060,6 +1064,19 @@ watch(
 
     <main class="center">
       <div class="tabs">
+        <button
+          type="button"
+          class="pane-toggle pane-toggle-left"
+          :class="{ off: !leftOpen }"
+          :title="leftOpen ? '收起目录栏' : '展开目录栏'"
+          :aria-label="leftOpen ? '收起目录栏' : '展开目录栏'"
+          @click="togglePane('left')"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="2.5" y="4" width="15" height="12" rx="2" />
+            <line x1="7.5" y1="4" x2="7.5" y2="16" />
+          </svg>
+        </button>
         <button
           v-for="slug in tabs"
           :key="slug"
@@ -1499,6 +1516,10 @@ watch(
 .pane-toggle.off {
   color: var(--muted);
   border-color: rgba(217, 87, 26, 0.1);
+}
+/* 手机上从标签栏左侧打开目录抽屉；桌面目录默认常开，不需要这个按钮 */
+.pane-toggle-left {
+  display: none;
 }
 .tabs-spacer {
   flex: 1 1 auto;
@@ -1958,18 +1979,81 @@ watch(
     background: var(--bg-panel);
   }
   .tab {
-    padding: 8px 9px;
+    padding: 8px 10px;
+    min-height: 40px;
     flex: 0 0 auto;
   }
   .tab-name {
     max-width: 120px;
   }
-  .pane-toggle {
-    min-width: 36px;
-    min-height: 34px;
+  /* 视觉还是小叉，热区用伪元素撑到 36px，手指不用瞄准 */
+  .tab-close {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    margin-right: -5px;
   }
+  .tab-close::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
+  .pane-toggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .pane-toggle-left {
+    display: inline-flex;
+  }
+  /* 目录按钮固定在标签栏左端，标签多了也不会被横向滚走 */
+  .tabs > .pane-toggle-left {
+    position: sticky;
+    left: 0;
+    z-index: 6;
+    background: var(--bg-panel);
+  }
+  /* 手机上有标签栏按钮，去掉 10px 宽的贴边热区：既难点中又挡正文边缘 */
   .edge-handle {
-    width: 10px;
+    display: none;
+  }
+  /* 抽屉里的目录/大纲/链接项统一拉到 40px 左右，手指点得中 */
+  .rail-head {
+    min-height: 40px;
+    padding: 8px 4px;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .rail-splitter {
+    height: 22px;
+  }
+  .outline-item {
+    align-items: center;
+    min-height: 40px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 13px;
+  }
+  .outline-caret {
+    width: 24px;
+    height: 36px;
+    margin: -6px 0 -6px -6px;
+  }
+  .outline-text {
+    padding-top: 0;
+  }
+  .link {
+    min-height: 40px;
+    padding: 8px 6px;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .link-dir {
+    font-size: 12px;
+  }
+  .toast {
+    bottom: calc(24px + env(safe-area-inset-bottom));
   }
 }
 

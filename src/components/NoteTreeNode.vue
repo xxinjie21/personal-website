@@ -245,4 +245,24 @@ export default { name: 'NoteTreeNode' }
   opacity: 0;
   transform: translateY(-4px);
 }
+
+/* 手机/平板：目录行拉高到 40px，手指点得中；字号跟着回到 14px 左右 */
+@media (max-width: 900px) {
+  .dir,
+  .file {
+    min-height: 40px;
+    padding: 8px 8px 8px 0;
+    font-size: 14px;
+  }
+  .dir.d1 .dir-name {
+    font-size: 14.5px;
+  }
+  .file.active::before {
+    top: 6px;
+    bottom: 6px;
+  }
+  .count {
+    font-size: 11px;
+  }
+}
 </style>

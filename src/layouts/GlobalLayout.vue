@@ -579,6 +579,10 @@ const onBrandClick = () => {
   }
   .brand {
     gap: 6px;
+    min-width: 40px;
+    min-height: 40px;
+    margin-left: -6px;
+    justify-content: center;
   }
   .mark {
     width: 21px;
@@ -589,8 +593,8 @@ const onBrandClick = () => {
     height: 14px;
   }
   .nav-link {
-    padding: 6px 9px;
-    min-height: 34px;
+    padding: 8px 10px;
+    min-height: 40px;
   }
   .sync {
     display: none;
@@ -609,13 +613,14 @@ const onBrandClick = () => {
     margin-left: auto;
   }
   .nav-link {
-    padding: 6px 8px;
+    padding: 8px;
   }
   .nav-link span {
     font-size: 12px;
   }
   .brand {
-    padding: 3px;
+    padding: 4px;
+    margin-left: -5px;
   }
 }
 /* 触屏：补点击反馈，保持当前页胶囊高亮 */

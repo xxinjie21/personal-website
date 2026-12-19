@@ -889,8 +889,8 @@ function onMathKey(e) {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: 50%;
@@ -905,8 +905,9 @@ function onMathKey(e) {
 }
 
 /* 手机：收窄到 18px 边距，标题降一档，正文行宽更适合竖屏 */
-@media (max-width: 640px) {  .reader {
-    padding: 0 18px 64px;
+@media (max-width: 640px) {
+  .reader {
+    padding: 0 18px calc(64px + env(safe-area-inset-bottom));
   }
   .read-bar {
     width: calc(100% + 36px);
@@ -923,6 +924,17 @@ function onMathKey(e) {
   .meta {
     gap: 5px;
     margin-bottom: 14px;
+  }
+  /* 底部翻页按钮留够触控高度，方向标签和标题抬一点可读性 */
+  .pager-btn {
+    min-height: 48px;
+    padding: 10px 12px;
+  }
+  .pager-dir {
+    font-size: 11.5px;
+  }
+  .pager-name {
+    font-size: 13px;
   }
 }
 
