@@ -1,0 +1,12 @@
+name = "gitee-notes-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+
+# 每分钟检查一次 Gitee 笔记仓库 master 是否有新提交；
+# 有变化就调用 GitHub repository_dispatch 触发 Pages 重建。
+[triggers]
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "GITEE_SYNC"
+id = "e030565f28564a7dae18b4667699e30a"

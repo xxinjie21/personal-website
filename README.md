@@ -44,7 +44,7 @@ npm run preview   # 预览构建产物
 
 `.github/workflows/build.yml`：
 
-- 触发：push master / 手动 Run workflow / `repository_dispatch`（`gitee-notes-updated`）/ 每 5 分钟轮询
+- 触发：push master / 手动 Run workflow / `repository_dispatch`（`gitee-notes-updated`，由 Cloudflare Worker `gitee-notes-sync` 每分钟检查 Gitee 后触发）/ 每日兜底
 - 流程：checkout（含子模块）→ `git submodule update --remote notes` → `npm ci` → `npm run build` → 复制 `dist/index.html` 为 `dist/404.html`（history 路由回退）→ `actions/deploy-pages`
 - Pages 子路径部署时 `VITE_BASE=/personal-website/` 控制资源前缀；本地 dev 默认 `/`
 
