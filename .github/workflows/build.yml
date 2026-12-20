@@ -20,14 +20,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout（含子模块）
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: true
           fetch-depth: 0
 
       - name: 更新 notes 子模块到 Gitee master 最新
-        run: git submodule update --remote --init notes
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          rm -rf notes
+          for i in 1 2 3; do
+            echo "拉取 Gitee 笔记（第 $i 次）"
+            if timeout 120s git clone --depth 1 --branch master https://gitee.com/xxj0817/obsidian-notes.git notes; then
+              break
+            fi
+            echo "第 $i 次拉取失败，清理后重试"
+            rm -rf notes
+            sleep 5
+          done
+          test -d notes/.git
+          git -C notes rev-parse --short HEAD
 
       - name: Setup Node
         uses: actions/setup-node@v4
