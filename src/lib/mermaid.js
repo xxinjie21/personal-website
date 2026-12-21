@@ -132,19 +132,34 @@ function fitMermaid(svg, holder) {
   const scale = Math.min(1.5, availW / vb.width, maxH / vb.height)
   svg.style.width = `${Math.round(vb.width * scale)}px`
   svg.style.height = `${Math.round(vb.height * scale)}px`
-  svg.style.maxWidth = '100%'
+  // 不再用 max-width 把图夹到容器宽度：浏览器缩放时图要保持 CSS 尺寸、跟着页面一起放大，
+  // 放不下就在卡片里横向滚动（样式见 markdown.css）
+  svg.style.maxWidth = 'none'
 }
 
 let resizeBound = false
 let resizeTimer = 0
+let lastDpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1
+let zoomGuardUntil = 0
 function bindMermaidResize() {
   if (resizeBound) return
   resizeBound = true
   window.addEventListener(
     'resize',
     () => {
+      // 浏览器页面缩放（Ctrl +/-）会同时改变视口 CSS 尺寸和 devicePixelRatio。
+      // 缩放时 resize 可能先于 devicePixelRatio 更新触发，所以统一延迟到去抖回调里再判断：
+      // 发现 dpr 变了就保留当前 CSS 像素尺寸，让 SVG 像正文一样随页面整体放大/缩小，
+      // 不再按变窄的视口重新 fit 把图缩回去。
       clearTimeout(resizeTimer)
       resizeTimer = setTimeout(() => {
+        const currentDpr = window.devicePixelRatio || 1
+        if (Math.abs(currentDpr - lastDpr) > 0.001) {
+          lastDpr = currentDpr
+          zoomGuardUntil = performance.now() + 500
+          return
+        }
+        if (performance.now() < zoomGuardUntil) return
         document.querySelectorAll('.md-mermaid svg').forEach((svg) => {
           const holder = svg.closest('.md-mermaid')
           if (holder) fitMermaid(svg, holder)

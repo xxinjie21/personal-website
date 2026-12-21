@@ -101,7 +101,11 @@
   width: fit-content;
   max-width: 100%;
   /* 不设限高也不在框内滚：图要一次看全，太高就跟着页面滚 */
-  overflow: visible;
+  /* 页面放大后图会超出正文列宽：在卡片内部横向滚动，不把整页撑出横向滚动条 */
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   text-align: center;
   line-height: 0;
 }
@@ -119,9 +123,12 @@
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
-/* 尺寸由 mermaid.js 按 viewBox 算好写进内联样式，这里只做兜底 */
+/* 尺寸由 mermaid.js 按 viewBox 算好写进内联样式，这里只做兜底。
+   用 block + auto margin 居中：图比卡片宽时 auto margin 归零，左对齐，横向滚动条能从最左滚到最右 */
 .markdown .md-mermaid svg {
-  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  max-width: none;
   height: auto;
 }
 .markdown .md-mermaid svg text,
