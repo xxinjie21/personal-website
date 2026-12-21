@@ -11,8 +11,9 @@ const ACCENT = '#d9571a'
 
 // Mermaid v12 默认全局布局是 elk（额外 1.5MB 的独立分包 + 首次加载明显卡顿），
 // 笔记里绝大多数是 flowchart，所以默认用 dagre，更轻也更接近 Obsidian 的排版。
-// mindmap 例外：必须用 Mermaid 自带的 cose-bilkent 才能得到紧凑的左右展开布局，
-// 用 dagre 会被拉成一条几千像素宽的横条（和 Obsidian 的渲染差异很大）。
+// mindmap 例外：Mermaid 自带的 cose-bilkent 是力导向布局，节点会挤成一团杂乱的放射状，
+// 和 Obsidian 的整洁左右分叉树差别很大；这里按官方方式懒加载并注册 tidy-tree 布局，
+// 只在遇到 mindmap 时才下载这份布局代码（约 11KB），其余图表不受影响。
 const BASE_CONFIG = {
   startOnLoad: false,
   securityLevel: 'strict',
@@ -67,11 +68,27 @@ const BASE_CONFIG = {
 }
 
 let appliedLayout = 'dagre'
+let tidyTreePromise = null
 
 function applyMermaidLayout(mermaid, layout) {
   if (appliedLayout === layout) return
   mermaid.initialize({ ...BASE_CONFIG, layout })
   appliedLayout = layout
+}
+
+// tidy-tree 是官方独立的思维导图布局包，按需加载一次并注册到当前 mermaid 实例
+function ensureTidyTree(mermaid) {
+  if (!tidyTreePromise) {
+    tidyTreePromise = import('@mermaid-js/layout-tidy-tree')
+      .then(({ default: tidyTreeLayout }) => {
+        mermaid.registerLayoutLoaders(tidyTreeLayout)
+      })
+      .catch((err) => {
+        tidyTreePromise = null
+        throw err
+      })
+  }
+  return tidyTreePromise
 }
 
 function isMindmapSource(src = '') {
@@ -141,7 +158,7 @@ function bindMermaidResize() {
 // 同一条图渲染过就记住：切笔记再切回来、同篇里重复的图直接复用，不再重画。
 // 再落一份到 localStorage：下次刷新/再开这篇时直接贴现成 SVG，连 679KB 的图表库都不用下载
 const svgCache = new Map()
-const SVG_STORE_KEY = 'xxj:mermaid-svg:v2'
+const SVG_STORE_KEY = 'xxj:mermaid-svg:v3'
 const SVG_STORE_MAX_ENTRIES = 80
 const SVG_STORE_MAX_CHARS = 2_400_000
 let svgStoreLoaded = false
@@ -419,7 +436,10 @@ async function renderOne({ holder, src }) {
   }
   const mermaid = await loadMermaid()
   if (!holder.isConnected) return
-  applyMermaidLayout(mermaid, isMindmapSource(src) ? 'cose-bilkent' : 'dagre')
+  const mindmap = isMindmapSource(src)
+  if (mindmap) await ensureTidyTree(mermaid)
+  if (!holder.isConnected) return
+  applyMermaidLayout(mermaid, mindmap ? 'tidy-tree' : 'dagre')
   const id = `mmd-${Date.now().toString(36)}-${seq++}`
 
   try {

@@ -11,6 +11,7 @@
     "optimize": "node build-script/optimize-images.mjs"
   },
   "dependencies": {
+    "@mermaid-js/layout-tidy-tree": "^1.0.1",
     "@tweenjs/tween.js": "^25.0.0",
     "animejs": "^4.5.0",
     "katex": "^0.19.1",

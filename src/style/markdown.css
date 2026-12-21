@@ -128,6 +128,77 @@
 .markdown .md-mermaid svg tspan {
   font-family: var(--font-diagram) !important;
 }
+/* 思维导图：Mermaid 默认的 cScale 是高饱和霓虹色，和 Obsidian 的浅色分支观感差很多。
+   按分支索引（section-0…）统一换成浅底 + 同色系边线，根节点用纸白圆，文案保持正文墨色。
+   用 !important 覆盖 SVG 内联 <style> 里的 id 选择器。 */
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node.section-root > circle,
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node.section-root > path {
+  fill: #fffdfa !important;
+  stroke: #d8c9b3 !important;
+  stroke-width: 1.5px !important;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-0,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-0 {
+  --mm-fill: #eaf2fd;
+  --mm-edge: #8baee2;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-1,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-1 {
+  --mm-fill: #fcefe0;
+  --mm-edge: #d9a363;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-2,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-2 {
+  --mm-fill: #e9f4ec;
+  --mm-edge: #8fbd9b;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-3,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-3 {
+  --mm-fill: #faecec;
+  --mm-edge: #d69496;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-4,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-4 {
+  --mm-fill: #e6f3f1;
+  --mm-edge: #80bab6;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-5,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-5 {
+  --mm-fill: #faf3dc;
+  --mm-edge: #d2b968;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-6,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-6 {
+  --mm-fill: #efebfa;
+  --mm-edge: #b4a5dd;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-7,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-7 {
+  --mm-fill: #e7f3f8;
+  --mm-edge: #8fc1d3;
+}
+.markdown .md-mermaid svg.mindmapDiagram .section-8,
+.markdown .md-mermaid svg.mindmapDiagram .section-edge-8 {
+  --mm-fill: #f4ede6;
+  --mm-edge: #c6ae9b;
+}
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node:not(.section-root) > path,
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node:not(.section-root) > circle,
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node:not(.section-root) > rect,
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node:not(.section-root) > polygon {
+  fill: var(--mm-fill, #f6ece0) !important;
+  stroke: var(--mm-edge, #c9b6a1) !important;
+  stroke-width: 1px !important;
+}
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node:not(.section-root) > line {
+  stroke: var(--mm-edge, #c9b6a1) !important;
+}
+.markdown .md-mermaid svg.mindmapDiagram .mindmap-node.section-root circle {
+  filter: none;
+}
+.markdown .md-mermaid svg.mindmapDiagram [class*='section-edge-'] {
+  stroke: var(--mm-edge, #b9a48d) !important;
+}
 .markdown .md-mermaid-error {
   text-align: left;
   line-height: 1.7;
