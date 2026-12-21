@@ -9,64 +9,80 @@ const PAPER = '#fffdfa'
 const LINE = '#b9a48d'
 const ACCENT = '#d9571a'
 
+// Mermaid v12 默认全局布局是 elk（额外 1.5MB 的独立分包 + 首次加载明显卡顿），
+// 笔记里绝大多数是 flowchart，所以默认用 dagre，更轻也更接近 Obsidian 的排版。
+// mindmap 例外：必须用 Mermaid 自带的 cose-bilkent 才能得到紧凑的左右展开布局，
+// 用 dagre 会被拉成一条几千像素宽的横条（和 Obsidian 的渲染差异很大）。
+const BASE_CONFIG = {
+  startOnLoad: false,
+  securityLevel: 'strict',
+  theme: 'base',
+  fontFamily: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+  themeVariables: {
+    background: PAPER,
+    primaryColor: '#f6ece0',
+    primaryTextColor: INK,
+    primaryBorderColor: LINE,
+    secondaryColor: '#f1e6d8',
+    tertiaryColor: '#fbf5ec',
+    lineColor: LINE,
+    textColor: INK,
+    mainBkg: '#f6ece0',
+    nodeBorder: LINE,
+    clusterBkg: '#fbf5ec',
+    clusterBorder: LINE,
+    titleColor: INK,
+    edgeLabelBackground: PAPER,
+    nodeTextColor: INK,
+    labelColor: INK,
+    defaultLinkColor: LINE,
+    actorBkg: '#f6ece0',
+    actorBorder: LINE,
+    actorTextColor: INK,
+    signalColor: MUTED,
+    signalTextColor: INK,
+    noteBkgColor: '#fdf3e4',
+    noteBorderColor: ACCENT,
+    noteTextColor: INK,
+    pie1: '#d9571a',
+    pie2: '#c98a3c',
+    pie3: '#8a9a6b',
+    pie4: '#a8734a',
+    pie5: '#cfae86',
+    pie6: '#6f7f8c',
+    pieTitleTextColor: INK,
+    pieSectionTextColor: '#fffdfa',
+    pieLegendTextColor: INK,
+    pieStrokeColor: PAPER,
+  },
+  // 笔记里的标签常用 <br/> 换行，保留 HTML 标签才能断行（strict 模式会做消毒）
+  flowchart: { curve: 'basis', htmlLabels: true, padding: 12 },
+  sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 32 },
+  state: { useMaxWidth: true, layout: 'dagre' },
+  gantt: { useMaxWidth: true, barHeight: 20, barGap: 6 },
+  er: { useMaxWidth: true },
+  class: { useMaxWidth: true },
+  mindmap: { useMaxWidth: true },
+  timeline: { useMaxWidth: true },
+}
+
+let appliedLayout = 'dagre'
+
+function applyMermaidLayout(mermaid, layout) {
+  if (appliedLayout === layout) return
+  mermaid.initialize({ ...BASE_CONFIG, layout })
+  appliedLayout = layout
+}
+
+function isMindmapSource(src = '') {
+  return /(^|\n)\s*mindmap\s*(?:\r?\n|$)/.test(src)
+}
+
 function loadMermaid() {
   if (!mermaidPromise) {
     mermaidPromise = import('mermaid').then(({ default: mermaid }) => {
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: 'base',
-        // Mermaid v12 默认布局是 elk（额外 1.5MB 的独立分包 + 首次加载明显卡顿）；
-        // 笔记里绝大多数是 flowchart，改成 dagre 更轻，也更接近 Obsidian 里的默认排版
-        layout: 'dagre',
-        fontFamily: "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
-        themeVariables: {
-          background: PAPER,
-          primaryColor: '#f6ece0',
-          primaryTextColor: INK,
-          primaryBorderColor: LINE,
-          secondaryColor: '#f1e6d8',
-          tertiaryColor: '#fbf5ec',
-          lineColor: LINE,
-          textColor: INK,
-          mainBkg: '#f6ece0',
-          nodeBorder: LINE,
-          clusterBkg: '#fbf5ec',
-          clusterBorder: LINE,
-          titleColor: INK,
-          edgeLabelBackground: PAPER,
-          nodeTextColor: INK,
-          labelColor: INK,
-          defaultLinkColor: LINE,
-          actorBkg: '#f6ece0',
-          actorBorder: LINE,
-          actorTextColor: INK,
-          signalColor: MUTED,
-          signalTextColor: INK,
-          noteBkgColor: '#fdf3e4',
-          noteBorderColor: ACCENT,
-          noteTextColor: INK,
-          pie1: '#d9571a',
-          pie2: '#c98a3c',
-          pie3: '#8a9a6b',
-          pie4: '#a8734a',
-          pie5: '#cfae86',
-          pie6: '#6f7f8c',
-          pieTitleTextColor: INK,
-          pieSectionTextColor: '#fffdfa',
-          pieLegendTextColor: INK,
-          pieStrokeColor: PAPER,
-        },
-        // 笔记里的标签常用 <br/> 换行，保留 HTML 标签才能断行（strict 模式会做消毒）
-        flowchart: { curve: 'basis', htmlLabels: true, padding: 12 },
-        sequence: { useMaxWidth: true, mirrorActors: false, messageMargin: 32 },
-        state: { useMaxWidth: true, layout: 'dagre' },
-        gantt: { useMaxWidth: true, barHeight: 20, barGap: 6 },
-        er: { useMaxWidth: true },
-        class: { useMaxWidth: true },
-        mindmap: { useMaxWidth: true },
-        timeline: { useMaxWidth: true },
-      })
+      mermaid.initialize({ ...BASE_CONFIG, layout: 'dagre' })
+      appliedLayout = 'dagre'
       return mermaid
     })
   }
@@ -125,7 +141,7 @@ function bindMermaidResize() {
 // 同一条图渲染过就记住：切笔记再切回来、同篇里重复的图直接复用，不再重画。
 // 再落一份到 localStorage：下次刷新/再开这篇时直接贴现成 SVG，连 679KB 的图表库都不用下载
 const svgCache = new Map()
-const SVG_STORE_KEY = 'xxj:mermaid-svg:v1'
+const SVG_STORE_KEY = 'xxj:mermaid-svg:v2'
 const SVG_STORE_MAX_ENTRIES = 80
 const SVG_STORE_MAX_CHARS = 2_400_000
 let svgStoreLoaded = false
@@ -403,6 +419,7 @@ async function renderOne({ holder, src }) {
   }
   const mermaid = await loadMermaid()
   if (!holder.isConnected) return
+  applyMermaidLayout(mermaid, isMindmapSource(src) ? 'cose-bilkent' : 'dagre')
   const id = `mmd-${Date.now().toString(36)}-${seq++}`
 
   try {
