@@ -28,7 +28,7 @@ function onSearch() {
   <header class="site-header">
     <div class="sh-inner">
       <RouterLink to="/" class="brand" aria-label="XXJ 首页">
-        <img class="brand-mark" :src="assetUrl('images/capybara-mark.webp')" alt="" width="30" height="35" />
+        <img class="brand-mark" :src="assetUrl('images/capybara-mark.webp')" alt="" width="30" height="30" />
         <span class="brand-name">XXJ</span>
       </RouterLink>
 
@@ -103,10 +103,11 @@ function onSearch() {
   text-decoration: none;
 }
 .brand-mark {
-  width: 27px;
-  height: auto;
+  width: 30px;
+  height: 30px;
   display: block;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 .brand-name {
   font-family: var(--font-serif);
