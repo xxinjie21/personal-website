@@ -31,7 +31,14 @@
 }
 
 .markdown p {
-  margin: 0 0 13px;
+  /* 与正文行高一致：源文件里的空行占满一整行，和上下文字行等高 */
+  margin: 0 0 1.9em;
+}
+.markdown li p {
+  margin: 0 0 8px;
+}
+.markdown li p:last-child {
+  margin-bottom: 0;
 }
 /* 加粗统一用真 700 字重，和常规正文拉开清楚的粗细差（与 Obsidian 一致） */
 .markdown strong,
