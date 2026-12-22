@@ -269,13 +269,13 @@ main.nav-narrow .nav .yh .yn,main.nav-narrow .nav .yh .k{display:none}
   .hdr h1{font-size:16.5px;line-height:1.35;gap:6px}
   .hdr h1 .yr{font-size:10.5px;padding:2px 7px}
   .hdr .sub{font-size:11.5px;line-height:1.5;white-space:normal}
-  .tabs{margin-left:0;min-height:38px;padding:3px}
-  .tab{min-height:34px;padding:0 13px;font-size:13px}
+  .tabs{margin-left:0;min-height:40px;padding:3px}
+  .tab{min-height:40px;padding:0 14px;font-size:13px}
   .tools{flex:1 1 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:3px;padding:1px 0 2px}
   .batools{flex:1 1 100%;justify-content:flex-start}
-  .t{height:40px;padding:0 6px;font-size:12.5px;flex:none;white-space:nowrap}
+  .t{height:40px;min-width:40px;padding:0 6px;font-size:12.5px;flex:none;white-space:nowrap}
   #btnToggle{min-width:5.2em}
-  #btnPrev,#btnNext{min-width:38px}
+  #btnPrev,#btnNext{min-width:40px}
   main{grid-template-rows:auto minmax(0,1fr)}
   main.nav-collapsed{grid-template-rows:0 minmax(0,1fr)}
   /* 年份一行、当前年份的句子单独一行：两行各自横向滑动，当前句不再被年份按钮挤出屏幕 */
@@ -283,7 +283,7 @@ main.nav-narrow .nav .yh .yn,main.nav-narrow .nav .yh .k{display:none}
   .nm{display:block;min-width:0}
   .nm-years{display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 12px 2px}
   .nm-years::-webkit-scrollbar,.nm-sents::-webkit-scrollbar{display:none}
-  .nm-years .yh{display:inline-flex;flex:none;align-items:center;gap:5px;width:auto;min-height:34px;padding:5px 9px;border:1px solid transparent;border-radius:999px;background:none;font-size:12px;color:var(--muted);white-space:nowrap}
+  .nm-years .yh{display:inline-flex;flex:none;align-items:center;gap:5px;width:auto;min-height:40px;padding:5px 9px;border:1px solid transparent;border-radius:999px;background:none;font-size:12px;color:var(--muted);white-space:nowrap}
   .nm-years .yh .yy{font-size:12.5px;color:inherit}
   .nm-years .yh .yn{font-size:11px;color:var(--muted)}
   .nm-years .yh .k,.nm-years .yh .arr{display:none}
@@ -291,7 +291,7 @@ main.nav-narrow .nav .yh .yn,main.nav-narrow .nav .yh .k{display:none}
   .nm-years .yh.on .yy{color:var(--accent-cream)}
   .nm-sents{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 12px 8px;position:relative}
   .it{flex:none;width:auto;max-width:72vw;border-left:0;border-bottom:2px solid transparent;border-radius:var(--radius-sm);padding:8px 9px}
-  .nm-sents .it{flex:0 0 auto;width:min(82vw,332px);max-width:none;padding:7px 10px}
+  .nm-sents .it{flex:0 0 auto;width:min(82vw,332px);max-width:none;min-height:40px;padding:7px 10px}
   .it.cur{border-bottom-color:var(--accent);border-left-color:transparent;box-shadow:none;background:var(--white)}
   .it .n{width:14px}
   .orig{max-height:none;overflow:visible;padding:12px 14px}
@@ -315,7 +315,7 @@ main.nav-narrow .nav .yh .yn,main.nav-narrow .nav .yh .k{display:none}
   .mine{font-size:13.4px}
   .foot{font-size:12px}
   .legend{font-size:11.5px;gap:10px}
-  .flag{width:36px;height:36px}
+  .flag{width:40px;height:40px}
   .en,.zh,.sk,.mix li,.wl li,.creed-b li,.segline li,.gli li,.orig .meta{overflow-wrap:anywhere;word-break:break-word}
   .mix li,.wl li,.mix li .rc,.wl li span{min-width:0}
 }
@@ -325,7 +325,8 @@ main.nav-narrow .nav .yh .yn,main.nav-narrow .nav .yh .k{display:none}
   #btnRand{display:none}
 }
 @media (max-width:340px){
-  #btnPrev,#btnNext{min-width:34px}
+  .tools{gap:2px}
+  .t{padding:0 4px}
 }
 @media (hover:none){
   .it:hover,.lhead:hover,.nav .yh:hover{background:none}
