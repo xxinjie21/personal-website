@@ -34,6 +34,10 @@ export function filterNotes(notes, { topic = null, q = '' } = {}) {
   })
 }
 
+export function comparePaths(a, b) {
+  return PATH_COLLATOR.compare(String(a || ''), String(b || ''))
+}
+
 // 笔记库默认按目录与文件名顺序排列，和 Obsidian 里的阅读顺序一致
 export function sortForIndex(notes) {
   return [...notes].sort((a, b) =>

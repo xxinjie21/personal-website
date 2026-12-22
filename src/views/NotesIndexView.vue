@@ -4,9 +4,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import { buildTopics, noteInTopic, topicDirOf } from '../config/topics.js'
+import { buildTopics, noteInTopic } from '../config/topics.js'
 import { registerPageMeta } from '../lib/page-meta.js'
 import {
+  comparePaths,
   filterNotes,
   formatDate,
   sortForIndex,
@@ -69,17 +70,76 @@ const sorted = computed(() => {
       const ta = new Date(a.mtime || 0).getTime()
       const tb = new Date(b.mtime || 0).getTime()
       if (tb !== ta) return tb - ta
-      return String(a.rel || '').localeCompare(String(b.rel || ''), 'zh-CN')
+      return comparePaths(a.rel, b.rel)
     })
   }
   return sortForIndex(list)
 })
 
+// 按笔记所在文件夹分组，组内保持当前排序；组间始终按目录层级顺序
+const folderGroups = computed(() => {
+  const map = new Map()
+  for (const note of sorted.value) {
+    const rel = String(note.rel || '').replace(/\\/g, '/')
+    const slash = rel.lastIndexOf('/')
+    const dir = slash > 0 ? rel.slice(0, slash) : ''
+    if (!map.has(dir)) {
+      map.set(dir, {
+        dir,
+        parts: dir ? dir.split('/') : ['未分类'],
+        notes: [],
+      })
+    }
+    map.get(dir).notes.push(note)
+  }
+  return [...map.values()].sort((a, b) => comparePaths(a.dir, b.dir))
+})
+
+// 以整组为最小分页单位；超长文件夹内部再按页拆开，避免把目录组切碎
+function paginateGroups(groups, pageSize) {
+  const result = []
+  let current = []
+  let count = 0
+  const flush = () => {
+    if (!current.length) return
+    result.push(current)
+    current = []
+    count = 0
+  }
+
+  for (const group of groups) {
+    const groupTotal = group.notes.length
+    let offset = 0
+    while (offset < groupTotal) {
+      if (count >= pageSize) flush()
+      const room = pageSize - count
+      const remaining = groupTotal - offset
+      if (remaining > room && count > 0) {
+        flush()
+        continue
+      }
+      const take = Math.min(room, remaining)
+      current.push({
+        dir: group.dir,
+        parts: group.parts,
+        notes: group.notes.slice(offset, offset + take),
+        partStart: offset,
+        partTotal: groupTotal,
+      })
+      count += take
+      offset += take
+      if (count >= pageSize) flush()
+    }
+  }
+  flush()
+  return result
+}
+
 const total = computed(() => sorted.value.length)
-const totalPages = computed(() => Math.max(1, Math.ceil(total.value / PAGE_SIZE)))
+const pageGroups = computed(() => paginateGroups(folderGroups.value, PAGE_SIZE))
+const totalPages = computed(() => Math.max(1, pageGroups.value.length))
 const safePage = computed(() => Math.min(page.value, totalPages.value))
-const pageStart = computed(() => (safePage.value - 1) * PAGE_SIZE)
-const pagedNotes = computed(() => sorted.value.slice(pageStart.value, pageStart.value + PAGE_SIZE))
+const pagedGroups = computed(() => pageGroups.value[safePage.value - 1] || [])
 
 const pages = computed(() => {
   const tp = totalPages.value
@@ -94,10 +154,6 @@ const pages = computed(() => {
   arr.push(tp)
   return arr
 })
-
-function topicLabel(note) {
-  return topicDirOf(note) || '未分类'
-}
 
 function wordCount(note) {
   return Number(note.words || 0).toLocaleString('en-US')
@@ -335,30 +391,53 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div v-else class="ni-list">
-        <RouterLink
-          v-for="(n, i) in pagedNotes"
-          :key="n.slug"
-          :to="{ name: 'note-reader', params: { slug: n.slug } }"
-          class="note-row"
+      <div v-else class="folder-list">
+        <section
+          v-for="(g, gi) in pagedGroups"
+          :key="`${g.dir}-${g.partStart}-${gi}`"
+          class="folder-group"
         >
-          <span class="nr-num">{{ String(pageStart + i + 1).padStart(2, '0') }}</span>
-          <div class="nr-main">
-            <h2 class="nr-title">{{ n.title }}</h2>
-            <p v-if="n.summary" class="nr-summary">{{ n.summary }}</p>
-            <div class="nr-meta">
-              <span class="nr-topic">{{ topicLabel(n) }}</span>
-              <span class="nr-dot">·</span>
-              <span>{{ wordCount(n) }} 词</span>
-              <span class="nr-dot">·</span>
-              <span>更新 {{ formatDate(n.mtime) }}</span>
-              <template v-for="tag in (n.tags || []).slice(0, 3)" :key="tag">
-                <span class="nr-tag">#{{ tag }}</span>
+          <h2 class="folder-head">
+            <span class="fh-icon" aria-hidden="true"><Icon name="folder" :size="15" /></span>
+            <span class="fh-path">
+              <template v-for="(part, pi) in g.parts" :key="`${part}-${pi}`">
+                <span v-if="pi > 0" class="fh-slash" aria-hidden="true">/</span>
+                <span
+                  class="fh-crumb"
+                  :class="{ root: pi === 0, leaf: pi === g.parts.length - 1 }"
+                >{{ part }}</span>
               </template>
-            </div>
+            </span>
+            <span v-if="g.partTotal > g.notes.length" class="fh-range">
+              第 {{ g.partStart + 1 }}–{{ g.partStart + g.notes.length }} 篇
+            </span>
+            <span class="fh-count">{{ g.partTotal }} 篇</span>
+          </h2>
+
+          <div class="folder-notes">
+            <RouterLink
+              v-for="n in g.notes"
+              :key="n.slug"
+              :to="{ name: 'note-reader', params: { slug: n.slug } }"
+              class="note-row"
+            >
+              <span class="nr-file" aria-hidden="true"><Icon name="file" :size="14" /></span>
+              <div class="nr-main">
+                <h3 class="nr-title">{{ n.title }}</h3>
+                <p v-if="n.summary" class="nr-summary">{{ n.summary }}</p>
+                <div class="nr-meta">
+                  <span>{{ wordCount(n) }} 词</span>
+                  <span class="nr-dot">·</span>
+                  <span>更新 {{ formatDate(n.mtime) }}</span>
+                  <template v-for="tag in (n.tags || []).slice(0, 3)" :key="tag">
+                    <span class="nr-tag">#{{ tag }}</span>
+                  </template>
+                </div>
+              </div>
+              <span class="nr-go" aria-hidden="true"><Icon name="arrow-right" :size="15" /></span>
+            </RouterLink>
           </div>
-          <span class="nr-go" aria-hidden="true"><Icon name="arrow-right" :size="15" /></span>
-        </RouterLink>
+        </section>
       </div>
 
       <nav v-if="!loading && totalPages > 1" class="pager" aria-label="分页">
@@ -564,34 +643,124 @@ onBeforeUnmount(() => {
 .ni-list {
   border-top: 1px solid var(--border);
 }
+.folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+.folder-group {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.folder-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, rgba(255, 253, 250, 0.92), rgba(255, 253, 250, 0.48));
+  border-bottom: 1px solid var(--border);
+}
+.fh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--accent-soft);
+  background: rgba(217, 87, 26, 0.07);
+}
+.fh-path {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.fh-crumb {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.fh-crumb.root {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.fh-crumb.leaf:not(.root) {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.fh-slash {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+.fh-range {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+.fh-count {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(126, 84, 46, 0.06);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.folder-notes {
+  display: flex;
+  flex-direction: column;
+}
 .note-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 24px;
-  gap: 4px 12px;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  gap: 4px 10px;
   align-items: start;
-  padding: 17px 8px 17px 2px;
+  padding: 14px 16px 14px 18px;
+  border-left: 2px solid transparent;
   border-bottom: 1px solid var(--border);
   color: inherit;
   text-decoration: none;
-  transition: background 0.18s var(--ease);
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.folder-notes .note-row:last-child {
+  border-bottom: 0;
 }
 .note-row:hover {
-  background: rgba(255, 253, 250, 0.6);
+  background: rgba(255, 253, 250, 0.72);
+  border-left-color: rgba(217, 87, 26, 0.45);
 }
-.nr-num {
+.nr-file {
+  display: inline-flex;
   padding-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+  color: var(--accent-soft);
+  opacity: 0.5;
+  transition: opacity 0.18s var(--ease);
+}
+.note-row:hover .nr-file {
+  opacity: 1;
 }
 .nr-main {
   min-width: 0;
 }
 .nr-title {
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text);
@@ -602,7 +771,7 @@ onBeforeUnmount(() => {
   color: var(--accent-cream);
 }
 .nr-summary {
-  margin: 0 0 8px;
+  margin: 0 0 7px;
   font-size: 13px;
   line-height: 1.7;
   color: var(--text-dim);
@@ -620,9 +789,6 @@ onBeforeUnmount(() => {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
-.nr-topic {
-  color: var(--accent-soft);
-}
 .nr-dot {
   opacity: 0.55;
 }
@@ -638,7 +804,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 24px;
   height: 24px;
-  margin-top: 1px;
+  margin-top: 0;
   border-radius: 50%;
   color: var(--text-muted);
   opacity: 0.55;
@@ -745,20 +911,26 @@ onBeforeUnmount(() => {
   .ni-search {
     width: 100%;
   }
+  .folder-head {
+    padding: 11px 13px;
+  }
+  .fh-count,
+  .fh-range {
+    margin-left: auto;
+  }
+  .fh-range + .fh-count {
+    margin-left: 0;
+  }
   .note-row {
-    grid-template-columns: 24px minmax(0, 1fr) 20px;
+    grid-template-columns: 18px minmax(0, 1fr);
     gap: 4px 8px;
-    padding-top: 15px;
-    padding-bottom: 15px;
+    padding: 13px 12px 13px 14px;
   }
   .nr-title {
     font-size: 16px;
   }
   .nr-go {
     display: none;
-  }
-  .note-row {
-    grid-template-columns: 24px minmax(0, 1fr);
   }
 }
 </style>
