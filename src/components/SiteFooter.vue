@@ -8,13 +8,13 @@
 
 <style scoped>
 .site-footer {
-  margin-top: 48px;
+  margin-top: 16px;
   border-top: 1px solid var(--border);
 }
 .sf-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 22px clamp(16px, 3vw, 40px) 28px;
+  padding: 10px clamp(16px, 3vw, 40px) 12px;
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.7;
