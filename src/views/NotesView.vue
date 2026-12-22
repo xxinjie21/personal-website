@@ -1,13 +1,15 @@
 <script setup>
 // 阶段 3：三栏阅读视图 —— 左文件树 / 中多标签正文 / 右大纲 + 反向链接。
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import manifest from '../data/site-manifest.json'
 import NoteTree from '../components/NoteTree.vue'
 // 正文渲染器（KaTeX + marked）单独成块：目录树先出来，正文模块随后到
 const NoteReader = defineAsyncComponent(() => import('../components/NoteReader.vue'))
 import Icon from '../components/Icon.vue'
 import { slugifyHeading } from '../lib/slug.js'
+import { registerPageMeta } from '../lib/page-meta.js'
+import { sortForPager } from '../lib/notes.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -59,22 +61,13 @@ const cache = new Map()
 const fetching = new Map()
 let loadToken = 0
 
-// 首屏定位：路由带的笔记 → 上次打开 → 第一篇，同步算好再渲染，文件树就不会先全展开再收
+// 阅读页只认路由里的 slug：不做“自动打开上次/第一篇”的静默兜底
+const routeSlug = computed(() => String(route.params.slug || ''))
+const missingSlug = computed(() => Boolean(routeSlug.value) && !noteBySlug.has(routeSlug.value))
+
 function pickInitialSlug() {
-  const fromQuery = String(route.query.note || '')
-  if (fromQuery && noteBySlug.has(fromQuery)) return fromQuery
-  const dir = String(route.query.dir || '')
-  if (dir) {
-    const inDir = notes.find((n) => n.rel === dir || n.rel.startsWith(`${dir}/`))
-    if (inDir) return inDir.slug
-  }
-  const last = readLast()
-  if (last) return last
-  const first =
-    notes.find((n) => n.rel.includes('00-考研总览')) ||
-    notes.find((n) => n.rel.startsWith('考研/')) ||
-    notes[0]
-  return first ? first.slug : ''
+  const slug = routeSlug.value
+  return slug && noteBySlug.has(slug) ? slug : ''
 }
 
 const initialSlug = pickInitialSlug()
@@ -155,27 +148,62 @@ async function loadNote(slug) {
   }
 }
 
-// 记住最后打开的一篇，下次只认它（站点不存阅读数据，只留这一条定位键）
-const LAST_KEY = 'notes:last'
-
-function rememberLast(slug) {
-  try {
-    localStorage.setItem(LAST_KEY, slug)
-  } catch {
-    /* 隐私模式忽略 */
+function readerQuery() {
+  const query = {}
+  for (const key of ['topic', 'q', 'sort', 'dir']) {
+    const v = route.query[key]
+    if (typeof v === 'string' && v) query[key] = v
   }
+  return query
 }
 
-function readLast() {
-  try {
-    const s = localStorage.getItem(LAST_KEY) || ''
-    return noteBySlug.has(s) ? s : ''
-  } catch {
-    return ''
+function indexQuery() {
+  const query = {}
+  for (const key of ['topic', 'q', 'sort']) {
+    const v = route.query[key]
+    if (typeof v === 'string' && v) query[key] = v
   }
+  return query
 }
 
-// 每个标签页各记各的阅读位置：切走时存下，切回来贴回原位
+function noteHref(slug) {
+  return router.resolve({ name: 'note-reader', params: { slug } }).href
+}
+
+function openNote(slug, { addTab = true } = {}) {
+  if (!slug || !noteBySlug.has(slug)) return
+  if (addTab && !tabs.value.includes(slug)) {
+    tabs.value = [...tabs.value, slug].slice(-8)
+  }
+  const prev = activeSlug.value
+  const switching = prev !== slug
+  // 必须赶在 loadNote 换掉正文前，把上一篇的位置存准
+  if (switching) saveScroll(prev)
+  activeSlug.value = slug
+  router.replace({ name: 'note-reader', params: { slug }, query: readerQuery() })
+  loadNote(slug)
+  if (switching) restoreScroll(slug)
+  // 手机上目录是浮层：选完就收起来，把正文让出来
+  if (narrowScreen()) leftOpen.value = false
+}
+
+function leaveReader() {
+  activeSlug.value = ''
+  loaded.value = null
+  loading.value = false
+  router.push({ path: '/notes', query: indexQuery() })
+}
+
+function closeTab(slug) {
+  const idx = tabs.value.indexOf(slug)
+  tabs.value = tabs.value.filter((s) => s !== slug)
+  scrollMemory.delete(slug)
+  if (activeSlug.value === slug) {
+    const next = tabs.value[Math.max(0, idx - 1)]
+    if (next) openNote(next, { addTab: false })
+    else leaveReader()
+  }
+}
 // 滚动发生在正文自己的容器 .reader 上，不是 window
 const scrollMemory = new Map()
 
@@ -414,39 +442,6 @@ function restoreScroll(slug) {
   hardTimer = setTimeout(finish, 12000)
 }
 
-function openNote(slug, { addTab = true } = {}) {
-  if (!slug || !noteBySlug.has(slug)) return
-  if (addTab && !tabs.value.includes(slug)) {
-    tabs.value = [...tabs.value, slug].slice(-8)
-  }
-  const prev = activeSlug.value
-  const switching = prev !== slug
-  // 必须赶在 loadNote 换掉正文前，把上一篇的位置存准
-  if (switching) saveScroll(prev)
-  activeSlug.value = slug
-  rememberLast(slug)
-  router.replace({ query: { ...route.query, note: slug } })
-  loadNote(slug)
-  if (switching) restoreScroll(slug)
-  // 手机上目录是浮层：选完就收起来，把正文让出来
-  if (narrowScreen()) leftOpen.value = false
-}
-
-function closeTab(slug) {
-  const idx = tabs.value.indexOf(slug)
-  tabs.value = tabs.value.filter((s) => s !== slug)
-  scrollMemory.delete(slug)
-  if (activeSlug.value === slug) {
-    const next = tabs.value[Math.max(0, idx - 1)]
-    if (next) openNote(next, { addTab: false })
-    else {
-      activeSlug.value = ''
-      loaded.value = null
-      router.replace({ query: { ...route.query, note: undefined } })
-    }
-  }
-}
-
 // 标签页右键菜单：关闭 / 关闭其他 / 关闭全部 / 复制链接 / 打开新窗口
 const tabMenu = ref(null)
 const MENU_W = 172
@@ -474,16 +469,18 @@ function menuCloseOthers() {
 function menuCloseAll() {
   closeMenu()
   tabs.value = []
-  activeSlug.value = ''
-  loaded.value = null
-  router.replace({ query: { ...route.query, note: undefined } })
+  leaveReader()
+}
+
+function absoluteNoteUrl(slug) {
+  return new URL(noteHref(slug), location.origin).href
 }
 
 async function menuCopyLink() {
   const slug = tabMenu.value?.slug
   closeMenu()
   if (!slug) return
-  const url = `${location.origin}/notes?note=${encodeURIComponent(slug)}`
+  const url = absoluteNoteUrl(slug)
   try {
     await navigator.clipboard.writeText(url)
     toast.value = '链接已复制'
@@ -496,8 +493,7 @@ function menuOpenWindow() {
   const slug = tabMenu.value?.slug
   closeMenu()
   if (!slug) return
-  const url = `${location.origin}/notes?note=${encodeURIComponent(slug)}`
-  window.open(url, '_blank', 'noopener')
+  window.open(absoluteNoteUrl(slug), '_blank', 'noopener')
 }
 
 const toast = ref('')
@@ -532,14 +528,11 @@ function menuKey(e) {
   if (e.key === 'Escape') closeMenu()
 }
 
-// 双链跳转：未解析到的目标给出提示而不是崩溃
+// 双链跳转：未解析到的目标只给提示，不在公开站点里提供“新建”入口
 function followLink(target) {
   const slug = resolveTarget(target)
   if (slug) return openNote(slug)
-  const base = (target || '').split('/').pop()
-  if (window.confirm(`「${base}」这篇笔记还不存在，去新建吗？`)) {
-    console.log('[notes] todo: create', target)
-  }
+  toast.value = '这篇笔记不在站点内'
 }
 
 // 大纲：按标题的编号语义重排层级，去掉书名重复项与“✅/❌/方式一”这类注脚噪声
@@ -957,22 +950,21 @@ function onKey(e) {
   }
 }
 
-// 上一篇 / 下一篇：按左栏清单顺序走，读完一章不用回目录点
-const noteIndex = computed(() => notes.findIndex((n) => n.slug === activeSlug.value))
-const prevNote = computed(() => (noteIndex.value > 0 ? notes[noteIndex.value - 1] : null))
+// 上一篇 / 下一篇：按相对路径稳定排序，读完一章不用回目录点
+const pagerNotes = computed(() => sortForPager(notes))
+const noteIndex = computed(() => pagerNotes.value.findIndex((n) => n.slug === activeSlug.value))
+const prevNote = computed(() => (noteIndex.value > 0 ? pagerNotes.value[noteIndex.value - 1] : null))
 const nextNote = computed(() =>
-  noteIndex.value > -1 && noteIndex.value < notes.length - 1 ? notes[noteIndex.value + 1] : null
+  noteIndex.value > -1 && noteIndex.value < pagerNotes.value.length - 1
+    ? pagerNotes.value[noteIndex.value + 1]
+    : null
 )
 
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
   setTimeout(trackHeading, 400)
   // 定位已在 setup 阶段完成，这里只把正文补上，避免再触发一次目录折叠
-  if (activeSlug.value) {
-    loadNote(activeSlug.value)
-    rememberLast(activeSlug.value)
-    if (!route.query.note) router.replace({ query: { ...route.query, note: activeSlug.value } })
-  }
+  if (activeSlug.value) loadNote(activeSlug.value)
 })
 
 onBeforeUnmount(() => {
@@ -987,12 +979,40 @@ onBeforeUnmount(() => {
   clearTimeout(outlineTick)
 })
 
+// 动态标题与 meta：阅读页跟随当前笔记
 watch(
-  () => route.query.note,
-  (slug) => {
-    if (slug && slug !== activeSlug.value) openNote(String(slug))
-  }
+  [loaded, activeSlug, routeSlug, missingSlug],
+  () => {
+    if (missingSlug.value) {
+      registerPageMeta(`/notes/${routeSlug.value}`, '笔记不存在 · 笔记库', '这篇笔记可能改名了，或者不在站点里。')
+      return
+    }
+    const slug = activeSlug.value
+    if (!slug) return
+    const entry = noteBySlug.get(slug)
+    const title = loaded.value?.slug === slug ? loaded.value.title : entry?.title || slug
+    registerPageMeta(`/notes/${slug}`, title, entry?.summary || '')
+  },
+  { immediate: true }
 )
+
+// 路由里的 slug 变化（浏览器前进后退 / 直接打开分享链接）
+watch(routeSlug, (slug) => {
+  if (!slug) {
+    activeSlug.value = ''
+    loaded.value = null
+    loading.value = false
+    return
+  }
+  if (!noteBySlug.has(slug)) {
+    activeSlug.value = ''
+    loaded.value = null
+    loading.value = false
+    tabs.value = []
+    return
+  }
+  if (slug !== activeSlug.value) openNote(slug)
+})
 </script>
 
 <template>
@@ -1109,6 +1129,7 @@ watch(
       </div>
 
       <NoteReader
+        v-if="!missingSlug"
         :note="loaded"
         :loading="loading"
         :highlight="keyword"
@@ -1120,6 +1141,15 @@ watch(
         @rendered="onRendered"
         @prefetch="prefetchNote"
       />
+      <div v-else class="reader-missing">
+        <p class="rm-code">404 / NOTE</p>
+        <h2>这篇笔记还没长出来</h2>
+        <p class="rm-text">可能改名了，或者还在路上。</p>
+        <div class="rm-actions">
+          <RouterLink to="/notes" class="btn btn-primary">返回笔记库</RouterLink>
+          <RouterLink to="/" class="btn">回首页</RouterLink>
+        </div>
+      </div>
     </main>
 
     <div
@@ -1325,12 +1355,12 @@ watch(
   opacity: 1;
 }
 
-/* 可收起的栏：宽度动画收放，拖动时关掉过渡跟手 */
+/* 可收起的栏：桌面端立即收放，拖动时跟手；移动端在媒体查询里改用位移过渡 */
 .pane {
   flex: none;
   overflow: hidden;
   min-height: 0;
-  transition: width 0.34s var(--ease), opacity 0.26s var(--ease);
+  transition: opacity 0.18s var(--ease);
 }
 
 .drawer-scrim {
@@ -1531,7 +1561,42 @@ watch(
   min-height: 0;
   flex: 1 1 auto;
   /* 正文区比左右两栏略亮一档，视线自然落在中间；纯色渐变，不增加绘制负担 */
-  background: linear-gradient(180deg, rgba(255, 253, 250, 0.72), rgba(255, 251, 246, 0.55));
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.78), rgba(255, 251, 246, 0.6));
+}
+.reader-missing {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.rm-code {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent-soft);
+}
+.reader-missing h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  color: var(--text);
+}
+.rm-text {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.rm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 .tabs {
   display: flex;
@@ -1636,7 +1701,7 @@ watch(
   flex: 1 1 auto;
   min-height: 0;
   max-height: 2400px;
-  transition: max-height 0.32s var(--ease), opacity 0.24s var(--ease);
+  transition: opacity 0.24s var(--ease);
 }
 .rail-block.collapsed .rail-body {
   flex: 0 0 auto;
@@ -1876,11 +1941,11 @@ watch(
   max-width: 86vw;
   max-height: 82vh;
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel-solid);
   animation: lb-zoom 0.34s var(--ease) both;
 }
 .lightbox-cap {
-  color: #cfd3d8;
+  color: var(--bg);
   font-size: 12px;
   animation: lb-fade 0.34s var(--ease) 0.08s both;
 }
@@ -1952,13 +2017,13 @@ watch(
     will-change: auto;
   }
   .tabbar {
-    background: #fdfaf6;
+    background: var(--panel-solid);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   .tab-menu,
   .lightbox {
-    background: #fffdfa;
+    background: var(--panel-solid);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

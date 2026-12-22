@@ -14,13 +14,14 @@ const props = defineProps({
 })
 const emit = defineEmits(['open', 'lightbox', 'rendered', 'prefetch'])
 
-// 面包屑：rel 里的目录层级拆开，末段去掉 .md
+// 面包屑：只保留 rel 的目录层级（排除文件名，避免与标题重复）
 const crumbs = computed(() => {
   const rel = props.note?.rel || ''
-  return rel
+  const parts = rel
     .replace(/\.md$/i, '')
     .split('/')
     .filter(Boolean)
+  return parts.length > 1 ? parts.slice(0, -1) : []
 })
 // 元信息：词数 / 字符数（与 Obsidian 状态栏同口径） / 阅读时长 / 源文件更新时间
 const wordsText = computed(() => (props.note?.words || 0).toLocaleString('en-US'))
@@ -495,11 +496,11 @@ function onMathKey(e) {
     </div>
     <div v-else-if="!note" class="state">
       <p class="state-title">还没有打开任何笔记</p>
-      <p class="state-hint">从左侧目录选一篇，或在首页图谱里点一个节点。</p>
+      <p class="state-hint">从左侧目录选一篇，或回到笔记库按专题浏览。</p>
     </div>
     <article v-else :key="note.slug" class="article">
       <header class="head">
-        <p class="crumb">
+        <p v-if="crumbs.length" class="crumb">
           <template v-for="(c, i) in crumbs" :key="i">
             <span v-if="i" class="crumb-sep">/</span><span class="crumb-part">{{ c }}</span>
           </template>
@@ -554,7 +555,7 @@ function onMathKey(e) {
   /* 进度条比正文宽 44px，锁死横向滚动，避免底部出现一条假的横向滑条 */
   overflow-x: hidden;
   /* 不要写 scroll-behavior: smooth：它会让长文的每一帧滚动都走插值，鼠标滚轮也变黏 */
-  padding: 0 44px 90px;
+  padding: 0 40px 64px;
   overscroll-behavior: contain;
 }
 /* 阅读进度线：贴住阅读区顶边，随滚动从左往右长 */
@@ -563,8 +564,8 @@ function onMathKey(e) {
   top: 0;
   z-index: 6;
   display: block;
-  width: calc(100% + 88px);
-  margin-left: -44px;
+  width: calc(100% + 80px);
+  margin-left: -40px;
   height: 2px;
   margin-bottom: -2px;
   border-radius: 2px;
@@ -579,7 +580,7 @@ function onMathKey(e) {
   max-width: min(100%, clamp(760px, 58vw, 1080px));
   margin: 0 auto;
   padding-top: 34px;
-  animation: article-in 0.34s var(--ease) both;
+  animation: article-in 0.28s var(--ease);
 }
 @keyframes article-in {
   from {
@@ -729,8 +730,8 @@ function onMathKey(e) {
   display: flex;
   align-items: stretch;
   gap: 10px;
-  margin: 46px 0 8px;
-  padding-top: 18px;
+  margin: 36px 0 8px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 .pager-gap {
@@ -754,9 +755,9 @@ function onMathKey(e) {
   text-align: right;
 }
 .pager-btn:hover {
-  background: #fffdfa;
+  background: var(--bg-panel);
   border-color: rgba(217, 87, 26, 0.32);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 .pager-dir {
   font-size: 10.5px;

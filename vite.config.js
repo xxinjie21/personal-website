@@ -2,14 +2,18 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 // 自定义页源码放在仓库根的 custom-pages/，Vite dev 会把 /custom-pages/xxx 按 .html 回落直接吐出源文件，
-// 于是前端路由 /custom-pages/<slug> 被抢占。这里在 dev 里把这类请求改写回 SPA 入口。
+// 于是前端旧路由 /custom-pages/<slug> 被抢占。这里在 dev 里把这类请求改写回 SPA 入口。
+// 新工具页的公开地址是 /tools，不再是 /custom-pages；静态副本仍由 parse 输出到 public/pagedocs/。
 const spaFallbackForRoutes = {
   name: 'spa-route-guard',
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       const url = req.url || ''
-      if (url.startsWith('/custom-pages/') && !url.endsWith('.html')) {
+      if (
+        (url === '/custom-pages' || url.startsWith('/custom-pages/')) &&
+        !url.endsWith('.html')
+      ) {
         req.url = '/'
       }
       next()

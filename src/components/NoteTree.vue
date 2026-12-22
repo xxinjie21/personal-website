@@ -82,9 +82,13 @@ function buildTree(list) {
 const filtered = computed(() => {
   const kw = props.keyword.trim().toLowerCase()
   if (!kw) return props.notes
-  return props.notes.filter(
-    (n) => n.title.toLowerCase().includes(kw) || n.rel.toLowerCase().includes(kw)
-  )
+  const tokens = kw.split(/\s+/).filter(Boolean)
+  return props.notes.filter((n) => {
+    const text = [n.title || '', n.rel || '', ...(n.tags || []), ...(n.aliases || [])]
+      .join(' ')
+      .toLowerCase()
+    return tokens.every((t) => text.includes(t))
+  })
 })
 
 const tree = computed(() => buildTree(filtered.value))

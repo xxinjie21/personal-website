@@ -46,7 +46,7 @@ function splitInlineArray(raw) {
 }
 
 function parseFrontmatter(text) {
-  const fm = { tags: [], aliases: [] }
+  const fm = { tags: [], aliases: [], summary: '' }
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
   if (!m) return fm
   let currentKey = null
@@ -162,6 +162,7 @@ function parseNotes() {
       rel,
       file,
       title,
+      summary: fm.summary || '',
       tags,
       aliases: fm.aliases || [],
       links,
@@ -174,6 +175,9 @@ function parseNotes() {
       content: body.replace(/^\s+/, ''),
     })
   }
+
+  // 清单顺序稳定：页面展示再按 mtime 排序，翻页按 rel 顺序
+  notes.sort((a, b) => a.rel.localeCompare(b.rel, 'zh-CN'))
 
   return { notes, edges, tags: [...tagMap.entries()].map(([name, count]) => ({ name, count })) }
 }

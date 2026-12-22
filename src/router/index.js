@@ -1,12 +1,36 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { applyRouteMeta } from '../lib/page-meta'
+import { findTopicByDir } from '../config/topics.js'
 
-// 页面按需加载：首页的 three.js 不再跟着首屏一起下载，进哪个页面才拉哪个页面的代码
+// 页面按需加载：进哪个页面才拉哪个页面的代码
 const loaders = {
   home: () => import('../views/HomeView.vue'),
-  notes: () => import('../views/NotesView.vue'),
-  'custom-pages': () => import('../views/CustomPagesView.vue'),
+  'notes-index': () => import('../views/NotesIndexView.vue'),
+  'notes-reader': () => import('../views/NotesView.vue'),
+  tools: () => import('../views/ToolsView.vue'),
   'not-found': () => import('../views/NotFoundView.vue'),
+}
+
+// 旧 /notes?note=slug 链接、旧 ?dir= 目录链接统一跳到新地址
+function legacyNotesRedirect(to) {
+  const query = { ...to.query }
+  const noteSlug = typeof query.note === 'string' ? query.note : ''
+  const dir = typeof query.dir === 'string' ? query.dir : ''
+  delete query.note
+  delete query.dir
+  const keep = {}
+  for (const key of ['topic', 'q', 'sort']) {
+    if (typeof query[key] === 'string' && query[key]) keep[key] = query[key]
+  }
+  if (noteSlug) {
+    return { name: 'note-reader', params: { slug: noteSlug }, query: keep }
+  }
+  if (dir) {
+    const topic = findTopicByDir(dir)
+    if (topic) keep.topic = topic.slug
+    return { path: '/notes', query: keep }
+  }
+  return true
 }
 
 const routes = [
@@ -16,25 +40,46 @@ const routes = [
     component: loaders.home,
     meta: {
       title: 'XXJ',
-      description: 'XXJ 的个人知识站点：Obsidian 笔记阅读、章节大纲与自制小工具。',
+      description: 'XXJ 的公开笔记：AI 应用开发、考研、开发、课程与操作系统，按专题整理。',
     },
   },
   {
     path: '/notes',
-    name: 'notes',
-    component: loaders.notes,
+    name: 'notes-index',
+    component: loaders['notes-index'],
+    beforeEnter: legacyNotesRedirect,
     meta: {
       title: '笔记库',
-      description: 'XXJ 的 Obsidian 笔记库，支持目录、多标签阅读与章节大纲。',
+      description: '按专题、标签和关键词浏览 XXJ 的公开 Obsidian 笔记。',
     },
   },
   {
-    path: '/custom-pages/:page?',
-    name: 'custom-pages',
-    component: loaders['custom-pages'],
+    path: '/notes/:slug',
+    name: 'note-reader',
+    component: loaders['notes-reader'],
     meta: {
-      title: '自定义页',
-      description: 'XXJ 的自定义页面：把常用的小工具收在一处，打开即用。',
+      title: '笔记阅读',
+      description: '阅读 XXJ 的公开笔记，带目录、章节大纲、双链与反链。',
+    },
+  },
+  {
+    path: '/tools/:slug?',
+    name: 'tools',
+    component: loaders.tools,
+    meta: {
+      title: '小工具',
+      description: 'XXJ 的公开小工具：考研英语单词与长难句。',
+    },
+  },
+  // 旧自定义页地址兼容
+  {
+    path: '/custom-pages/:page?',
+    redirect: (to) => {
+      const page = typeof to.params.page === 'string' ? to.params.page : ''
+      if (!page || page === 'design-refs') {
+        return { path: '/tools', query: to.query }
+      }
+      return { name: 'tools', params: { slug: page }, query: to.query }
     },
   },
   {
@@ -63,18 +108,18 @@ router.afterEach((to) => {
   applyRouteMeta(to)
 })
 
-// 预取：鼠标移到导航上 / 浏览器空闲时先把目标页的代码拉下来，
-// 真正点进去时模块已在内存里，切换不再等网络
+// 预取：鼠标移到导航上 / 浏览器空闲时先把目标页的代码拉下来
 const prefetched = new Set()
-// 页面里还有按需加载的大模块（KaTeX + marked），跟着页面一起预热
+// 阅读页还依赖按需加载的正文渲染器（KaTeX + marked）
 const warmers = {
-  notes: () => import('../components/NoteReader.vue'),
+  'notes-reader': () => import('../components/NoteReader.vue'),
 }
 export function prefetchRoute(to) {
   const target = typeof to === 'string' ? router.resolve(to) : to
   const name = target.name || (target.matched[0] && target.matched[0].name)
   const load = name && loaders[name]
-  if (!load || prefetched.has(name)) return Promise.resolve()
+  if (!load) return Promise.resolve()
+  if (prefetched.has(name)) return warmers[name] ? Promise.resolve(warmers[name]()) : Promise.resolve()
   prefetched.add(name)
   return load()
     .then(() => (warmers[name] ? warmers[name]() : null))
@@ -83,7 +128,7 @@ export function prefetchRoute(to) {
     })
 }
 
-// 页面转场：用 View Transitions 让旧页淡出、新页上浮，替掉原来 out-in 的空白间隔
+// 页面转场：用 View Transitions 让旧页淡出、新页上浮
 // 浏览器不支持时不做转场，直接切换
 const canViewTransition = typeof document.startViewTransition === 'function'
 
@@ -99,7 +144,7 @@ if (canViewTransition) {
       running = true
       setLoading(true)
       try {
-        // 先等目标页代码到位，再开始转场：旧页面在等待期间仍可交互，不会僵在那里
+        // 先等目标页代码到位，再开始转场：旧页面在等待期间仍可交互
         await prefetchRoute(target)
         setLoading(false)
         const vt = document.startViewTransition(() => original(to, ...rest))
@@ -111,8 +156,7 @@ if (canViewTransition) {
     }
   }
 
-  // 浏览器后退 / 前进走的是 popstate，不经过 push/replace：这里补一次转场，
-  // 先抓旧页快照，等 Vue 渲染完新页面（下一个任务）再抓新页
+  // 浏览器后退 / 前进走的是 popstate，不经过 push/replace：这里补一次转场
   window.addEventListener('popstate', () => {
     if (running) return
     running = true
@@ -129,15 +173,14 @@ if (canViewTransition) {
   }, true)
 }
 
-// 首屏稳定 + 星盘画完后再预热其它页面：别在首屏就跟 Three.js 抢网络和主线程
+// 首屏稳定后再预热其它页面：别在首屏就跟首屏图片、脚本抢网络和主线程
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
 setTimeout(() => {
   idle(() => {
-    // 自定义页在 iframe 里加载独立文档，别在它访问期间再拉笔记库的大块代码抢带宽；
-    // 按回调真正执行时的路由判断，也覆盖「停留期间切到自定义页」的情况
-    if (router.currentRoute.value.path.startsWith('/custom-pages')) return
+    const path = router.currentRoute.value.path
+    if (path.startsWith('/tools')) return
     prefetchRoute('/notes')
-    prefetchRoute('/custom-pages')
+    prefetchRoute('/tools')
   })
 }, 1800)
 
