@@ -288,6 +288,7 @@
 }
 .markdown th,
 .markdown td {
+  height: 42px;
   border: 1px solid var(--border);
   padding: 7px 10px;
   text-align: left;
