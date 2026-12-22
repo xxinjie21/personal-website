@@ -1,25 +1,21 @@
 <template>
   <footer class="site-footer">
-    <div class="sf-inner">
-      <p>来自 XXJ 的 Obsidian 个人笔记 · <a href="https://github.com/xxinjie21/personal-website" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    </div>
+    <p>来自 XXJ 的 Obsidian 个人笔记 · <a href="https://github.com/xxinjie21/personal-website" target="_blank" rel="noopener noreferrer">GitHub</a></p>
   </footer>
 </template>
 
 <style scoped>
 .site-footer {
-  margin-top: 16px;
-  border-top: 1px solid var(--border);
-}
-.sf-inner {
+  width: 100%;
   max-width: 1440px;
-  margin: 0 auto;
-  padding: 10px clamp(16px, 3vw, 40px) 12px;
+  box-sizing: border-box;
+  margin: 12px auto 0;
+  padding: 6px clamp(16px, 3vw, 40px) 8px;
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.7;
 }
-.sf-inner p {
+.site-footer p {
   margin: 0;
 }
 .site-footer a {
