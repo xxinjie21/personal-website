@@ -266,20 +266,10 @@
     top: 6px;
     right: 6px;
     box-sizing: border-box;
-    min-width: 76px;
-    min-height: 36px;
-    padding: 0 12px;
+    min-width: 80px;
+    min-height: 40px;
+    padding: 0 14px;
     font-size: 12.5px;
-  }
-}
-
-/* 手机：图注字号收一档到可读范围 */
-@media (max-width: 640px) {
-  .markdown figcaption {
-    font-size: 12px;
-  }
-  .markdown table {
-    font-size: 13px;
   }
 }
 
@@ -304,6 +294,26 @@
 .markdown th {
   background: var(--bg-elevated);
   font-weight: 600;
+}
+
+/* 手机：图注字号收一档到可读范围；表头不拆字，多列表格横向滑动 */
+@media (max-width: 640px) {
+  .markdown figcaption {
+    font-size: 12px;
+  }
+  .markdown table {
+    font-size: 13px;
+  }
+  .markdown th {
+    white-space: nowrap;
+  }
+  .markdown table:has(tr > :nth-child(3)) {
+    min-width: 540px;
+  }
+  .markdown .table-wrap {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* 双链与图片 */

@@ -425,8 +425,28 @@ onMounted(async () => {
 }
 
 @media (max-width: 760px) {
+  .tools-inner {
+    padding-top: 24px;
+  }
+  .tools-head {
+    margin-bottom: 20px;
+  }
   .tool-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-card {
+    padding: 12px;
+  }
+  .tc-body {
+    padding: 14px 2px 2px;
+  }
+  .tool-open {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+  .tools-more {
+    margin-top: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

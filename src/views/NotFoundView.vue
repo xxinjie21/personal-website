@@ -184,10 +184,28 @@ function goSearch() {
     padding-top: 26px;
   }
   .nf-art {
-    width: min(100%, 320px);
+    width: min(100%, 300px);
+    margin-bottom: 14px;
   }
   .not-found h1 {
     font-size: 34px;
+  }
+  .nf-hint {
+    font-size: 14px;
+  }
+  .nf-search {
+    height: 48px;
+  }
+  .nf-search input {
+    font-size: 16px;
+  }
+  .nf-search button[type="submit"],
+  .nf-clear {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .nf-actions .btn {
+    min-height: 44px;
   }
 }
 </style>

@@ -164,25 +164,43 @@ function isActive(to) {
   color: var(--text);
   background: rgba(126, 84, 46, 0.07);
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .sh-inner {
-    gap: 10px;
+    gap: 8px;
+  }
+  .brand {
+    min-height: 44px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-name {
+    font-size: 14px;
   }
   .nav {
     margin-left: 0;
     gap: 0;
   }
   .nav-link {
-    padding: 0 8px;
-    font-size: 12.5px;
+    min-height: 44px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .ghost-btn {
+    width: 44px;
+    height: 44px;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 320px) {
   .brand-name {
     display: none;
   }
   .sh-inner {
-    gap: 6px;
+    gap: 4px;
+  }
+  .nav-link {
+    padding: 0 7px;
   }
 }
 </style>

@@ -928,20 +928,56 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
+  .ni-inner {
+    padding-top: 22px;
+  }
   .ni-head {
     align-items: stretch;
     flex-direction: column;
     gap: 14px;
+    margin-bottom: 18px;
   }
   .ni-search {
     width: 100%;
+    height: 44px;
+  }
+  .ni-search input {
+    font-size: 16px;
+  }
+  .ni-clear {
+    width: 32px;
+    height: 32px;
+  }
+  .topic-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+    padding: 2px 0 8px;
+    margin-bottom: 8px;
+  }
+  .topic-bar .chip {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 13px;
   }
   .result-bar {
     align-items: flex-start;
+    padding: 10px 0;
   }
   .result-tools {
     width: 100%;
+    align-items: center;
     justify-content: space-between;
+  }
+  .sort-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .tree-toggle {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 12.5px;
   }
   .tree-folder {
     gap: 6px;
@@ -951,7 +987,7 @@ onBeforeUnmount(() => {
     min-height: 48px;
   }
   .tree-folder.branch {
-    min-height: 38px;
+    min-height: 44px;
   }
   .tf-chevron {
     width: 14px;
@@ -969,12 +1005,12 @@ onBeforeUnmount(() => {
     font-size: 16px;
   }
   .tf-name {
-    font-size: 13px;
+    font-size: 14px;
   }
   .note-row {
     grid-template-columns: 18px minmax(0, 1fr);
     gap: 4px 8px;
-    padding: 12px 12px 12px calc(24px + var(--depth, 1) * 10px);
+    padding: 13px 12px 13px calc(24px + var(--depth, 1) * 10px);
   }
   .nr-title {
     font-size: 16px;

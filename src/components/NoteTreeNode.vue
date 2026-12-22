@@ -250,8 +250,8 @@ export default { name: 'NoteTreeNode' }
 @media (max-width: 900px) {
   .dir,
   .file {
-    min-height: 40px;
-    padding: 8px 8px 8px 0;
+    min-height: 44px;
+    padding: 9px 8px 9px 0;
     font-size: 14px;
   }
   .dir.d1 .dir-name {

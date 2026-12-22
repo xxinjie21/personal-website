@@ -2061,7 +2061,7 @@ watch(routeSlug, (slug) => {
   .tab-close::after {
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: -9px;
   }
   .pane-toggle {
     min-width: 40px;
@@ -2083,7 +2083,7 @@ watch(routeSlug, (slug) => {
   }
   /* 抽屉里的目录/大纲/链接项统一拉到 40px 左右，手指点得中 */
   .rail-head {
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 4px;
     margin-bottom: 4px;
     font-size: 13px;
@@ -2099,16 +2099,16 @@ watch(routeSlug, (slug) => {
     font-size: 13px;
   }
   .outline-caret {
-    width: 24px;
-    height: 36px;
-    margin: -6px 0 -6px -6px;
+    width: 40px;
+    height: 40px;
+    margin: -10px -8px -10px -10px;
   }
   .outline-text {
     padding-top: 0;
   }
   .link {
-    min-height: 40px;
-    padding: 8px 6px;
+    min-height: 44px;
+    padding: 9px 6px;
     font-size: 13px;
     line-height: 1.45;
     white-space: normal;

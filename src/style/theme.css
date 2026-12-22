@@ -621,7 +621,7 @@ html.nav-loading::after {
 @media (max-width: 900px) {
   :root {
     /* 手机/平板顶栏留够 40px 以上的可点高度，仍保持紧凑 */
-    --nav-height: 44px;
+    --nav-height: 48px;
   }
   /* 移动端：根背景固定会拖慢触摸滚动，改回随内容 */
   html {

@@ -442,11 +442,13 @@ onBeforeUnmount(() => {
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 28px;
+    padding-top: 18px;
+    padding-bottom: 22px;
   }
   .hero-art {
     order: -1;
-    max-width: 520px;
+    max-width: 480px;
+    margin: 0 auto;
   }
   .home-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -459,8 +461,27 @@ onBeforeUnmount(() => {
   .hero h1 {
     font-size: 36px;
   }
+  .hero-note {
+    font-size: 12.5px;
+  }
   .home-search {
-    height: 46px;
+    height: 48px;
+  }
+  .home-search input {
+    font-size: 16px;
+  }
+  .hs-submit {
+    width: 40px;
+    height: 40px;
+  }
+  .hs-clear {
+    width: 32px;
+    height: 32px;
+  }
+  .section-link {
+    min-height: 40px;
+    padding: 0 4px;
+    margin: -10px -4px;
   }
 }
 </style>
