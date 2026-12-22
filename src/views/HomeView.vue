@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
-  padding: clamp(34px, 5vw, 68px) 0 clamp(26px, 3.5vw, 44px);
+  padding: clamp(26px, 3.8vw, 52px) 0 clamp(8px, 1.4vw, 18px);
 }
 .eyebrow {
   display: block;
