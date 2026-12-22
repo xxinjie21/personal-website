@@ -137,10 +137,40 @@ const allFolderPaths = computed(() => {
 })
 const anyCollapsed = computed(() => collapsed.value.size > 0)
 
-function toggleFolder(path) {
+function collapseSubtree(node, set) {
+  node.children.forEach((child) => {
+    set.add(child.path)
+    collapseSubtree(child, set)
+  })
+}
+
+// 默认态：全部视图默认收起所有专题；选中专题时展开专题根目录，只展示二级文件夹
+function defaultCollapsedSet() {
+  const next = new Set(allFolderPaths.value)
+  if (q.value.trim()) return new Set()
+  if (topicSlug.value) {
+    const root = folderTree.value[0]
+    if (root) next.delete(root.path)
+  }
+  return next
+}
+
+function resetCollapsed() {
+  collapsed.value = defaultCollapsedSet()
+}
+
+function toggleFolder(node) {
+  const isOpen = !collapsed.value.has(node.path)
   const next = new Set(collapsed.value)
-  if (next.has(path)) next.delete(path)
-  else next.add(path)
+  if (isOpen) {
+    next.add(node.path)
+  } else if (node.depth === 0) {
+    // 点开专题时统一回到“仅展示二级文件夹”的状态
+    collapseSubtree(node, next)
+    next.delete(node.path)
+  } else {
+    next.delete(node.path)
+  }
   collapsed.value = next
 }
 
@@ -262,8 +292,8 @@ watch(q, (val) => {
   }, 180)
 })
 
-watch([topicSlug, () => q.value.trim()], () => {
-  collapsed.value = new Set()
+watch([topicSlug, () => q.value.trim(), ready], () => {
+  resetCollapsed()
 })
 
 watch(
@@ -419,7 +449,7 @@ onBeforeUnmount(() => {
             }"
             :style="{ '--depth': row.depth }"
             :aria-expanded="row.open"
-            @click="toggleFolder(row.node.path)"
+            @click="toggleFolder(row.node)"
           >
             <span class="tf-chevron" aria-hidden="true"><Icon name="chevron-right" :size="13" /></span>
             <span class="tf-icon" aria-hidden="true">
