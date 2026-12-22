@@ -78,13 +78,18 @@ html.note-fixed-bg-off {
 }
 
 html,
-body,
-#app {
+body {
   margin: 0;
   padding: 0;
   height: 100%;
   /* clip 不会像 hidden 那样破坏 sticky；根节点兜住任何子元素溢出，三档宽度都不出横向滚动 */
   overflow-x: clip;
+}
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  /* 不给 #app 固定 height:100%，否则 sticky 顶栏会被限制在首屏高度内，滚动后掉出视口 */
 }
 
 body {
