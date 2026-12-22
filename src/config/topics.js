@@ -51,7 +51,7 @@ export function buildTopics(notes) {
       if (subs.length >= 2) {
         topic.description = subs.slice(0, 3).join(' · ') + (subs.length > 3 ? ' 等' : '')
       } else {
-        topic.description = '收录该文件夹下的全部公开笔记。'
+        topic.description = '收录该文件夹下的全部笔记。'
       }
       return topic
     })

@@ -39,7 +39,7 @@ const routes = [
     component: loaders.home,
     meta: {
       title: 'XXJ',
-      description: 'XXJ 的公开笔记：按最外层文件夹自动整理成专题，支持搜索与目录浏览。',
+      description: 'XXJ 的 Obsidian 个人笔记：按最外层文件夹自动整理成专题，支持搜索与目录浏览。',
     },
   },
   {
@@ -49,7 +49,7 @@ const routes = [
     beforeEnter: legacyNotesRedirect,
     meta: {
       title: '笔记库',
-      description: '按专题、标签和关键词浏览 XXJ 的公开 Obsidian 笔记。',
+      description: '按专题、文件夹层级、标签和关键词浏览 XXJ 的 Obsidian 个人笔记。',
     },
   },
   {
@@ -58,7 +58,7 @@ const routes = [
     component: loaders['notes-reader'],
     meta: {
       title: '笔记阅读',
-      description: '阅读 XXJ 的公开笔记，带目录、章节大纲、双链与反链。',
+      description: '阅读 XXJ 的 Obsidian 个人笔记，带目录、章节大纲、双链与反链。',
     },
   },
   {
@@ -87,7 +87,7 @@ const routes = [
     component: loaders['not-found'],
     meta: {
       title: '页面不存在',
-      description: 'XXJ 的个人知识站点：没有找到这个页面。',
+      description: 'XXJ 的 Obsidian 个人笔记站点：没有找到这个页面。',
     },
   },
 ]

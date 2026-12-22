@@ -1,7 +1,7 @@
 <template>
   <footer class="site-footer">
     <div class="sf-inner">
-      <p>来自 Obsidian 的公开笔记 · <a href="https://github.com/xxinjie21/personal-website" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <p>来自 XXJ 的 Obsidian 个人笔记 · <a href="https://github.com/xxinjie21/personal-website" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </div>
   </footer>
 </template>

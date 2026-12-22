@@ -262,8 +262,8 @@ function updateMeta() {
   if (kw) title = `搜索：${kw} · 笔记库`
   if (t) title = kw ? `${t.label} · 搜索：${kw}` : `${t.label} · 笔记库`
   const desc = t
-    ? `${t.label}专题的公开笔记，共 ${notes.value.filter((n) => noteInTopic(n, t)).length} 篇。`
-    : '按文件夹层级、专题、标签与关键词浏览全部公开笔记。'
+    ? `${t.label}专题 · XXJ 的 Obsidian 个人笔记，共 ${notes.value.filter((n) => noteInTopic(n, t)).length} 篇。`
+    : '按文件夹层级、专题、标签与关键词浏览 XXJ 的 Obsidian 个人笔记。'
   registerPageMeta('/notes', title, desc)
 }
 
@@ -334,7 +334,7 @@ onBeforeUnmount(() => {
         <div class="ni-title">
           <p class="eyebrow">NOTES / {{ total }} 篇</p>
           <h1>笔记库</h1>
-          <p class="ni-desc">按文件夹层级与文件名顺序浏览，所有笔记都来自 Obsidian。</p>
+          <p class="ni-desc">按文件夹层级与文件名顺序浏览 XXJ 的 Obsidian 个人笔记。</p>
         </div>
         <div class="ni-search">
           <Icon name="search" :size="15" class="ni-search-icon" />

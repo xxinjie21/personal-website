@@ -64,10 +64,10 @@ onBeforeUnmount(() => {
     <div class="home-inner">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">PUBLIC NOTES / XXJ</p>
-          <h1>公开笔记<span class="h1-dot">.</span></h1>
+          <p class="eyebrow">OBSIDIAN NOTES / XXJ</p>
+          <h1>XXJ 的笔记<span class="h1-dot">.</span></h1>
           <p class="hero-lead">
-            把读过的、写过的、做过的，整理成可以慢慢翻的笔记。
+            XXJ 的 Obsidian 个人笔记：把读过的、写过的、做过的，整理成可以慢慢翻的笔记。
           </p>
 
           <form ref="searchWrap" class="home-search" role="search" @submit.prevent="goSearch">
@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
               <Icon name="arrow-right" :size="16" />
             </button>
           </form>
-          <p class="hero-note">全站笔记都在一个搜索框里，按标题、标签、路径匹配。</p>
+          <p class="hero-note">内容来自 Obsidian 个人笔记，按标题、标签、路径匹配。</p>
         </div>
 
         <figure class="hero-art">
