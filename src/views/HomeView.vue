@@ -284,8 +284,8 @@ onBeforeUnmount(() => {
   width: 100%;
   height: auto;
   object-fit: contain;
-  -webkit-mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, var(--text) 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, var(--text) 52%, transparent 100%);
 }
 
 /* 主体两栏 */

@@ -13,7 +13,6 @@ import {
   sortForIndex,
 } from '../lib/notes.js'
 
-const PAGE_SIZE = 24
 const route = useRoute()
 const router = useRouter()
 
@@ -32,10 +31,7 @@ const topic = computed(() => topics.value.find((t) => t.slug === topicSlug.value
 
 const q = ref(stringQuery(route.query.q))
 const sort = ref(stringQuery(route.query.sort) === 'relevance' ? 'relevance' : 'order')
-const page = computed(() => {
-  const n = parseInt(stringQuery(route.query.page), 10)
-  return Number.isFinite(n) && n > 0 ? n : 1
-})
+const collapsed = ref(new Set())
 
 const searchInput = ref(null)
 let debounceId = null
@@ -76,84 +72,103 @@ const sorted = computed(() => {
   return sortForIndex(list)
 })
 
-// 按笔记所在文件夹分组，组内保持当前排序；组间始终按目录层级顺序
-const folderGroups = computed(() => {
-  const map = new Map()
-  for (const note of sorted.value) {
+// 按真实目录结构建树：同一文件夹内先子文件夹、后直属文件，均保持当前排序
+function buildFolderTree(list) {
+  const virtualRoot = { childrenMap: new Map(), notes: [] }
+  for (const note of list) {
     const rel = String(note.rel || '').replace(/\\/g, '/')
-    const slash = rel.lastIndexOf('/')
-    const dir = slash > 0 ? rel.slice(0, slash) : ''
-    if (!map.has(dir)) {
-      map.set(dir, {
-        dir,
-        parts: dir ? dir.split('/') : ['未分类'],
-        notes: [],
-      })
-    }
-    map.get(dir).notes.push(note)
-  }
-  return [...map.values()].sort((a, b) => comparePaths(a.dir, b.dir))
-})
-
-// 以整组为最小分页单位；超长文件夹内部再按页拆开，避免把目录组切碎
-function paginateGroups(groups, pageSize) {
-  const result = []
-  let current = []
-  let count = 0
-  const flush = () => {
-    if (!current.length) return
-    result.push(current)
-    current = []
-    count = 0
-  }
-
-  for (const group of groups) {
-    const groupTotal = group.notes.length
-    let offset = 0
-    while (offset < groupTotal) {
-      if (count >= pageSize) flush()
-      const room = pageSize - count
-      const remaining = groupTotal - offset
-      if (remaining > room && count > 0) {
-        flush()
-        continue
+    const dirs = rel.split('/').filter(Boolean).slice(0, -1)
+    let cursor = virtualRoot
+    let path = ''
+    for (const name of dirs) {
+      path = path ? `${path}/${name}` : name
+      let child = cursor.childrenMap.get(name)
+      if (!child) {
+        child = { name, path, childrenMap: new Map(), notes: [] }
+        cursor.childrenMap.set(name, child)
       }
-      const take = Math.min(room, remaining)
-      current.push({
-        dir: group.dir,
-        parts: group.parts,
-        notes: group.notes.slice(offset, offset + take),
-        partStart: offset,
-        partTotal: groupTotal,
-      })
-      count += take
-      offset += take
-      if (count >= pageSize) flush()
+      cursor = child
     }
+    cursor.notes.push(note)
   }
-  flush()
-  return result
+
+  const finalize = (node, depth) => {
+    const children = [...node.childrenMap.values()]
+      .map((child) => finalize(child, depth + 1))
+      .sort((a, b) => comparePaths(a.name, b.name))
+    const total = node.notes.length + children.reduce((sum, child) => sum + child.total, 0)
+    return { name: node.name, path: node.path, depth, children, notes: node.notes, total }
+  }
+
+  const roots = [...virtualRoot.childrenMap.values()]
+    .map((child) => finalize(child, 0))
+    .sort((a, b) => comparePaths(a.name, b.name))
+  if (virtualRoot.notes.length) {
+    roots.push({
+      name: '未分类',
+      path: '__uncategorized__',
+      depth: 0,
+      children: [],
+      notes: virtualRoot.notes,
+      total: virtualRoot.notes.length,
+    })
+  }
+  return roots
 }
 
-const total = computed(() => sorted.value.length)
-const pageGroups = computed(() => paginateGroups(folderGroups.value, PAGE_SIZE))
-const totalPages = computed(() => Math.max(1, pageGroups.value.length))
-const safePage = computed(() => Math.min(page.value, totalPages.value))
-const pagedGroups = computed(() => pageGroups.value[safePage.value - 1] || [])
-
-const pages = computed(() => {
-  const tp = totalPages.value
-  const cur = safePage.value
-  if (tp <= 7) return Array.from({ length: tp }, (_, i) => i + 1)
-  const arr = [1]
-  const start = Math.max(2, cur - 1)
-  const end = Math.min(tp - 1, cur + 1)
-  if (start > 2) arr.push('...')
-  for (let i = start; i <= end; i += 1) arr.push(i)
-  if (end < tp - 1) arr.push('...')
-  arr.push(tp)
-  return arr
+const folderTree = computed(() => buildFolderTree(sorted.value))
+const folderCount = computed(() => {
+  let count = 0
+  const walk = (node) => {
+    count += 1
+    node.children.forEach(walk)
+  }
+  folderTree.value.forEach(walk)
+  return count
 })
+const allFolderPaths = computed(() => {
+  const paths = []
+  const walk = (node) => {
+    paths.push(node.path)
+    node.children.forEach(walk)
+  }
+  folderTree.value.forEach(walk)
+  return paths
+})
+const anyCollapsed = computed(() => collapsed.value.size > 0)
+
+function toggleFolder(path) {
+  const next = new Set(collapsed.value)
+  if (next.has(path)) next.delete(path)
+  else next.add(path)
+  collapsed.value = next
+}
+
+function expandAll() {
+  collapsed.value = new Set()
+}
+
+function collapseAll() {
+  collapsed.value = new Set(allFolderPaths.value)
+}
+
+// 展平成可见行，按文件夹层级深度缩进；折叠后隐藏其子树
+const treeRows = computed(() => {
+  const rows = []
+  const walk = (node) => {
+    const open = !collapsed.value.has(node.path)
+    rows.push({ type: 'folder', key: `folder:${node.path}`, node, depth: node.depth, open })
+    if (!open) return
+    node.children.forEach(walk)
+    node.notes.forEach((note) => {
+      rows.push({ type: 'note', key: `note:${note.slug}`, note, depth: node.depth + 1 })
+    })
+  }
+  folderTree.value.forEach(walk)
+  return rows
+})
+
+const total = computed(() => sorted.value.length)
 
 function wordCount(note) {
   return Number(note.words || 0).toLocaleString('en-US')
@@ -164,14 +179,12 @@ function buildQuery(overrides = {}) {
     topic: topicSlug.value,
     q: q.value.trim(),
     sort: sort.value === 'relevance' ? 'relevance' : 'order',
-    page: page.value > 1 ? String(page.value) : '',
     ...overrides,
   }
   const query = {}
   if (next.topic) query.topic = next.topic
   if (next.q) query.q = next.q
   if (next.sort === 'relevance') query.sort = 'relevance'
-  if (next.page && next.page !== '1') query.page = next.page
   return query
 }
 
@@ -180,24 +193,18 @@ function replaceIndex(overrides) {
 }
 
 function setTopic(slug) {
-  const query = buildQuery({ topic: slug === 'all' ? '' : slug, page: '' })
+  const query = buildQuery({ topic: slug === 'all' ? '' : slug })
   router.replace({ path: '/notes', query })
 }
 
 function setSort(mode) {
-  replaceIndex({ sort: mode === 'relevance' ? 'relevance' : 'order', page: '' })
-}
-
-function goPage(n) {
-  if (n === safePage.value) return
-  replaceIndex({ page: n > 1 ? String(n) : '' })
-  window.scrollTo({ top: 0, behavior: 'auto' })
+  replaceIndex({ sort: mode === 'relevance' ? 'relevance' : 'order' })
 }
 
 function clearSearch() {
   q.value = ''
   if (searchInput.value) searchInput.value.focus()
-  replaceIndex({ q: '', page: '' })
+  replaceIndex({ q: '' })
 }
 
 function clearTopic() {
@@ -226,7 +233,7 @@ function updateMeta() {
   if (t) title = kw ? `${t.label} · 搜索：${kw}` : `${t.label} · 笔记库`
   const desc = t
     ? `${t.label}专题的公开笔记，共 ${notes.value.filter((n) => noteInTopic(n, t)).length} 篇。`
-    : '按专题、标签与关键词浏览全部公开笔记。'
+    : '按文件夹层级、专题、标签与关键词浏览全部公开笔记。'
   registerPageMeta('/notes', title, desc)
 }
 
@@ -251,28 +258,26 @@ watch(q, (val) => {
   debounceId = window.setTimeout(() => {
     const nextQ = val.trim()
     if (stringQuery(route.query.q) === nextQ) return
-    replaceIndex({ q: nextQ, page: '' })
+    replaceIndex({ q: nextQ })
   }, 180)
 })
 
-watch([topic, q, ready], updateMeta, { immediate: true })
+watch([topicSlug, () => q.value.trim()], () => {
+  collapsed.value = new Set()
+})
 
 watch(
-  () => route.query.focus,
-  async (focus) => {
-    if (focus !== 'search') return
-    await nextTick()
-    focusSearchInput()
+  () => route.query.page,
+  (v) => {
+    if (!v) return
     const query = { ...route.query }
-    delete query.focus
+    delete query.page
     router.replace({ path: '/notes', query })
-  }
+  },
+  { immediate: true }
 )
 
-watch(totalPages, (tp) => {
-  if (!ready.value) return
-  if (page.value > tp) replaceIndex({ page: tp > 1 ? String(tp) : '' })
-})
+watch([topic, q, ready], updateMeta, { immediate: true })
 
 onMounted(async () => {
   const m = await import('../data/site-manifest.json')
@@ -299,7 +304,7 @@ onBeforeUnmount(() => {
         <div class="ni-title">
           <p class="eyebrow">NOTES / {{ total }} 篇</p>
           <h1>笔记库</h1>
-          <p class="ni-desc">按专题、标签或关键词浏览，所有笔记都来自 Obsidian。</p>
+          <p class="ni-desc">按文件夹层级与文件名顺序浏览，所有笔记都来自 Obsidian。</p>
         </div>
         <div class="ni-search">
           <Icon name="search" :size="15" class="ni-search-icon" />
@@ -348,30 +353,40 @@ onBeforeUnmount(() => {
         <p class="result-summary">
           <template v-if="loading">正在整理笔记…</template>
           <template v-else-if="q.trim()">
-            “{{ q.trim() }}” 命中 <strong>{{ total }}</strong> 篇
+            “{{ q.trim() }}” 命中 <strong>{{ total }}</strong> 篇 · {{ folderCount }} 个文件夹
             <template v-if="topic"> · {{ topic.label }}</template>
           </template>
-          <template v-else>{{ topic ? topic.label : '全部笔记' }} · 共 <strong>{{ total }}</strong> 篇</template>
+          <template v-else>{{ topic ? topic.label : '全部笔记' }} · 共 <strong>{{ total }}</strong> 篇 · {{ folderCount }} 个文件夹</template>
         </p>
-        <div class="sort-group" role="group" aria-label="排序方式">
+        <div class="result-tools">
+          <div class="sort-group" role="group" aria-label="排序方式">
+            <button
+              type="button"
+              class="sort-btn"
+              :class="{ active: (!q.trim() || sort === 'order') }"
+              :aria-pressed="!q.trim() || sort === 'order'"
+              @click="setSort('order')"
+            >
+              目录顺序
+            </button>
+            <button
+              v-if="q.trim()"
+              type="button"
+              class="sort-btn"
+              :class="{ active: sort === 'relevance' }"
+              :aria-pressed="sort === 'relevance'"
+              @click="setSort('relevance')"
+            >
+              相关度
+            </button>
+          </div>
           <button
+            v-if="total"
             type="button"
-            class="sort-btn"
-            :class="{ active: (!q.trim() || sort === 'order') }"
-            :aria-pressed="!q.trim() || sort === 'order'"
-            @click="setSort('order')"
+            class="tree-toggle"
+            @click="anyCollapsed ? expandAll() : collapseAll()"
           >
-            目录顺序
-          </button>
-          <button
-            v-if="q.trim()"
-            type="button"
-            class="sort-btn"
-            :class="{ active: sort === 'relevance' }"
-            :aria-pressed="sort === 'relevance'"
-            @click="setSort('relevance')"
-          >
-            相关度
+            {{ anyCollapsed ? '展开全部' : '收起全部' }}
           </button>
         </div>
       </div>
@@ -391,76 +406,51 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div v-else class="folder-list">
-        <section
-          v-for="(g, gi) in pagedGroups"
-          :key="`${g.dir}-${g.partStart}-${gi}`"
-          class="folder-group"
-        >
-          <h2 class="folder-head">
-            <span class="fh-icon" aria-hidden="true"><Icon name="folder" :size="15" /></span>
-            <span class="fh-path">
-              <template v-for="(part, pi) in g.parts" :key="`${part}-${pi}`">
-                <span v-if="pi > 0" class="fh-slash" aria-hidden="true">/</span>
-                <span
-                  class="fh-crumb"
-                  :class="{ root: pi === 0, leaf: pi === g.parts.length - 1 }"
-                >{{ part }}</span>
-              </template>
-            </span>
-            <span v-if="g.partTotal > g.notes.length" class="fh-range">
-              第 {{ g.partStart + 1 }}–{{ g.partStart + g.notes.length }} 篇
-            </span>
-            <span class="fh-count">{{ g.partTotal }} 篇</span>
-          </h2>
-
-          <div class="folder-notes">
-            <RouterLink
-              v-for="n in g.notes"
-              :key="n.slug"
-              :to="{ name: 'note-reader', params: { slug: n.slug } }"
-              class="note-row"
-            >
-              <span class="nr-file" aria-hidden="true"><Icon name="file" :size="14" /></span>
-              <div class="nr-main">
-                <h3 class="nr-title">{{ n.title }}</h3>
-                <p v-if="n.summary" class="nr-summary">{{ n.summary }}</p>
-                <div class="nr-meta">
-                  <span>{{ wordCount(n) }} 词</span>
-                  <span class="nr-dot">·</span>
-                  <span>更新 {{ formatDate(n.mtime) }}</span>
-                  <template v-for="tag in (n.tags || []).slice(0, 3)" :key="tag">
-                    <span class="nr-tag">#{{ tag }}</span>
-                  </template>
-                </div>
-              </div>
-              <span class="nr-go" aria-hidden="true"><Icon name="arrow-right" :size="15" /></span>
-            </RouterLink>
-          </div>
-        </section>
-      </div>
-
-      <nav v-if="!loading && totalPages > 1" class="pager" aria-label="分页">
-        <button type="button" class="pg-btn" :disabled="safePage === 1" @click="goPage(safePage - 1)">
-          上一页
-        </button>
-        <template v-for="(p, idx) in pages" :key="`${p}-${idx}`">
-          <span v-if="p === '...'" class="pg-gap">…</span>
+      <div v-else class="folder-tree">
+        <template v-for="row in treeRows" :key="row.key">
           <button
-            v-else
+            v-if="row.type === 'folder'"
             type="button"
-            class="pg-btn num"
-            :class="{ active: p === safePage }"
-            :aria-current="p === safePage ? 'page' : undefined"
-            @click="goPage(p)"
+            class="tree-folder"
+            :class="{
+              root: row.depth === 0,
+              branch: row.depth > 0,
+              collapsed: !row.open,
+            }"
+            :style="{ '--depth': row.depth }"
+            :aria-expanded="row.open"
+            @click="toggleFolder(row.node.path)"
           >
-            {{ p }}
+            <span class="tf-chevron" aria-hidden="true"><Icon name="chevron-right" :size="13" /></span>
+            <span class="tf-icon" aria-hidden="true">
+              <Icon name="folder" :size="row.depth === 0 ? 17 : 15" />
+            </span>
+            <span class="tf-name">{{ row.node.name }}</span>
+            <span class="tf-count">{{ row.node.total }} 篇</span>
           </button>
+          <RouterLink
+            v-else
+            :to="{ name: 'note-reader', params: { slug: row.note.slug } }"
+            class="note-row"
+            :style="{ '--depth': row.depth }"
+          >
+            <span class="nr-file" aria-hidden="true"><Icon name="file" :size="14" /></span>
+            <div class="nr-main">
+              <h3 class="nr-title">{{ row.note.title }}</h3>
+              <p v-if="row.note.summary" class="nr-summary">{{ row.note.summary }}</p>
+              <div class="nr-meta">
+                <span>{{ wordCount(row.note) }} 词</span>
+                <span class="nr-dot">·</span>
+                <span>更新 {{ formatDate(row.note.mtime) }}</span>
+                <template v-for="tag in (row.note.tags || []).slice(0, 3)" :key="tag">
+                  <span class="nr-tag">#{{ tag }}</span>
+                </template>
+              </div>
+            </div>
+            <span class="nr-go" aria-hidden="true"><Icon name="arrow-right" :size="15" /></span>
+          </RouterLink>
         </template>
-        <button type="button" class="pg-btn" :disabled="safePage === totalPages" @click="goPage(safePage + 1)">
-          下一页
-        </button>
-      </nav>
+      </div>
     </div>
 
     <SiteFooter />
@@ -639,33 +629,97 @@ onBeforeUnmount(() => {
   background: rgba(217, 87, 26, 0.1);
   font-weight: 600;
 }
+.result-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tree-toggle {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.tree-toggle:hover {
+  color: var(--text);
+  background: rgba(255, 253, 250, 0.6);
+  border-color: rgba(126, 84, 46, 0.3);
+}
+.tree-toggle:active {
+  background: rgba(255, 253, 250, 0.9);
+}
 
 .ni-list {
   border-top: 1px solid var(--border);
 }
-.folder-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 4px;
-}
-.folder-group {
+.folder-tree {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface-soft);
   overflow: hidden;
 }
-.folder-head {
+.tree-folder {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
   margin: 0;
-  padding: 12px 18px;
-  background: linear-gradient(90deg, rgba(255, 253, 250, 0.92), rgba(255, 253, 250, 0.48));
-  border-bottom: 1px solid var(--border);
+  padding: 0 16px 0 calc(18px + var(--depth, 0) * 18px);
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
 }
-.fh-icon {
+.tree-folder.root {
+  min-height: 54px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(255, 253, 250, 0.92), rgba(255, 253, 250, 0.42));
+}
+.tree-folder.root:first-child {
+  border-top: 0;
+}
+.tree-folder.root:not(.collapsed) {
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.tree-folder.branch {
+  min-height: 42px;
+}
+.tree-folder:hover {
+  background: rgba(255, 253, 250, 0.72);
+}
+.tree-folder:active {
+  background: rgba(255, 253, 250, 0.9);
+}
+.tree-folder.root:hover {
+  background: linear-gradient(90deg, rgba(255, 253, 250, 0.98), rgba(255, 253, 250, 0.58));
+}
+.tree-folder.root:active {
+  background: linear-gradient(90deg, rgba(255, 253, 250, 1), rgba(255, 253, 250, 0.68));
+}
+.tf-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.16s var(--ease);
+}
+.tree-folder:not(.collapsed) .tf-chevron {
+  transform: rotate(90deg);
+}
+.tf-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -676,43 +730,29 @@ onBeforeUnmount(() => {
   color: var(--accent-soft);
   background: rgba(217, 87, 26, 0.07);
 }
-.fh-path {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px;
-  flex: 1 1 200px;
-  min-width: 0;
-}
-.fh-crumb {
-  font-size: 12.5px;
-  line-height: 1.5;
+.tree-folder.branch .tf-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   color: var(--text-muted);
-  overflow-wrap: anywhere;
+  background: rgba(126, 84, 46, 0.05);
 }
-.fh-crumb.root {
+.tf-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.tree-folder.root .tf-name {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--text);
 }
-.fh-crumb.leaf:not(.root) {
-  color: var(--text-dim);
-  font-weight: 600;
-}
-.fh-slash {
-  font-size: 11px;
-  color: var(--text-muted);
-  opacity: 0.45;
-}
-.fh-range {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--accent-soft);
-  font-variant-numeric: tabular-nums;
-}
-.fh-count {
+.tf-count {
   flex: none;
   padding: 2px 8px;
   border-radius: 999px;
@@ -721,23 +761,23 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.folder-notes {
-  display: flex;
-  flex-direction: column;
+.tree-folder.root .tf-count {
+  background: rgba(217, 87, 26, 0.08);
+  color: var(--accent-cream);
 }
 .note-row {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 24px;
   gap: 4px 10px;
   align-items: start;
-  padding: 14px 16px 14px 18px;
-  border-left: 2px solid transparent;
+  padding: 13px 16px 13px calc(26px + var(--depth, 1) * 18px);
   border-bottom: 1px solid var(--border);
+  border-left: 2px solid transparent;
   color: inherit;
   text-decoration: none;
   transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
 }
-.folder-notes .note-row:last-child {
+.folder-tree > .note-row:last-child {
   border-bottom: 0;
 }
 .note-row:hover {
@@ -857,51 +897,6 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 22px 0 8px;
-}
-.pg-btn {
-  min-width: 42px;
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(255, 253, 250, 0.6);
-  color: var(--text-dim);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: color 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
-}
-.pg-btn:hover:not(:disabled) {
-  color: var(--text);
-  background: var(--bg-panel);
-  border-color: rgba(126, 84, 46, 0.3);
-}
-.pg-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.pg-btn.num {
-  padding: 0 8px;
-  font-variant-numeric: tabular-nums;
-}
-.pg-btn.active {
-  color: var(--panel-solid);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.pg-gap {
-  padding: 0 2px;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
 @media (max-width: 640px) {
   .ni-head {
     align-items: stretch;
@@ -911,20 +906,45 @@ onBeforeUnmount(() => {
   .ni-search {
     width: 100%;
   }
-  .folder-head {
-    padding: 11px 13px;
+  .result-bar {
+    align-items: flex-start;
   }
-  .fh-count,
-  .fh-range {
-    margin-left: auto;
+  .result-tools {
+    width: 100%;
+    justify-content: space-between;
   }
-  .fh-range + .fh-count {
-    margin-left: 0;
+  .tree-folder {
+    gap: 6px;
+    padding: 8px 12px 8px calc(12px + var(--depth, 0) * 10px);
+  }
+  .tree-folder.root {
+    min-height: 48px;
+  }
+  .tree-folder.branch {
+    min-height: 38px;
+  }
+  .tf-chevron {
+    width: 14px;
+    height: 14px;
+  }
+  .tf-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .tree-folder.branch .tf-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .tree-folder.root .tf-name {
+    font-size: 16px;
+  }
+  .tf-name {
+    font-size: 13px;
   }
   .note-row {
     grid-template-columns: 18px minmax(0, 1fr);
     gap: 4px 8px;
-    padding: 13px 12px 13px 14px;
+    padding: 12px 12px 12px calc(24px + var(--depth, 1) * 10px);
   }
   .nr-title {
     font-size: 16px;
