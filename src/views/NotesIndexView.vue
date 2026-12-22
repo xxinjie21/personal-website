@@ -4,7 +4,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import { TOPICS, findTopicByDir, getTopicBySlug, noteInTopic } from '../config/topics.js'
+import { buildTopics, noteInTopic, topicDirOf } from '../config/topics.js'
 import { registerPageMeta } from '../lib/page-meta.js'
 import {
   filterNotes,
@@ -26,10 +26,11 @@ function stringQuery(v) {
 }
 
 const topicSlug = computed(() => stringQuery(route.query.topic))
-const topic = computed(() => getTopicBySlug(topicSlug.value))
+const topics = computed(() => buildTopics(notes.value))
+const topic = computed(() => topics.value.find((t) => t.slug === topicSlug.value) || null)
 
 const q = ref(stringQuery(route.query.q))
-const sort = ref(stringQuery(route.query.sort) === 'relevance' ? 'relevance' : 'updated')
+const sort = ref(stringQuery(route.query.sort) === 'relevance' ? 'relevance' : 'order')
 const page = computed(() => {
   const n = parseInt(stringQuery(route.query.page), 10)
   return Number.isFinite(n) && n > 0 ? n : 1
@@ -38,12 +39,7 @@ const page = computed(() => {
 const searchInput = ref(null)
 let debounceId = null
 
-const topicOptions = computed(() =>
-  TOPICS.map((t) => ({
-    ...t,
-    count: notes.value.filter((n) => noteInTopic(n, t)).length,
-  }))
-)
+const topicOptions = computed(() => topics.value)
 
 const filtered = computed(() => filterNotes(notes.value, { topic: topic.value, q: q.value }))
 
@@ -100,9 +96,7 @@ const pages = computed(() => {
 })
 
 function topicLabel(note) {
-  const t = findTopicByDir(String(note.rel || '').split('/')[0])
-  if (t) return t.label
-  return String(note.rel || '').split('/')[0] || '未分类'
+  return topicDirOf(note) || '未分类'
 }
 
 function wordCount(note) {
@@ -113,7 +107,7 @@ function buildQuery(overrides = {}) {
   const next = {
     topic: topicSlug.value,
     q: q.value.trim(),
-    sort: sort.value === 'relevance' ? 'relevance' : 'updated',
+    sort: sort.value === 'relevance' ? 'relevance' : 'order',
     page: page.value > 1 ? String(page.value) : '',
     ...overrides,
   }
@@ -135,7 +129,7 @@ function setTopic(slug) {
 }
 
 function setSort(mode) {
-  replaceIndex({ sort: mode === 'relevance' ? 'relevance' : 'updated', page: '' })
+  replaceIndex({ sort: mode === 'relevance' ? 'relevance' : 'order', page: '' })
 }
 
 function goPage(n) {
@@ -156,7 +150,7 @@ function clearTopic() {
 
 function resetAll() {
   q.value = ''
-  sort.value = 'updated'
+  sort.value = 'order'
   router.replace({ path: '/notes' })
 }
 
@@ -191,7 +185,7 @@ watch(
 watch(
   () => route.query.sort,
   (v) => {
-    sort.value = v === 'relevance' ? 'relevance' : 'updated'
+    sort.value = v === 'relevance' ? 'relevance' : 'order'
   }
 )
 
@@ -307,11 +301,11 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="sort-btn"
-            :class="{ active: (!q.trim() || sort === 'updated') }"
-            :aria-pressed="!q.trim() || sort === 'updated'"
-            @click="setSort('updated')"
+            :class="{ active: (!q.trim() || sort === 'order') }"
+            :aria-pressed="!q.trim() || sort === 'order'"
+            @click="setSort('order')"
           >
-            最近更新
+            目录顺序
           </button>
           <button
             v-if="q.trim()"

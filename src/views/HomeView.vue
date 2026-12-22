@@ -1,13 +1,13 @@
 <script setup>
-// 首页：一句定位 + 唯一搜索框 + 最近更新 + 六个专题入口
+// 首页：一句定位 + 唯一搜索框 + 最近更新 + 按最外层文件夹自动生成的专题入口
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import TopicCard from '../components/TopicCard.vue'
-import { TOPICS, findTopicByDir } from '../config/topics.js'
+import { buildTopics, topicDirOf } from '../config/topics.js'
 import { assetUrl } from '../lib/asset.js'
-import { formatDate, sortByRecent, topicStats } from '../lib/notes.js'
+import { formatDate, sortByRecent } from '../lib/notes.js'
 
 const router = useRouter()
 const manifest = ref(null)
@@ -20,18 +20,12 @@ let timerId = null
 const notes = computed(() => manifest.value?.notes || [])
 const ready = computed(() => Boolean(manifest.value))
 
-const topics = computed(() =>
-  TOPICS.map((topic) => ({
-    topic,
-    ...topicStats(notes.value, topic),
-  }))
-)
+const topics = computed(() => buildTopics(notes.value))
 
 const recent = computed(() => sortByRecent(notes.value).slice(0, 5))
 
 function topicLabel(note) {
-  const topic = findTopicByDir(String(note.rel || '').split('/')[0])
-  return topic?.label || String(note.rel || '').split('/')[0] || '笔记'
+  return topicDirOf(note) || '未分类'
 }
 
 function goSearch() {
@@ -117,8 +111,8 @@ onBeforeUnmount(() => {
           <TransitionGroup v-if="ready" name="card" tag="div" class="topic-grid">
             <TopicCard
               v-for="(t, i) in topics"
-              :key="t.topic.slug"
-              :topic="t.topic"
+              :key="t.slug"
+              :topic="t"
               :count="t.count"
               :updated-at="t.updatedAt"
               :index="i"

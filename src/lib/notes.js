@@ -1,5 +1,7 @@
 import { noteInTopic } from '../config/topics.js'
 
+const PATH_COLLATOR = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
+
 export function formatDate(iso) {
   if (!iso) return ''
   const d = new Date(iso)
@@ -32,23 +34,24 @@ export function filterNotes(notes, { topic = null, q = '' } = {}) {
   })
 }
 
+// 笔记库默认按目录与文件名顺序排列，和 Obsidian 里的阅读顺序一致
 export function sortForIndex(notes) {
+  return [...notes].sort((a, b) =>
+    PATH_COLLATOR.compare(String(a.rel || ''), String(b.rel || ''))
+  )
+}
+
+export function sortByRecent(notes) {
   return [...notes].sort((a, b) => {
     const ta = new Date(a.mtime || 0).getTime()
     const tb = new Date(b.mtime || 0).getTime()
     if (tb !== ta) return tb - ta
-    return String(a.rel || '').localeCompare(String(b.rel || ''), 'zh-CN')
+    return PATH_COLLATOR.compare(String(a.rel || ''), String(b.rel || ''))
   })
 }
 
-export function sortByRecent(notes) {
-  return sortForIndex(notes)
-}
-
 export function sortForPager(notes) {
-  return [...notes].sort((a, b) =>
-    String(a.rel || '').localeCompare(String(b.rel || ''), 'zh-CN')
-  )
+  return sortForIndex(notes)
 }
 
 export function topicStats(notes, topic) {

@@ -84,19 +84,6 @@ onMounted(async () => {
   <div class="tools-page">
     <!-- 详情：内嵌真实工具 -->
     <div v-if="routeSlug && selected" class="tool-live">
-      <div class="live-bar">
-        <div class="live-copy">
-          <RouterLink to="/tools" class="live-back">
-            <Icon name="chevron-left" :size="13" />
-            全部小工具
-          </RouterLink>
-          <h1>{{ selected.title }}</h1>
-        </div>
-        <a class="btn live-new" :href="pagedocUrl(selected.file)" target="_blank" rel="noopener noreferrer">
-          新窗口打开
-          <Icon name="arrow-up-right" :size="13" />
-        </a>
-      </div>
       <div class="live-frame">
         <div v-if="!iframeReady" class="live-loading" aria-hidden="true">
           <span></span><span></span><span></span>
@@ -405,62 +392,11 @@ onMounted(async () => {
   height: calc(100dvh - var(--nav-height));
   display: flex;
   flex-direction: column;
-  padding: 12px clamp(12px, 2vw, 24px) clamp(12px, 2vw, 20px);
-}
-.live-bar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 2px 0 12px;
-}
-.live-copy {
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.live-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  order: -1;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.18s var(--ease);
-}
-.live-back:hover {
-  color: var(--accent-cream);
-}
-.live-bar h1 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.live-new {
-  flex: none;
-  min-height: 34px;
-  padding: 0 12px;
-  font-size: 12.5px;
-  gap: 5px;
-  text-decoration: none;
 }
 .live-frame {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  border: 1px solid var(--border);
-  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-panel);
 }
@@ -491,21 +427,6 @@ onMounted(async () => {
 @media (max-width: 760px) {
   .tool-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .live-bar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .live-copy {
-    align-items: center;
-  }
-  .tool-live {
-    padding: 10px 10px 12px;
-    height: calc(100dvh - var(--nav-height));
-  }
-  .live-bar h1 {
-    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

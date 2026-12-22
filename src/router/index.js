@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { applyRouteMeta } from '../lib/page-meta'
-import { findTopicByDir } from '../config/topics.js'
 
 // 页面按需加载：进哪个页面才拉哪个页面的代码
 const loaders = {
@@ -26,8 +25,8 @@ function legacyNotesRedirect(to) {
     return { name: 'note-reader', params: { slug: noteSlug }, query: keep }
   }
   if (dir) {
-    const topic = findTopicByDir(dir)
-    if (topic) keep.topic = topic.slug
+    const topDir = String(dir).replace(/\\/g, '/').replace(/^\/+/, '').split('/')[0]
+    if (topDir) keep.topic = topDir
     return { path: '/notes', query: keep }
   }
   return true
@@ -40,7 +39,7 @@ const routes = [
     component: loaders.home,
     meta: {
       title: 'XXJ',
-      description: 'XXJ 的公开笔记：AI 应用开发、考研、开发、课程与操作系统，按专题整理。',
+      description: 'XXJ 的公开笔记：按最外层文件夹自动整理成专题，支持搜索与目录浏览。',
     },
   },
   {
