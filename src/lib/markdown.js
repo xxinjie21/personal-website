@@ -1,6 +1,5 @@
-// Markdown 渲染：marked + KaTeX，支持 Obsidian 语法（[[双链]]、![[图片]]、$公式$）
+// Markdown 渲染：marked + 按需 KaTeX，支持 Obsidian 语法（[[双链]]、![[图片]]、$公式$）
 import { Marked } from 'marked'
-import katex from 'katex'
 import { slugifyHeading } from './slug.js'
 import assetsMeta from '../data/assets.json'
 
@@ -49,7 +48,15 @@ function esc(s = '') {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
+// KaTeX（约 260KB / 78KB gzip）只有正文真的出现数学公式时才下载；
+// 普通笔记走 marked 核心，渲染器分包从 ~330KB 降到 ~90KB
+let katex = null
+function needsMath(src = '') {
+  return /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/.test(src)
+}
+
 function renderMath(tex, display) {
+  if (!katex) return `<span class="math-error">${esc(tex)}</span>`
   try {
     return katex.renderToString(tex, { displayMode: display, throwOnError: false, output: 'html' })
   } catch {
@@ -174,44 +181,17 @@ headingRenderer.image = function (token) {
 }
 marked.use({ renderer: headingRenderer })
 
-export function renderMarkdown(src = '') {
+export async function renderMarkdown(src = '') {
   headingCounters.clear()
   imgSeq = 0
   // 去掉 Obsidian 注释 %%...%%
   const cleaned = src.replace(/%%[\s\S]*?%%/g, '')
+  if (!katex && needsMath(cleaned)) {
+    const mod = await import('katex')
+    katex = mod.default || mod
+  }
   return marked.parse(cleaned)
 }
-
-// 给代码块与表格加上复制按钮 / 横向滚动包装
-export function enhanceRendered(container) {
-  if (!container) return
-  container.querySelectorAll('pre').forEach((pre) => {
-    if (pre.querySelector('.code-copy')) return
-    const btn = document.createElement('button')
-    btn.className = 'code-copy'
-    btn.type = 'button'
-    btn.textContent = '复制'
-    btn.addEventListener('click', async () => {
-      const code = pre.querySelector('code')?.textContent || pre.textContent || ''
-      try {
-        await navigator.clipboard.writeText(code)
-        btn.textContent = '已复制'
-      } catch {
-        btn.textContent = '复制失败'
-      }
-      setTimeout(() => (btn.textContent = '复制'), 1500)
-    })
-    pre.appendChild(btn)
-  })
-  container.querySelectorAll('table').forEach((table) => {
-    if (table.parentElement?.classList.contains('table-wrap')) return
-    const wrap = document.createElement('div')
-    wrap.className = 'table-wrap'
-    table.parentElement.insertBefore(wrap, table)
-    wrap.appendChild(table)
-  })
-
-  }
 
 export function extractTags(text = '') {
   const out = new Set()

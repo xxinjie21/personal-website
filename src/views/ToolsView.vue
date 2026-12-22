@@ -1,18 +1,20 @@
 <script setup>
 // 小工具：只展示 TOOL_META 白名单里的工具；列表是静态预览卡，详情页内嵌工具本身
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import { TOOL_META, getToolMeta } from '../config/tools.js'
+import customPages from '../data/custom-pages.json'
 import { assetUrl } from '../lib/asset.js'
 import { registerPageMeta } from '../lib/page-meta.js'
 
 const route = useRoute()
 const router = useRouter()
 
-const allPages = ref([])
-const loaded = ref(false)
+// 只加载构建脚本单独输出的自定义页面小清单，不再拉整份站点清单
+const allPages = ref(customPages)
+const loaded = ref(true)
 const iframeReady = ref(false)
 
 const routeSlug = computed(() => {
@@ -66,18 +68,6 @@ watch(routeSlug, () => {
 })
 
 watch([selected, loaded, routeSlug], updateMeta, { immediate: true })
-
-onMounted(async () => {
-  try {
-    const m = await import('../data/site-manifest.json')
-    const data = m.default || m
-    allPages.value = data.customPages || []
-  } catch {
-    allPages.value = []
-  }
-  loaded.value = true
-  updateMeta()
-})
 </script>
 
 <template>

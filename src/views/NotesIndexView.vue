@@ -6,6 +6,7 @@ import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import { buildTopics, noteInTopic } from '../config/topics.js'
 import { registerPageMeta } from '../lib/page-meta.js'
+import { prefetchRoute } from '../router/index.js'
 import {
   comparePaths,
   filterNotes,
@@ -15,6 +16,10 @@ import {
 
 const route = useRoute()
 const router = useRouter()
+
+function prefetchReader() {
+  prefetchRoute('/notes/_prefetch')
+}
 
 const manifest = ref(null)
 const ready = computed(() => Boolean(manifest.value))
@@ -463,6 +468,8 @@ onBeforeUnmount(() => {
             :to="{ name: 'note-reader', params: { slug: row.note.slug } }"
             class="note-row"
             :style="{ '--depth': row.depth }"
+            @mouseenter="prefetchReader"
+            @focus="prefetchReader"
           >
             <span class="nr-file" aria-hidden="true"><Icon name="file" :size="14" /></span>
             <div class="nr-main">
@@ -805,6 +812,8 @@ onBeforeUnmount(() => {
   border-left: 2px solid transparent;
   color: inherit;
   text-decoration: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 86px;
   transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .folder-tree > .note-row:last-child {

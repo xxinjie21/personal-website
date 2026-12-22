@@ -25,6 +25,10 @@ const spaFallbackForRoutes = {
 export default defineConfig({
   plugins: [vue(), spaFallbackForRoutes],
   base: process.env.VITE_BASE || '/',
+  // 正文 Worker 用模块格式，才能在 Worker 内按需动态加载 KaTeX
+  worker: {
+    format: 'es',
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

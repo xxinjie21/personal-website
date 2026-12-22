@@ -1,17 +1,15 @@
 /**
  * 点击涟漪：CSS 动画 + 原生 Pointer 事件，无第三方依赖。
- * hover（鼠标）与 press（触屏 / 键盘）共用一条 fixed 覆盖层，
+ * press（触屏 / 键盘）共用一条 fixed 覆盖层，
  * 元素不改 position / overflow，不占布局、不影响滚动。
  */
 const HOSTS = '[data-ripple], .btn, .btn-primary, .nav-link, .tab, .card'
-const HOVER_HOSTS = '[data-ripple], .nav-link, .tab, .card'
 const PRESS_MS = 420
 const HOVER_MS = 380
 const PRESS_SIZE = 200
 const HOVER_SIZE = 132
 
 let layer = null
-const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function ensureLayer() {
@@ -55,18 +53,7 @@ document.addEventListener(
   { capture: true, passive: true }
 )
 
-// 桌面悬停：仅在精确指针设备上，移动到目标内部不重复触发
-document.addEventListener(
-  'pointerover',
-  (event) => {
-    if (!fine.matches || event.pointerType !== 'mouse') return
-    const host = event.target.closest(HOVER_HOSTS)
-    if (!host || (event.relatedTarget instanceof Element && host.contains(event.relatedTarget))) return
-    spawn(event.clientX, event.clientY, HOVER_SIZE, HOVER_MS, 0.34)
-  },
-  { passive: true }
-)
-
+// 桌面悬停不再生成涟漪节点：鼠标扫过导航时不用反复建 DOM、挂合成层
 // 键盘 Enter / Space 触发时没有坐标，从元素中心荡开
 document.addEventListener('click', (event) => {
   if (event.detail !== 0) return

@@ -1,31 +1,27 @@
 <script setup>
 // 首页：一句定位 + 唯一搜索框 + 最近更新 + 按最外层文件夹自动生成的专题入口
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import Icon from '../components/Icon.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import TopicCard from '../components/TopicCard.vue'
-import { buildTopics, topicDirOf } from '../config/topics.js'
+import homeData from '../data/home.json'
 import { assetUrl } from '../lib/asset.js'
-import { formatDate, sortByRecent } from '../lib/notes.js'
+import { formatDate } from '../lib/notes.js'
+import { prefetchRoute } from '../router/index.js'
 
 const router = useRouter()
-const manifest = ref(null)
 const q = ref('')
 const searchInput = ref(null)
 const searchWrap = ref(null)
-let idleId = null
-let timerId = null
 
-const notes = computed(() => manifest.value?.notes || [])
-const ready = computed(() => Boolean(manifest.value))
+// 首页摘要由构建脚本单独生成（专题 + 最近 5 篇），不再下载整份站点清单
+const ready = true
+const topics = homeData.topics || []
+const recent = homeData.recent || []
 
-const topics = computed(() => buildTopics(notes.value))
-
-const recent = computed(() => sortByRecent(notes.value).slice(0, 5))
-
-function topicLabel(note) {
-  return topicDirOf(note) || '未分类'
+function prefetchReader() {
+  prefetchRoute('/notes/_prefetch')
 }
 
 function goSearch() {
@@ -39,23 +35,12 @@ function focusSearch() {
   searchInput.value?.focus()
 }
 
-onMounted(async () => {
-  const load = async () => {
-    const m = await import('../data/site-manifest.json')
-    manifest.value = m.default || m
-  }
+onMounted(() => {
   window.addEventListener('home:focus-search', focusSearch)
-  if ('requestIdleCallback' in window) {
-    idleId = window.requestIdleCallback(load, { timeout: 1200 })
-  } else {
-    timerId = window.setTimeout(load, 60)
-  }
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('home:focus-search', focusSearch)
-  if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-  if (timerId) window.clearTimeout(timerId)
 })
 </script>
 
@@ -133,9 +118,14 @@ onBeforeUnmount(() => {
 
           <TransitionGroup v-if="ready" name="row" tag="ul" class="recent-list">
             <li v-for="n in recent" :key="n.slug">
-              <RouterLink :to="{ name: 'note-reader', params: { slug: n.slug } }" class="recent-row">
+              <RouterLink
+                :to="{ name: 'note-reader', params: { slug: n.slug } }"
+                class="recent-row"
+                @mouseenter="prefetchReader"
+                @focus="prefetchReader"
+              >
                 <span class="rr-title">{{ n.title }}</span>
-                <span class="rr-meta">{{ topicLabel(n) }} · {{ formatDate(n.mtime) }}</span>
+                <span class="rr-meta">{{ n.topic || '未分类' }} · {{ formatDate(n.mtime) }}</span>
               </RouterLink>
             </li>
           </TransitionGroup>

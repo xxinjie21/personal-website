@@ -102,85 +102,74 @@ if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1))
 }
 
+// 顶部细进度条：只在异步页面代码还没到位、导航确实要等的时候出现
+const setLoading = (on) => document.documentElement.classList.toggle('nav-loading', on)
+router.beforeEach((to, from) => {
+  if (to.fullPath !== from.fullPath) setLoading(true)
+})
+router.onError(() => setLoading(false))
+
 // 浏览器标签显示「当前页 · XXJ」，同步 description / OG 等分享元信息
 router.afterEach((to) => {
+  setLoading(false)
   applyRouteMeta(to)
 })
 
-// 预取：鼠标移到导航上 / 浏览器空闲时先把目标页的代码拉下来
-const prefetched = new Set()
-// 阅读页还依赖按需加载的正文渲染器（KaTeX + marked）
-const warmers = {
-  'notes-reader': () => import('../components/NoteReader.vue'),
+// 预取：鼠标移到导航 / 最近更新上时，或浏览器空闲时，提前把目标页代码拉下来。
+// 只预热页面模块本身，不阻塞导航，也不做全屏截图转场，切换过程保持即时。
+const loaderAlias = {
+  'note-reader': loaders['notes-reader'],
+}
+const prefetched = new Map()
+// 笔记库页面自己异步取清单，这里顺手把清单一起预热
+const dataWarmers = {
+  'notes-index': () => import('../data/site-manifest.json'),
 }
 export function prefetchRoute(to) {
-  const target = typeof to === 'string' ? router.resolve(to) : to
-  const name = target.name || (target.matched[0] && target.matched[0].name)
-  const load = name && loaders[name]
-  if (!load) return Promise.resolve()
-  if (prefetched.has(name)) return warmers[name] ? Promise.resolve(warmers[name]()) : Promise.resolve()
-  prefetched.add(name)
-  return load()
-    .then(() => (warmers[name] ? warmers[name]() : null))
-    .catch(() => {
-      prefetched.delete(name)
-    })
-}
-
-// 页面转场：用 View Transitions 让旧页淡出、新页上浮
-// 浏览器不支持时不做转场，直接切换
-const canViewTransition = typeof document.startViewTransition === 'function'
-
-if (canViewTransition) {
-  let running = false
-  const setLoading = (on) => document.documentElement.classList.toggle('nav-loading', on)
-  for (const method of ['push', 'replace']) {
-    const original = router[method].bind(router)
-    router[method] = async (to, ...rest) => {
-      const target = router.resolve(to)
-      // 只有换页面才转场，同一个页面里换笔记直接切
-      if (running || target.path === router.currentRoute.value.path) return original(to, ...rest)
-      running = true
-      setLoading(true)
-      try {
-        // 先等目标页代码到位，再开始转场：旧页面在等待期间仍可交互
-        await prefetchRoute(target)
-        setLoading(false)
-        const vt = document.startViewTransition(() => original(to, ...rest))
-        await vt.finished.catch(() => {})
-      } finally {
-        running = false
-        setLoading(false)
-      }
-    }
+  let target
+  try {
+    target = typeof to === 'string' ? router.resolve(to) : to
+  } catch {
+    return Promise.resolve()
   }
-
-  // 浏览器后退 / 前进走的是 popstate，不经过 push/replace：这里补一次转场
-  window.addEventListener('popstate', () => {
-    if (running) return
-    running = true
-    try {
-      const vt = document.startViewTransition(
-        () => new Promise((resolve) => setTimeout(resolve, 0))
-      )
-      vt.finished.finally(() => {
-        running = false
-      })
-    } catch (e) {
-      running = false
-    }
-  }, true)
+  const name = target.name || (target.matched[0] && target.matched[0].name)
+  const load = name && (loaderAlias[name] || loaders[name])
+  if (!load) return Promise.resolve()
+  let job = prefetched.get(name)
+  if (!job) {
+    const tasks = [load()]
+    if (dataWarmers[name]) tasks.push(dataWarmers[name]())
+    job = Promise.all(tasks).catch(() => {
+      prefetched.delete(name)
+      return null
+    })
+    prefetched.set(name, job)
+  }
+  return job
 }
 
-// 首屏稳定后再预热其它页面：别在首屏就跟首屏图片、脚本抢网络和主线程
+// 首屏稳定后再预热其它页面：等 load 完成再错峰预热，避免和首屏图片/脚本抢带宽；
+// 逐页串行，省流模式跳过
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
-setTimeout(() => {
-  idle(() => {
+function scheduleWarmRoutes() {
+  const conn = navigator.connection
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return
+  setTimeout(() => {
     const path = router.currentRoute.value.path
-    if (path.startsWith('/tools')) return
-    prefetchRoute('/notes')
-    prefetchRoute('/tools')
-  })
-}, 1800)
+    const queue = []
+    if (!path.startsWith('/notes')) queue.push('/notes')
+    if (!path.startsWith('/tools')) queue.push('/tools')
+    queue.push('/notes/_prefetch')
+    const run = (i) => {
+      if (i >= queue.length) return
+      prefetchRoute(queue[i]).finally(() => {
+        idle(() => run(i + 1))
+      })
+    }
+    idle(() => run(0))
+  }, 1400)
+}
+if (document.readyState === 'complete') scheduleWarmRoutes()
+else window.addEventListener('load', scheduleWarmRoutes, { once: true })
 
 export default router

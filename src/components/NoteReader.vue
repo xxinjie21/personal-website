@@ -1,7 +1,7 @@
 <script setup>
 // 单篇笔记正文：Markdown + KaTeX 渲染、图片灯箱、双链点击、关键词高亮
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { renderMarkdown, enhanceRendered } from '../lib/markdown.js'
+import { enhanceRendered } from '../lib/markdown-enhance.js'
 import { renderMermaidBlocks } from '../lib/mermaid.js'
 
 const props = defineProps({
@@ -35,6 +35,7 @@ const updatedText = computed(() => {
 
 const bodyRef = ref(null)
 const html = ref('')
+const rendering = ref(false)
 const showTop = ref(false)
 const barEl = ref(null)
 
@@ -44,6 +45,18 @@ const LONG_DOC_CHARS = 24000
 let mdWorker = null
 let renderSeq = 0
 let pendingWorker = null
+// KaTeX + marked（约 180KB gzip）只在短笔记真正需要主线程渲染时才加载；
+// 长文走 Worker，主线程完全不用下载渲染器
+let rendererPromise = null
+function loadRenderer() {
+  if (!rendererPromise) {
+    rendererPromise = import('../lib/markdown.js').catch((err) => {
+      rendererPromise = null
+      throw err
+    })
+  }
+  return rendererPromise
+}
 // 渲染结果按笔记缓存：切回已读过的标签页直接复用 HTML，不再让 Worker / KaTeX 重算一遍
 const HTML_CACHE_MAX = 8
 const htmlCache = new Map()
@@ -96,6 +109,7 @@ async function renderNote() {
   if (barEl.value) barEl.value.style.transform = 'scaleX(0)'
   if (!note) {
     renderSeq++
+    rendering.value = false
     html.value = ''
     return
   }
@@ -105,23 +119,41 @@ async function renderNote() {
     // 覆盖掉可能还在跑的旧渲染，直接把缓存贴回来
     renderSeq++
     html.value = htmlCache.get(cacheKey)
+    rendering.value = false
     return
   }
   const seq = ++renderSeq
+  rendering.value = true
 
-  let out
-  if (content.length < LONG_DOC_CHARS) {
-    out = renderMarkdown(content)
-  } else {
-    const worker = getWorker()
-    out = worker ? await sendWorker(worker, seq, content) : renderMarkdown(content)
+  try {
+    let out
+    if (content.length < LONG_DOC_CHARS) {
+      const { renderMarkdown } = await loadRenderer()
+      if (seq !== renderSeq) return
+      out = await renderMarkdown(content)
+    } else {
+      const worker = getWorker()
+      if (worker) {
+        out = await sendWorker(worker, seq, content)
+      } else {
+        const { renderMarkdown } = await loadRenderer()
+        if (seq !== renderSeq) return
+        out = await renderMarkdown(content)
+      }
+    }
+
+    // 期间已经切到别的笔记：这份结果直接丢掉
+    if (seq !== renderSeq) return
+    out = out || ''
+    rememberHtml(cacheKey, out)
+    html.value = out
+  } catch (err) {
+    if (seq !== renderSeq) return
+    console.warn('[markdown]', err)
+    html.value = ''
+  } finally {
+    if (seq === renderSeq) rendering.value = false
   }
-
-  // 期间已经切到别的笔记：这份结果直接丢掉
-  if (seq !== renderSeq) return
-  out = out || ''
-  rememberHtml(cacheKey, out)
-  html.value = out
 }
 
 let observer = null
@@ -385,7 +417,7 @@ watch(
 )
 
 watch(
-  html,
+  [html, () => props.note?.slug],
   async () => {
     await nextTick()
     mountBody()
@@ -393,12 +425,26 @@ watch(
   { immediate: true, flush: 'post' }
 )
 
+// 左栏目录筛选复用同一个关键词：打字时先让目录筛选即时响应，
+// 正文全文高亮（树遍历 + 包裹节点）防抖 180ms，清空时立刻清除
+let highlightTimer = 0
 watch(
   () => props.highlight,
-  () => nextTick().then(applyHighlight)
+  (kw) => {
+    clearTimeout(highlightTimer)
+    if (!String(kw || '').trim()) {
+      nextTick().then(applyHighlight)
+      return
+    }
+    highlightTimer = setTimeout(() => {
+      highlightTimer = 0
+      applyHighlight()
+    }, 180)
+  }
 )
 
 onBeforeUnmount(() => {
+  clearTimeout(highlightTimer)
   observer?.disconnect()
   if (mountRaf) cancelAnimationFrame(mountRaf)
   if (imgIO) {
@@ -487,7 +533,7 @@ function onMathKey(e) {
       </svg>
     </button>
     <span ref="barEl" class="read-bar" style="transform: scaleX(0)" aria-hidden="true"></span>
-    <div v-if="loading" class="skeleton" aria-hidden="true">
+    <div v-if="loading || rendering" class="skeleton" aria-hidden="true">
       <div class="sk-dots"><i></i><i></i><i></i></div>
       <span class="sk-line sk-title"></span>
       <span class="sk-line"></span>

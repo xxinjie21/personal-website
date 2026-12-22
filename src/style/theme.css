@@ -69,12 +69,7 @@ html {
     radial-gradient(900px 620px at 92% 4%, rgba(220, 150, 90, 0.08), transparent 66%),
     radial-gradient(1200px 800px at 50% 120%, rgba(217, 87, 26, 0.06), transparent 62%),
     var(--bg);
-  background-attachment: fixed;
   min-height: 100%;
-}
-/* 笔记页是内部容器滚动，窗口本身不动：根背景别再挂 fixed（每帧重合成整屏底图，2K 屏尤其贵） */
-html.note-fixed-bg-off {
-  background-attachment: scroll;
 }
 
 html,
@@ -346,27 +341,6 @@ button {
   color: var(--text);
 }
 
-/* ===== 页面切换：离场轻收、入场缓落，像翻过一页纸 ===== */
-/* ===== 页面转场：View Transitions，旧页轻轻退场，新页从下方落进来 ===== */
-::view-transition-old(root) {
-  animation: vt-out 0.12s ease both;
-}
-::view-transition-new(root) {
-  animation: vt-in 0.2s var(--ease) both;
-}
-@keyframes vt-out {
-  to {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.998);
-  }
-}
-@keyframes vt-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 /* ===== 换页等待：目标页代码还在路上时，顶上一条细进度条交代“在动了” ===== */
 html.nav-loading::after {
   content: '';
@@ -622,10 +596,6 @@ html.nav-loading::after {
   :root {
     /* 手机/平板顶栏留够 40px 以上的可点高度，仍保持紧凑 */
     --nav-height: 48px;
-  }
-  /* 移动端：根背景固定会拖慢触摸滚动，改回随内容 */
-  html {
-    background-attachment: scroll;
   }
   .reveal,
   .reveal-d1,

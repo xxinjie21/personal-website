@@ -65,14 +65,8 @@ function isActive(to) {
   top: 0;
   z-index: 100;
   height: var(--nav-height);
-  background: rgba(255, 253, 250, 0.94);
+  background: rgba(255, 253, 250, 0.96);
   border-bottom: 1px solid var(--border);
-}
-@supports (backdrop-filter: blur(12px)) {
-  .site-header {
-    background: rgba(255, 253, 250, 0.82);
-    backdrop-filter: blur(12px);
-  }
 }
 .sh-inner {
   max-width: 1440px;

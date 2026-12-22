@@ -8,6 +8,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { obsidianStats } from './obsidian-stats.mjs'
+import { buildTopics, topicDirOf } from '../src/config/topics.js'
+import { sortByRecent } from '../src/lib/notes.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
@@ -269,8 +271,9 @@ function main() {
     fs.writeFileSync(path.join(noteOutDir, `${n.file}.json`), JSON.stringify(payload))
   }
 
+  const manifestNotes = notes.map(({ content, headings, images, ...rest }) => rest)
   const manifest = {
-    notes: notes.map(({ content, headings, images, ...rest }) => rest),
+    notes: manifestNotes,
     edges,
     tags,
     customPages,
@@ -279,6 +282,22 @@ function main() {
   fs.mkdirSync(dataDir, { recursive: true })
   // 末尾补换行，避免每次构建都因为“文件末尾缺换行”产生无意义 diff
   fs.writeFileSync(path.join(dataDir, 'site-manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+
+  // 首页与工具页不需要整份清单：单独输出很小的摘要，避免首页/工具页下载并解析 300KB+ 的清单脚本
+  const homePayload = {
+    topics: buildTopics(manifestNotes),
+    recent: sortByRecent(manifestNotes)
+      .slice(0, 5)
+      .map((n) => ({
+        slug: n.slug,
+        title: n.title,
+        rel: n.rel,
+        mtime: n.mtime,
+        topic: topicDirOf(n) || '未分类',
+      })),
+  }
+  fs.writeFileSync(path.join(dataDir, 'home.json'), JSON.stringify(homePayload) + '\n')
+  fs.writeFileSync(path.join(dataDir, 'custom-pages.json'), JSON.stringify(customPages) + '\n')
   console.log(
     `[parse] notes=${notes.length} edges=${edges.length} tags=${tags.length} pages=${customPages.length} assets=${manifest.assetCount}`
   )
