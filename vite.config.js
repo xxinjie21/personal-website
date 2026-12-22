@@ -106,7 +106,7 @@ function routePreloadPlugin() {
         const indexJs = toUrls(base, notesIndex.js)
         const indexCss = toUrls(base, notesIndex.css)
 
-        const preload = `<script>(function(){try{var p=location.pathname,js,css;if(/\\/notes\\/[^/]+/.test(p)){js=${JSON.stringify(readerJs)};css=${JSON.stringify(readerCss)}}else if(/\\/notes\\/?$/.test(p)){js=${JSON.stringify(indexJs)};css=${JSON.stringify(indexCss)}}else{return}css.forEach(function(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)});js.forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)})}catch(e){}})();</script>`
+        const preload = `<script>(function(){try{var p=location.pathname,js,css;if(/\\/notes\\/[^/]+/.test(p)){js=${JSON.stringify(readerJs)};css=${JSON.stringify(readerCss)}}else if(/\\/notes\\/?$/.test(p)){js=${JSON.stringify(indexJs)};css=${JSON.stringify(indexCss)}}else{return}var has=function(h){var u=new URL(h,location.href).href;return Array.prototype.some.call(document.querySelectorAll('link'),function(l){return l.href===u})};css.forEach(function(h){if(has(h))return;var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l)});js.forEach(function(h){if(has(h))return;var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l)})}catch(e){}})();</script>`
 
         return html.replace('</head>', `${preload}\n</head>`)
       },
@@ -134,13 +134,6 @@ function serviceWorkerPlugin() {
 
       const entry = Object.values(bundle).find((item) => item.type === 'chunk' && item.isEntry)
       addClosure(entry)
-      const shellTargets = [
-        findChunk(bundle, { names: ['NotesView'], facadeEnds: ['/src/views/NotesView.vue'] }),
-        findChunk(bundle, { names: ['NotesIndexView'], facadeEnds: ['/src/views/NotesIndexView.vue'] }),
-        findChunk(bundle, { names: ['site-manifest'] }),
-        findChunk(bundle, { names: ['markdown'], facadeEnds: ['/src/lib/markdown.js'] }),
-      ]
-      for (const target of shellTargets) addClosure(target)
 
       const precache = [...files]
       const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 10)
@@ -158,10 +151,20 @@ const ASSET_RE = /\\.(?:js|css|json|woff2?|ttf|webp|png|jpe?g|gif|svg|avif)$/i
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CORE_CACHE)
+    // 已在本机缓存或 HTTP 缓存里的文件直接复用，不再用 cache: 'reload' 重新下载，
+    // 避免安装 Service Worker 时在慢网络下把带宽占满、拖慢紧接着打开的文档。
     await Promise.all(PRECACHE.map(async (p) => {
       try {
         const url = new URL(p, SCOPE.href).href
-        const res = await fetch(new Request(url, { cache: 'reload' }))
+        const existing = await cache.match(url)
+        if (p !== './index.html') {
+          if (existing) return
+          const res = await fetch(url)
+          if (res && res.ok) await cache.put(url, res)
+          return
+        }
+        // 首次安装时 index.html 刚被页面加载过，直接复用 HTTP 缓存；版本更新时用 no-cache 向服务器校验拿新版本
+        const res = existing ? await fetch(new Request(url, { cache: 'no-cache' })) : await fetch(url)
         if (res && res.ok) await cache.put(url, res)
       } catch (e) {}
     }))
@@ -178,11 +181,13 @@ self.addEventListener('message', (event) => {
   if (!data || data.type !== 'CACHE_URLS' || !Array.isArray(data.urls)) return
   event.waitUntil((async () => {
     const cache = await caches.open(RUNTIME_CACHE)
+    const core = await caches.open(CORE_CACHE)
     await Promise.all(data.urls.map(async (raw) => {
       try {
         const url = new URL(raw)
         if (url.origin !== SCOPE.origin || !url.pathname.startsWith(BASE_PATH) || !ASSET_RE.test(url.pathname)) return
         if (await cache.match(url.href)) return
+        if (await core.match(url.href)) return
         const res = await fetch(url.href)
         if (res && res.ok) await cache.put(url.href, res)
       } catch (e) {}
