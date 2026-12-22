@@ -911,7 +911,8 @@ const relatedLinks = computed(() => {
   const out = []
   const seen = new Set([activeSlug.value])
   const note = noteBySlug.get(activeSlug.value)
-  for (const target of note?.links || []) {
+  const outLinks = loaded.value?.slug === activeSlug.value ? loaded.value?.links || [] : []
+  for (const target of outLinks) {
     const slug = resolveTarget(target)
     if (!slug || seen.has(slug)) continue
     seen.add(slug)

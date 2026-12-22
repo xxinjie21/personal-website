@@ -262,6 +262,7 @@ function main() {
       minutes: n.minutes,
       mtime: n.mtime,
       headings: n.headings,
+      links: n.links,
       backlinks: [...(backlinks.get(n.slug) || [])].map((s) => ({
         slug: s,
         title: bySlug.get(s)?.title || s,
@@ -271,14 +272,9 @@ function main() {
     fs.writeFileSync(path.join(noteOutDir, `${n.file}.json`), JSON.stringify(payload))
   }
 
-  const manifestNotes = notes.map(({ content, headings, images, ...rest }) => rest)
-  const manifest = {
-    notes: manifestNotes,
-    edges,
-    tags,
-    customPages,
-    assetCount: Object.keys(assets).length,
-  }
+  // 阅读页/笔记库只用到笔记元信息：links 随单篇正文按需读取，edges 等图谱字段已无视图使用，不再塞进清单
+  const manifestNotes = notes.map(({ content, headings, images, links, ...rest }) => rest)
+  const manifest = { notes: manifestNotes }
   fs.mkdirSync(dataDir, { recursive: true })
   // 末尾补换行，避免每次构建都因为“文件末尾缺换行”产生无意义 diff
   fs.writeFileSync(path.join(dataDir, 'site-manifest.json'), JSON.stringify(manifest, null, 2) + '\n')

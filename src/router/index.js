@@ -154,6 +154,9 @@ const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500))
 function scheduleWarmRoutes() {
   const conn = navigator.connection
   if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return
+  const currentPath = router.currentRoute.value.path
+  // 阅读页正在加载/渲染正文时，不预热其它页面，避免多抢一轮带宽
+  if (/^\/notes\/[^/]+/.test(currentPath)) return
   setTimeout(() => {
     const path = router.currentRoute.value.path
     const queue = []
