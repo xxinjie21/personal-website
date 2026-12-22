@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
         <figure class="hero-art">
           <img
             :src="assetUrl('images/home-capybara.webp')"
-            alt="水豚坐在纸页与咖啡杯旁看笔记"
+            alt="水豚坐在书堆上读笔记"
             width="760"
             height="434"
             fetchpriority="high"
@@ -283,10 +283,9 @@ onBeforeUnmount(() => {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
   object-fit: contain;
-  background: var(--bg-panel);
+  -webkit-mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, transparent 100%);
 }
 
 /* 主体两栏 */

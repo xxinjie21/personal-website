@@ -31,7 +31,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <SiteHeader @search="onSearch" />
+  <SiteHeader />
   <main class="app-content">
     <slot />
   </main>

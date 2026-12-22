@@ -1,11 +1,9 @@
 <script setup>
 // 顶栏：静态水豚品牌 + 首页 / 笔记库 / 小工具三项导航 + GitHub 入口
 import { RouterLink, useRoute } from 'vue-router'
-import Icon from './Icon.vue'
 import { assetUrl } from '../lib/asset.js'
 import { prefetchRoute } from '../router/index.js'
 
-const emit = defineEmits(['search'])
 const route = useRoute()
 
 const links = [
@@ -17,10 +15,6 @@ const links = [
 function isActive(to) {
   if (to === '/') return route.path === '/'
   return route.path === to || route.path.startsWith(`${to}/`)
-}
-
-function onSearch() {
-  emit('search')
 }
 </script>
 
@@ -48,11 +42,6 @@ function onSearch() {
       </nav>
 
       <div class="actions">
-        <button type="button" class="search-trigger" aria-label="搜索笔记" @click="onSearch">
-          <Icon name="search" :size="15" />
-          <span class="search-label">搜索笔记</span>
-          <kbd class="search-kbd">Ctrl K</kbd>
-        </button>
         <a
           class="ghost-btn"
           href="https://github.com/xxinjie21/personal-website"
@@ -160,36 +149,6 @@ function onSearch() {
   align-items: center;
   gap: 6px;
 }
-.search-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 8px 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(255, 253, 250, 0.7);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
-}
-.search-trigger:hover {
-  color: var(--text);
-  border-color: rgba(126, 84, 46, 0.3);
-  background: var(--bg-panel);
-}
-.search-kbd {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1;
-  padding: 3px 5px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text-muted);
-  background: rgba(126, 84, 46, 0.04);
-}
 .ghost-btn {
   display: inline-flex;
   align-items: center;
@@ -216,15 +175,6 @@ function onSearch() {
   .nav-link {
     padding: 0 8px;
     font-size: 12.5px;
-  }
-  .search-label,
-  .search-kbd {
-    display: none;
-  }
-  .search-trigger {
-    width: 32px;
-    padding: 0;
-    justify-content: center;
   }
 }
 @media (max-width: 420px) {
