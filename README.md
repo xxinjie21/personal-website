@@ -54,3 +54,7 @@ npm run preview   # 预览构建产物
 
 - 站点纯只读：不写入 localStorage、不请求后端、不保存学习状态
 - 深链（`/notes?note=...`）走 Pages 的 404 回退，页面正常渲染但 HTTP 状态为 404，属 GitHub Pages 固有行为
+
+## License
+
+[MIT](./LICENSE) © 2026 xxinjie21
