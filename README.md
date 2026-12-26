@@ -1,7 +1,25 @@
 # personal-website
 
-个人知识站点（纯静态，只读）。Obsidian 笔记库渲染 + 自制 HTML 工具页，部署在 GitHub Pages：
-**https://xxinjie21.github.io/personal-website/**
+<div align="center">
+
+[![Build Site](https://github.com/xxinjie21/personal-website/actions/workflows/build.yml/badge.svg)](https://github.com/xxinjie21/personal-website/actions/workflows/build.yml)
+[![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
+**个人知识站点 · 纯静态、只读的 Obsidian 笔记库与自制 HTML 工具页展示站**
+
+**在线访问**：[https://xxinjie21.github.io/personal-website/](https://xxinjie21.github.io/personal-website/)
+
+</div>
+
+## 特性
+
+- **Obsidian 笔记渲染**：解析 Markdown frontmatter、`[[双链]]`、标签与图片，生成可检索的笔记树与索引
+- **自定义工具页**：`custom-pages/` 放入独立 HTML 即自动发现并生成卡片；`_embed/` 中的内嵌页按需加载
+- **干净路由**：history 模式（无 `#`），GitHub Pages 上用 `404.html` 回退承接深链
+- **纯只读、无后端**：不写 localStorage、不请求接口、不保存学习状态
+- **自动构建部署**：push、外部 webhook（`repository_dispatch`）与每日定时兜底触发 GitHub Actions 构建并发布 Pages
 
 ## 目录结构
 
