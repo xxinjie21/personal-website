@@ -1,4 +1,4 @@
-# personal-website
+# personal-website — Obsidian 知识库静态站
 
 <div align="center">
 
@@ -7,71 +7,106 @@
 [![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**个人知识站点 · 纯静态、只读的 Obsidian 笔记库与自制 HTML 工具页展示站**
+**Obsidian 笔记库转 Vue 3 + Vite 静态站，自动解析 Markdown frontmatter 与 `[[wikilink]]`，GitHub Pages 部署。**
 
-**在线访问**：[https://xxinjie21.github.io/personal-website/](https://xxinjie21.github.io/personal-website/)
+**🔗 站点：** https://xxinjie21.github.io/personal-website/
 
 </div>
 
-## 特性
+## 一句话定位
 
-- **Obsidian 笔记渲染**：解析 Markdown frontmatter、`[[双链]]`、标签与图片，生成可检索的笔记树与索引
-- **自定义工具页**：`custom-pages/` 放入独立 HTML 即自动发现并生成卡片；`_embed/` 中的内嵌页按需加载
-- **干净路由**：history 模式（无 `#`），GitHub Pages 上用 `404.html` 回退承接深链
-- **纯只读、无后端**：不写 localStorage、不请求接口、不保存学习状态
-- **自动构建部署**：push、外部 webhook（`repository_dispatch`）与每日定时兜底触发 GitHub Actions 构建并发布 Pages
+Obsidian 知识库静态站 — Vue 3 + Vite；Markdown frontmatter 与 `[[wikilink]]` 解析，GitHub Pages 自动部署。
+
+## 亮点/特性
+
+- Obsidian 笔记解析：读取 Markdown frontmatter 与 `[[wikilink]]` 双向链接，生成站点索引
+- 自定义页面：`custom-pages/` 下的 HTML 模板与 `_embed/` 嵌入页
+- 历史模式路由：history 模式，`#` 锚点，GitHub Pages `404.html` 兜底
+- 离线状态：localStorage 缓存浏览状态
+- 自动部署：push 或 `repository_dispatch` 触发 GitHub Actions 构建并发布 Pages
+
+## 技术栈
+
+| 层 | 技术 | 版本 | 用途 |
+|---|---|---|---|
+| 前端框架 | Vue 3 | 3.x | 界面构建 |
+| 构建工具 | Vite | 5 | 开发服务器与生产构建 |
+| 路由 | Vue Router | history 模式 | 页面导航 |
+| 状态管理 | 本地 localStorage | — | 离线缓存 |
+| CI/CD | GitHub Actions | build.yml | 构建 + Pages 部署 |
+| 部署 | GitHub Pages | — | 静态站托管 |
 
 ## 目录结构
 
 ```
 personal-website/
+├── .github/workflows/build.yml   # CI：构建并部署到 Pages
+├── index.html                    # 入口 HTML
+├── LICENSE                       # MIT 许可证
+├── package.json                  # 依赖与脚本
+├── package-lock.json             # 锁文件
+├── vite.config.js                # Vite 配置
+├── .gitignore
+├── .gitmodules
 ├── src/
-│   ├── layouts/      # 全局布局：顶部导航、倒计时、只读徽标
-│   ├── views/        # 主页 / 笔记页 / 自定义页面
-│   ├── components/   # 阅读器、文件树、图标、首页 3D 雕塑
-│   ├── router/       # history 路由（无 # 的干净路径）
-│   ├── lib/store.js  # 只读空进度（不存任何数据）
-│   ├── lib/graph.js  # 双链解析、笔记索引
-│   ├── style/        # 暖白亮色主题 CSS 变量
-│   └── data/         # parse 脚本生成的 site-manifest.json
-├── custom-pages/     # 自制 HTML 页面，丢进来即自动识别；_embed/ 放页面内嵌的独立资源
-├── notes/            # Gitee 笔记库（git 子模块：xxj0817/obsidian-notes）
-├── build-script/     # 解析 md / frontmatter / 双链 / 标签 / 页面清单
-└── public/           # favicon、笔记图片、自定义页构建副本（pagedocs/，由 parse 生成）
+│   ├── layouts/                  # 布局组件
+│   ├── views/                    # 首页/笔记页/自定义页
+│   ├── components/               # 可复用组件（含 3D 图谱）
+│   ├── router/                   # history 路由与锚点处理
+│   ├── lib/store.js              # 全局状态（localStorage）
+│   ├── lib/graph.js              # 知识图谱构建
+│   └── style/                    # CSS 样式
+├── build-script/                 # Markdown / frontmatter / 链接 / 图谱解析脚本
+├── custom-pages/                 # 自定义 HTML 页（含 _embed/ 嵌入页）
+├── notes/                        # Obsidian 笔记源（Gitee 镜像 git 仓库）
+├── public/                       # favicon、pagedocs 等静态资源
+└── docs/                         # 项目文档
 ```
 
-> 自定义页路由是 `/custom-pages/<slug>`，但静态副本放在 `public/pagedocs/<slug>.html`：
-> 两者同目录时 dev server 会按 `.html` 回落，把源 HTML 直接吐给路由，站点外壳就没了。
+> `custom-pages/<slug>` 对应 `public/pagedocs/<slug>.html`。  
+> dev 服务器下 `.html` 文件直接以静态资源方式服务；生产环境由 Pages 托管。  
+> `custom-pages/_embed/` 中的嵌入页解析后输出至 `public/embed/`，页面内引用 `../embed/<file>.html`。  
+> `notes/` 为 Gitee  obsidian-notes 镜像，通过 `git pull` 更新，`npm run parse` 将其解析为站点数据。
 
-> 页面内嵌的独立 HTML（如词汇图谱）放 `custom-pages/_embed/`，parse 时复制到 `public/embed/`：
-> 下划线前缀不会被扫成一张卡片，页面里用 `../embed/<file>.html` 按需加载，首屏不必解析它。
+## 快速开始
 
-> `notes/` 为子模块：更新笔记后在 `notes/` 内 `git pull`，再回到项目根目录 `npm run parse` 重新生成清单。
+### 前置条件
 
-## 命令
+| 组件 | 版本 | 说明 |
+|---|---|---|
+| Node.js | 18+ | |
+| npm | 9+ | 随 Node 提供 |
+
+### 安装与运行
 
 ```bash
 npm install
-npm run parse     # 扫描 notes/ 与 custom-pages/，生成 src/data/site-manifest.json
-npm run dev       # 本地开发 http://localhost:5173
-npm run build     # 产出 dist/（静态托管）
-npm run preview   # 预览构建产物
+npm run parse     # 解析 notes/，生成 custom-pages/ 与 src/data/site-manifest.json
+npm run dev       # 启动开发服务器 http://localhost:5173
+npm run build     # 构建 dist/（生产环境）
+npm run preview   # 预览生产构建
 ```
 
-## 部署
+## CI / 部署
 
 `.github/workflows/build.yml`：
 
-- 触发：push master / 手动 Run workflow / `repository_dispatch`（`gitee-notes-updated`，由 Cloudflare Worker `gitee-notes-sync` 每分钟检查 Gitee 后触发）/ 每日兜底
-- 流程：checkout（含子模块）→ `git submodule update --remote notes` → `npm ci` → `npm run build` → 复制 `dist/index.html` 为 `dist/404.html`（history 路由回退）→ `actions/deploy-pages`
-- Pages 子路径部署时 `VITE_BASE=/personal-website/` 控制资源前缀；本地 dev 默认 `/`
+- 触发：push `master` 分支、手动 Run workflow、`repository_dispatch`（`gitee-notes-updated` 事件，由 Gitee Cloudflare Worker `gitee-notes-sync` 触发）
+- 构建：`checkout` → `git submodule update --remote notes` → `npm ci` → `npm run build` → 生成 `dist/index.html` 与 `dist/404.html`（history 模式兜底）
+- 部署：`actions/deploy-pages` 发布到 GitHub Pages
+- Pages 构建时设置 `VITE_BASE=/personal-website/`（开发环境默认 `/`）
 
-详见 `部署与同步说明.md`。
+## Markdown 编写规范
 
-## 说明
+- 笔记文件放在 `notes/`，带标准 Markdown frontmatter
+- 使用 `[[wikilink]]` 建立笔记间双向链接，解析后出现在知识图谱中
+- 运行 `npm run parse` 后，frontmatter 与链接会被写入 `src/data/site-manifest.json`
 
-- 站点纯只读：不写入 localStorage、不请求后端、不保存学习状态
-- 深链（`/notes?note=...`）走 Pages 的 404 回退，页面正常渲染但 HTTP 状态为 404，属 GitHub Pages 固有行为
+## 已知限制
+
+- 离线状态仅缓存浏览状态，不支持完整离线浏览
+- `notes/` 为 Gitee 镜像，依赖 `git pull` 同步，同步失败时站点内容为旧版本
+- history 模式下，刷新深层路由页会回退到 `404.html`，由 Pages 配置兜底
 
 ## License
 
